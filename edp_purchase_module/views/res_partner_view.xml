@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+     
+
+
+        <record model="ir.ui.view" id="res_partner_form_inherit_po">
+            <field name="name">res.partner.form.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="priority" eval="2"/>
+            <field name="arch" type="xml">
+           <!-- adding vendor_no field after the catogory_id field in form -->
+                <field name="category_id" position="after">
+                        <field name="supplier_rank" invisible="1"/>
+                        <field name="vendor_no" placeholder="e.g. 1234" invisible="supplier_rank &lt;= 0"/>
+                        <field name="ship_via" can_create="false"/>
+                        <field name="fob_selection"/>
+                        <field name="FOB" readonly="0"/>
+                </field>
+                 <field name="property_supplier_payment_term_id" position="before">
+                        <field name="supplier_rank" string="Vendor Rank"/>
+
+                </field>
+  
+
+                <!-- Making contact as default field in radio button  -->
+                <xpath expr="//page[@name='contact_addresses']//field[@name='child_ids']" position="attributes">
+                    <attribute name="context">{ 'default_street': street, 'default_street2': street2, 'default_city': city, 'default_state_id': state_id, 'default_zip': zip, 'default_country_id': country_id, 'default_lang': lang, 'default_user_id': user_id, 'default_type': 'contact'}</attribute>
+                </xpath>
+               
+            </field>
+        </record>
+    </data>
+</odoo>

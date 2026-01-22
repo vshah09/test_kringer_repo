@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="employee_inherited_emp_id_tree" model="ir.ui.view">
+            <field name="name">slide.channel.partner.tree.inherit</field>
+            <field name="model">slide.channel.partner</field>
+            <field name="inherit_id" ref="website_slides.slide_channel_partner_view_tree"></field>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_email']" position = "before">
+                    <field name="partner_id"/>
+                    <field name="employee_id"/>
+                </xpath>
+            
+            </field>
+
+        </record>
+
+        
+
+    </data>
+
+</odoo>

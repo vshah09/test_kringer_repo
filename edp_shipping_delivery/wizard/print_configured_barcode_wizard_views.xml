@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_print_configured_barcode_wizard" model="ir.ui.view">
+        <field name="name">print.configured.barcode.wizard.form</field>
+        <field name="model">print.configured.barcode.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Print Configured Barcode">
+                <sheet>
+                    
+                    <group>
+
+                        <group style="width: 60%;">
+                            <label for="pallet_name" string="Lot Number" />
+                            <div class="oe_title">
+                                <h1>
+                                    <field name="pallet_name" placeholder="Enter Lot Number"/>
+                                </h1>
+                            </div>    
+                        <field name="lot_selection_type" options="{'horizontal': true}" widget="radio"/> 
+                        <field name="printer_id" options="{'no_create':True}"/>
+                        <field name="job_order_id" options="{'no_create': True}"/>
+                        <!-- <field name="product_tmpl_id" options="{'no_create': True}"/> -->
+                        <!-- <field name="bom_id" options="{'no_create': True}"/> -->
+                        <!-- <field name="mrp_bom_line_id" invisible="1"/> -->
+                        <!-- <field name='detail_no'/> -->
+                        <!-- <field name="total_barcodes" string="Number of barcodes would be printed" readonly="1"/>  -->
+                        <!-- <field name='json_dumps_dict'/> -->
+                        <!-- <button name="load_barcode" string="Load Barcode" class="oe_highlight" type="object"/> -->
+                        <!-- <field name="mrp_bom_line_id"/> -->
+                            <div id="label" style="font-weight: bold; transition: all 0.3s ease; color: black; background-color: transparent;">Load barcode</div>
+                    </group>
+                        <!-- <group style="width: 40%;">
+                            <div style="text-align:center; width:400px!important; height:400px!important;" >
+                                <div id="container">
+                                    content
+                                </div>
+                                <div style="width: 1%">
+                                    <field name='json_dumps_dict'/>
+                                </div>
+                            </div>
+
+                        </group> -->
+                        <field name="copy_line_ids">
+                            <list editable="bottom">
+                                <field name="print_configured_barcode_wizard_id" column_invisible="True" />
+                                <!-- <field name="mrp_bom_line_id" invisible="1" /> -->
+                                <!-- <field name="job_order_id"/> -->
+                                <field name="detail_no"/> 
+                                <field name="product_id" options="{'no_create': True}"/>
+                                <!-- <field name="unit_qty"/> -->
+                                <field name="bom_length"/>
+                                <field name="bom_width"/>
+                                <field name="prep_operation"/>
+                                <field name="product_qty"/>
+                                <!-- <field name="prep_operations" /> -->
+                            </list>
+                        </field>
+                </group>
+                <footer>
+                    <button name="print_configured_barcode" string="Print Barcode" type="object" class="oe_highlight, btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

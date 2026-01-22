@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Copy Wizard -->
+        <record id="shift_roster_copy_form_view" model="ir.ui.view">
+            <field name="name">working.hours.copy.wizard.form.view</field>
+            <field name="model">working.hours.copy.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="resource_calendar_id" required="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="change_record" class="btn btn-primary" string="Change" type="object"/>
+                        <button string="Cancel" class="btn btn-danger" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_shift_roster_copy" model="ir.actions.act_window">
+            <field name="name">Change Working Hours</field>
+            <field name="res_model">working.hours.copy.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

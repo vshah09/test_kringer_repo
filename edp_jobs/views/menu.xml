@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem id="edp_jobs_root" 
+        name="Jobs"
+        web_icon="edp_jobs,static/description/icon.png" 
+        sequence="1"/>
+    
+    <menuitem id="edp_jobs_orders" 
+        name="Orders" 
+        parent="edp_jobs_root"  
+        sequence="2"/>
+
+    <menuitem id="menu_job_order" parent="edp_jobs_orders"
+              action="verts_v16_kringer_order.kringer_job_order_action_id"
+              name="Job Order" sequence="101"/>
+    <menuitem id="menu_release_order" parent="edp_jobs_orders"
+			  action="verts_v16_kringer_order.kringer_release_order_action_id"
+			  name="Release Order" sequence="102"/>
+
+    <menuitem id="edp_jobs_costing" 
+        name="Costing" 
+        parent="edp_jobs_root"  
+        sequence="3"/>
+    
+    <menuitem id="menu_job_costing" 
+            name="Job Costing"
+            parent="edp_jobs_costing"
+            action="edp_jobs.action_job_costing"
+            sequence="1"/>
+
+    <menuitem id="menu_costing_material_cost"
+            name="Material Costing"
+            parent="edp_jobs_costing"
+            action="edp_cost_analysis.action_material_cost_reports" 
+            sequence="2"/>
+
+    <menuitem id="menu_costing_support_task_cost"
+            name="Support Task Costing"
+            parent="edp_jobs_costing"
+            action="edp_cost_analysis.action_support_task_cost_reports" 
+            sequence="3"/>
+
+    <menuitem id="menu_costing_manufacturing_cost"
+            name="Manufacturing Costing"
+            parent="edp_jobs_costing"
+            action="edp_cost_analysis.action_manufacturing_cost_reports" 
+            sequence="4"/>
+
+
+</odoo>

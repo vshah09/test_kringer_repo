@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_score_card,estimate.kpi,model_score_card,base.group_erp_manager,1,1,1,1
+access_score_card_line,estimate.kpi,model_score_card_line,,1,1,1,1
+access_sale_score_card,sale.kpi,model_sale_score_card,base.group_erp_manager,1,1,1,1
+access_sale_score_card_line,sale.kpi,model_sale_score_card_line,,1,1,1,1
+access_purchase_score_card,purchase.kpi,model_purchase_score_card,base.group_erp_manager,1,1,1,1
+access_purchase_score_card_line,purchase.kpi,model_purchase_score_card_line,,1,1,1,1
+access_labour_efficency_scorcard,labour.efficency.scorcard.kpi,model_labour_efficiency_scorecard,base.group_erp_manager,1,1,1,1
+access_labour_efficiency_scorecard_line,labour_efficiency_scorecard_line,model_labour_efficiency_scorecard_line,,1,1,1,1
+access_prodcution_score_card,prodcution_score_card_kpi,model_prodcution_score_card,base.group_erp_manager,1,1,1,1
+access_production_score_card_line,production_score_card_line,model_production_score_card_line,,1,1,1,1
+
+
+
+
+

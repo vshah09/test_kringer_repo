@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <!-- Routings Workcenter -->
+        <record id="custom_mrp_routing_workcenter_tree_view_inherited" model="ir.ui.view">
+            <field name="name">custom.mrp.routing.workcenter.bom.tree</field>
+            <field name="model">mrp.routing.workcenter</field>
+            <field name="inherit_id" ref="mrp.mrp_routing_workcenter_tree_view"/>
+            <field name="arch" type="xml">
+                <!-- Added the new setup_time after the existing fields -->
+                <xpath expr="//field[@name='time_cycle']" position="after">
+                    <field name="setup_time" string="Setup(minutes)" widget="float_time" sum="total_setup_time"/>
+                    <button string="OPERATION" name="action_change_operation_parameter" type="object" class="oe_highlight"/>
+                </xpath>
+            </field>
+        </record>
+        
+        <record id="custom_mrp_routing_workcenter_form_view" model="ir.ui.view">
+            <field name="name">custom.mrp.routing.workcenter.form</field>
+            <field name="model">mrp.routing.workcenter</field>
+            <field name="inherit_id" ref="mrp.mrp_routing_workcenter_form_view"/>
+            <field name="arch" type="xml">
+                <!-- Added the new setup_time before the existing time_cycle field -->
+                <xpath expr="//field[@name='employee_ratio']" position="before">
+                    <label for="setup_time" string="Setup Time"/>
+                    <div>
+                        <field name="setup_time" widget="float_time" class="oe_inline"/> minutes
+                    </div>
+                </xpath>
+            </field>
+        </record>
+        
+
+</odoo>

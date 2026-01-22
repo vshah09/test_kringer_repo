@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_documents_document_form_inherit_obsolete" model="ir.ui.view">
+        <field name="name">documents.document.form.obsolete</field>
+        <field name="model">documents.document</field>
+        <field name="inherit_id" ref="documents.document_view_form_details"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/notebook" position="before">
+                <button name="action_mark_obsolete"
+                        type="object"
+                        string="Obsolete"
+                        class="oe_highlight"
+                        invisible="obsolete"/>                         
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_documents_document_kanban_inherit_obsolete" model="ir.ui.view">
+        <field name="name">documents.document.kanban.obsolete</field>
+        <field name="model">documents.document</field>
+        <field name="inherit_id" ref="documents.document_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="inside">
+                <field name="obsolete" invisible="1"/>
+            </xpath>
+          
+            <!-- <xpath expr="//templates/t[@t-name='card']/div/div" position="before">
+                <t t-if="record.obsolete.raw_value">
+                    <widget name="web_ribbon" bg_color="bg-danger" title="Obsolete"/>                    
+                </t>
+            </xpath> -->
+
+            <xpath expr="//templates/t[@t-name='card']/div/div/div" position="inside">
+                <t t-if="record.obsolete.raw_value">                    
+                    <widget name="web_ribbon" bg_color="bg-danger" title="Obsolete" style="position:absolute;top:0;right:0;"/>
+                </t>
+            </xpath>
+
+            <xpath expr="//templates/t[@t-name='card']/div/footer" position="before">
+                <t t-if="!record.obsolete.raw_value">
+                    <button type="object" name="action_mark_obsolete" title="Mark as Obsolete" class="btn btn-light btn-sm mt-1">
+                        <i class="fa fa-ban me-1"/> Obsolete
+                    </button>
+                </t>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="action_mark_obsolete_multi_binding" model="ir.actions.server">
+        <field name="name">Mark as Obsolete</field>
+        <field name="model_id" ref="documents.model_documents_document"/>
+        <field name="binding_model_id" ref="documents.model_documents_document"/>
+        <field name="binding_type">action</field>
+        <field name="binding_view_types">list,form,kanban</field>
+        <field name="state">code</field>
+        <field name="code">records.action_mark_obsolete()</field>
+    </record>
+
+</odoo>

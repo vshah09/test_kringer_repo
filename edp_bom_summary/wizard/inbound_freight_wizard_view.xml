@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+	<record id="inbound_freight_wizard_form" model="ir.ui.view">
+        <field name="name">Inbound Freight Wizard Form</field>
+        <field name="model">inbound.freight.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Inbound Freight Wizard">
+                <sheet>
+                    <field name="cost_chart_id" invisible="1"/>
+                    <notebook>
+                        <page string="Cost Breakdown" name="cost_page">
+                            <group>
+                                <!-- <separator string="Supplier's list"/> -->
+                                <field name="inbound_freight_line_wizard_ids" widget="section_and_note_one2many" string="" css="my_custom_section_one2many">
+                                    <list create="0" delete="0">
+                                        <field name="supplier_id" readonly="1" />
+                                        <field name="inbound_freight" readonly="1" sum="Inbound Freight" />
+                                    </list>
+                                </field>
+                            </group>
+                        </page>
+                    </notebook>
+            
+                    <footer>
+                        <button string="Cancel" special="cancel" />
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

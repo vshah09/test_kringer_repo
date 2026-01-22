@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+
+<!-- Labour Hour Report tree View -->
+
+    <record model="ir.ui.view" id="view_labour_hours_report">
+      <field name="name">view.labourhours.report</field>
+      <field name="model">account.analytic.line</field>
+      <field name="arch" type="xml">
+        <list  create="false">
+                        <field name="date" />
+                        <field name="employee_id" widget="many2one_avatar_employee" />
+                        
+                        <field name="project_id" required="1" options="{'no_create_edit': True, 'no_open': 1}"/>
+                        <field name="task_id" optional="show" options="{'no_create_edit': True, 'no_open': True}" widget="task_with_hours" context="{'default_project_id': project_id}"/>
+                        <field name="name" optional="show" required="0"/>
+                        <field name="unit_amount" optional="show" widget="timesheet_uom" sum="Total" decoration-danger="unit_amount &gt; 24 or unit_amount &lt; 0"/>
+                        <field name="company_id" column_invisible="True"/>
+                        <field name="user_id" column_invisible="True"/>
+
+        </list>
+      </field>
+    </record>
+<!-- Labour Hour Report Search View -->
+  
+    <record id="view_labour_hours_report_search" model="ir.ui.view">
+              <field name="name">view.search.bylabour.hour.menu</field>
+              <field name="model">account.analytic.line</field>
+              <field name="arch" type="xml">
+              <search>
+                  <field name="date"/>
+                  <filter name="today" string="Today" domain="[('date', '&gt;=', datetime.datetime.now().strftime('%Y-%m-%d 00:00:00')),('date', '&lt;=',datetime.datetime.now().strftime('%Y-%m-%d 23:23:59'))]"/>
+                  <field name="project_id"/>
+                  <filter name="project" string="Projects" domain="[]" context="{'group_expand': False}"/>
+
+                  <filter name="month" string="Date" date="date"/>
+                  
+                   <group expand="0" string="Group By">
+                        <filter string="Project" name="groupby_project" domain="[]" context="{'group_by': 'project_id'}"/>
+                    </group>
+                 
+      
+              </search>
+                   
+              </field>
+          </record>
+
+<!-- Labour Hour Report Action window -->
+
+    <record model="ir.actions.act_window" id="action_labour_hour_report__show">
+      <field name="name">Labour Hours Report</field>
+      <field name="res_model">account.analytic.line</field>
+      <field name="view_mode">list</field>
+      <field name="view_id" ref="view_labour_hours_report"/>
+      <field name="domain">[('project_id', '!=', False)]</field>
+      <field name="context">{"search_default_today":1}</field>
+      <field name="search_view_id" ref="view_labour_hours_report_search"/>
+
+
+      <field name="help" type="html">
+                    <p class="o_view_nocontent_smiling_face">
+                        No Labour Hours Found.
+                  </p>
+                </field>
+    </record>
+    <record model="ir.actions.act_window.view" id="timesheet_action_view_labour_hour_report_tree">
+      <field name="sequence" eval="1"/>
+      <field name="view_mode">list</field>
+      <field name="view_id" ref="view_labour_hours_report"/>
+      <field name="act_window_id" ref="action_labour_hour_report__show"/>
+    </record>
+
+    <!-- Labour Hour Report Menu -->
+
+
+      <menuitem id="timesheet_menu_report_timesheet_by_labour_hour"
+              parent="hr_timesheet.menu_timesheets_reports_timesheet"
+              action="action_labour_hour_report__show"
+              name="By Labour Hour"
+              sequence="23"/>
+
+  </data>
+
+</odoo>

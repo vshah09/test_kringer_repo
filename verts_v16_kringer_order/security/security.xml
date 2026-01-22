@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data noupdate="0">
+		<record id="group_button_engineer_release" model="res.groups">
+			<field name="name">01. Engineering</field>
+		</record>
+		<record id="group_one_go_mo" model="res.groups">
+			<field name="name">One Go Mo </field>
+		</record>
+		<record id="group_show_line_subtotals_tax_included" model="res.groups">
+			<field name="name">Tax display B2C</field>
+			<field name="comment">Show line subtotals with taxes included (B2C)</field>
+			<field name="category_id" ref="base.module_category_hidden"/>
+		</record>
+		<record id="group_show_line_subtotals_tax_excluded" model="res.groups">
+			<field name="name">Tax display B2B</field>
+			<field name="comment">Show line subtotals without taxes (B2B)</field>
+			<field name="category_id" ref="base.module_category_hidden"/>
+		</record>
+	</data>
+</odoo>

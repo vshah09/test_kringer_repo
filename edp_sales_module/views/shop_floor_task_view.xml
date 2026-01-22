@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="shop_floor_task_form_view" model="ir.ui.view">
+        <field name="name">shop.floor.task.form.view</field>
+        <field name="model">shop.floor.task</field>
+        <field name="arch" type="xml">
+            <form string="Shop Floor Tasks">
+                <sheet>
+                    <group name="Shop Floor Tasks">
+                        <field name="name"/>  
+                        <field name="hour"/>  
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    
+    <record id="shop_floor_task_tree_view" model="ir.ui.view">
+        <field name="name">shop.floor.task.tree.view</field>
+        <field name="model">shop.floor.task</field>
+        <field name="arch" type="xml">
+            <list string="Shop Floor Tasks" multi_edit="1">
+                <field name="name"/>
+                <field name="hour"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="shop_floor_task_type_action" model="ir.actions.act_window">
+        <field name="name">Shop Floor Tasks</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">shop.floor.task</field>
+        <field name="view_mode">list,form</field>
+        
+    </record>
+
+    <!-- Adding Shop Floor task submenu under support task menu under sales configuration -->
+    <menuitem   id="menu_shop_floor_task_action"
+                name="Shop Floor Tasks"
+                parent="edp_sales_module.support_task_in_sale_config"
+                action="shop_floor_task_type_action" 
+                sequence="100"
+    />
+
+</odoo>

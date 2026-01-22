@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+   
+
+    <record id="account_move_view_form" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.website_sale</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="old_invoice_number"/>
+                <field name="po_number"/>
+
+            </xpath>
+
+            <xpath expr="//button[@name='button_draft']" position="attributes">
+
+              <attribute name="groups">base_user_role.group_accountant</attribute>
+              <attribute name="invisible"></attribute>
+
+            </xpath>
+
+ 
+
+             <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='quantity']" position="after">
+               <field name="move_type" invisible="1"/>
+                <field name="left_invoice_qty"   attrs="{'invisible': [('move_type', 'not in', ('out_invoice', 'out_refund')), ('left_invoice_qty', '=', 0.00)]}" optional="show"/>
+            </xpath>
+
+    
+        </field>
+    </record>
+</odoo>

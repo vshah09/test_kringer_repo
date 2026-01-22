@@ -1,0 +1,7 @@
+.custom_result_ids div.o_kanban_record[role="article"]{
+    width: 100% !important;
+    min-width: 50% !important;
+    max-width: 50% !important;
+    margin: 0 !important;
+    padding: 0.5rem !important;
+}

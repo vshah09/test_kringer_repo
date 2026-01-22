@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    
+   
+        <record id="form_view_eos_meeting_templates" model="ir.ui.view">
+            <field name="name">eos.meeting.templates.form.view</field>
+            <field name="model">eos.meeting.template</field>
+            <field name="arch" type="xml">
+                <form>  
+                    <sheet>
+                        <group>
+                            <group>  
+                                <field name="name"/>                           
+                                <field name="user_ids" widget="many2many_avatar_user"/>                    
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="eos_data_template_page" string="KPI DATA">
+                                <field name="eos_data_template_ids">
+                                    <list>
+                                        <field name="employee_id"/>
+                                        <field name="kpi_name"/>
+                                        <field name="goal_display"/>
+                                        <!-- <field name="target_value"/> -->
+                                    </list>
+                                    <form>
+                                        <sheet>
+                                            <group>
+                                                <group string="KPI Details">
+                                                    <field name="employee_id"/>
+                                                    <field name="kpi_name"/>                                                    
+                                                    <field name="goal_display"/>                                               
+                                                    <field name="description"/>     
+                                                </group>
+                                                <group string="Goal Settings">
+                                                    <field name="unit" string="Goal Unit"/>                    
+                                                    <field name="goal_oriented_rule"/>                                                    
+                                                    <field name="goal_float"/>
+                                                    <field name="goal_min"/>
+                                                    <field name="goal_max"/>
+                                                    <field name="goal_yes_no"/> 
+                                                    <field name="currency_id"/> 
+                                                </group>
+                                            </group>
+                                        </sheet>
+                                    </form>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+       
+
+         <record id="list_view_eos_meeting_templates" model="ir.ui.view">
+            <field name="name">eos.meeting.templates.list.view</field>
+            <field name="model">eos.meeting.template</field>
+            <field name="arch" type="xml">
+                <list>     
+                    <field name="name"/>                           
+                    <field name="user_ids" widget="many2many_avatar_users"/>                    
+                </list>
+            </field>
+        </record>
+
+      
+    
+        <!-- Define the action to open a view -->
+        <record id="action_eos_templates" model="ir.actions.act_window">
+            <field name="name">Templates</field>
+            <field name="res_model">eos.meeting.template</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first EOS Templates
+                </p>
+            </field>
+        </record>
+
+        <menuitem id="menu_eos"
+                name="EOS"
+                sequence="10"                
+                />
+
+
+         <!-- Define the top-level menu (the app) -->
+        <menuitem id="menu_eos_templates"
+                name="Templates"
+                sequence="4"
+                action="action_eos_templates"
+                parent="menu_eos"              
+               />   
+
+                 <!-- Define the top-level menu (the app) -->
+      
+        <record id="module_category_eos" model="ir.module.category">
+            <field name="name">EOS</field>
+            <field name="sequence">10</field>
+        </record>
+
+
+
+    </data>
+
+</odoo>

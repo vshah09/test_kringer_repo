@@ -1,0 +1,200 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+
+
+
+ <record id="mrp_workcenter_kanban_inherit" model="ir.ui.view">
+            <field name="name">mrp.workcenter.kanban</field>
+            <field name="model">mrp.workcenter</field>
+            <field name="inherit_id" ref="mrp.mrp_workcenter_kanban"/>
+            <field name="arch" type="xml">
+             <xpath expr="//button[@name='action_work_order']" position="attributes">
+             
+                          <attribute name="domain">[('job_order_id', '!=', False),('state', 'not in', ('done', 'cancel'))]</attribute>
+                          <attribute name="context">{'search_default_is_planned_true':True,'search_default_no_job': 1,'search_default_job_order':1}</attribute>
+                        </xpath>
+            </field>
+        </record>
+        
+       
+
+        <record model="ir.actions.act_window" id="mrp_workorder.mrp_workorder_action_tablet">
+         <field name="domain">[('job_order_id', '!=', False),('state', 'not in', ('done', 'cancel'))]</field>
+         <field name="view_ids" eval="[(5, 0, 0),          (0, 0, {'view_mode': 'list', 'view_id': ref('mrp.mrp_production_workorder_tree_editable_view')}),             (0, 0, {'view_mode': 'kanban', 'view_id': ref('mrp.workcenter_line_kanban')})             ]"/>
+        </record>
+
+
+
+ 
+ <record id="mrp_work_order_kanban_view_inherit" model="ir.ui.view">
+            <field name="name">mrp.work.order.kanban.inherit</field>
+            <field name="model">mrp.workorder</field>
+            <field name="inherit_id" ref="mrp.workcenter_line_kanban"/>
+            <field name="arch" type="xml">
+              <xpath expr="//div[@class='o_kanban_workorder_title h4']" position="before">
+                    <div class="o_kanban_workorder_job_order">
+                        <h4>
+                            <span><field name="kringer_priority"/></span>
+                            <span> - </span>
+                            <span><field name="job_order_id"/></span>
+                            <span> - </span>
+                            <span><field name="detail_no"/></span>
+                        </h4>
+                    </div>
+                </xpath>
+                
+
+            </field>
+        </record>
+
+       
+
+        
+
+        
+        
+        <record id="mrp_production_workorder_tree_editable_view_inherited" model="ir.ui.view">
+            <field name="name">mrp.work.order.tree.editable.inherit</field>
+            <field name="model">mrp.workorder</field>
+            <field name="inherit_id" ref="mrp.mrp_production_workorder_tree_editable_view"/>
+            <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="before">
+                    
+                        <field name="job_order_id"/>
+                        <field name="detail_no"/>
+                        <!-- <field name="priority" widget="priority" class="me-3"/> -->
+
+                        
+                    
+                </xpath>
+                 <xpath expr="//field[@name='qty_remaining']" position="attributes">
+                        <attribute name="string">Remaining Quantity</attribute>
+
+                 </xpath>
+ 
+                 <xpath expr="//button[@name='button_finish']" position="attributes">
+                        <attribute name="invisible">1</attribute>
+
+                 </xpath>
+
+             
+                <xpath expr="//field[@name='duration']" position="after">
+                 <field name="total_built_qty" column_invisible="1"/>
+                 
+
+                          <field name="component_state" widget="badge" decoration-success="component_state == 'fully'" decoration-danger="component_state == 'waiting'" decoration-info="component_state == 'partially'" invisible="production_state == 'draft'"  string="Status"/>
+                        </xpath>
+
+                        <xpath expr="//field[@name='state']" position="attributes">
+
+                            <attribute name="column_invisible">True</attribute>
+                             <attribute name="optional">hide</attribute>
+                        </xpath>
+
+                     
+                
+            </field>
+        </record>
+
+        <record id="view_mrp_production_work_order_search" model="ir.ui.view">
+        <field name="name">mrp.workorder.search</field>
+        <field name="model">mrp.workorder</field>
+        <field name="inherit_id" ref="mrp.view_mrp_production_work_order_search"/>
+        <field name="arch" type="xml">
+            <filter name="pending" position="after">
+            <field name="is_planned"/>
+               
+               
+                  <filter string="Planned" name="is_planned_true" domain="[('is_planned', '=', True)]"/>
+                 <filter string="Unplanned" name="is_planned_false" domain="[('is_planned', '=', False)]"/>
+                <field name="job_order_id"/>
+                <filter string="To Do Jobs" name="no_job" domain="[('job_order_id', '!=', False),('job_order_id.state','not in',('done','cancel'))]"/>
+              
+                       <group expand="0" string="Group By">
+                        <!-- Existing group filters... -->
+                        <filter string="Job Order" name="job_order" domain="[]" context="{'group_by': 'job_order_id'}"/>
+                    </group>
+            </filter>
+        </field>
+    </record>
+
+        <record model="ir.ui.view" id="view_mrp_production_workorder_form_view_filter_inherit">
+            <field name="name">mrp.production.workorder.form.view.filter.inherit</field>
+            <field name="model">mrp.workorder</field>
+            <field name="inherit_id" ref="mrp.view_mrp_production_workorder_form_view_filter"/>
+            <field name="arch" type="xml">
+                <search position="inside">
+                <field name="is_planned"/>
+               
+                <filter string="Planned" name="is_planned_true" domain="[('is_planned', '=', True)]"/>
+                 <filter string="Unplanned" name="is_planned_false" domain="[('is_planned', '=', False)]"/>
+                <field name="job_order_id"/>
+                <filter string="To Do Jobs" name="no_job" domain="[('job_order_id', '!=', False),('job_order_id.state', '!=', 'done')]"/>
+                    <group expand="0" string="Group By">
+                        <!-- Existing group filters... -->
+                        <filter string="Job Order" name="job_order" domain="[]" context="{'group_by': 'job_order_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+         <record id="mrp.mrp_workorder_todo" model="ir.actions.act_window">
+            <field name="domain">[('job_order_id', '!=', False),('state', 'not in', ('done', 'cancel'))]</field>
+            <field name="context">{'search_default_work_center': True,'search_default_is_planned_true':True,'search_default_no_job': 1,}</field>
+            
+        </record>
+
+        <!-- <record id="mrp_workcenter_view_from_gantt_view_inherit" model="ir.ui.view">
+            <field name="name">mrp.workcenter.form.from.gantt.inherit</field>
+            <field name="model">mrp.workcenter</field>
+            <field name="inherit_id" ref="verts_v16_workcenter.mrp_workcenter_view_from_gantt_view"/>
+            <field name="arch" type="xml"> -->
+ 
+                <!-- <xpath expr="//group[@name='workorder_employee']" position="before">
+                    <group string="General Information" name="general_information" col="3">
+                        <group>
+                            <field name="employee_hours" readonly="1"/>                    
+                        </group>
+                        <group>
+                            <field name="planned_hours" readonly="1"/>  
+                        </group>
+                        <group>
+                            <field name="total_hours" readonly="1"/>    
+                        </group>
+                    </group>
+                    
+                </xpath> -->
+                <!-- <xpath expr="//field[@name='employee_ids']" position="after">
+                    <separator string="Workorders"/>
+                   
+                    <field name="multi_workorder_ids" string="">
+                        <list limit="10">
+                            <field name="job_order_id"/>
+                            <field name="production_state" column_invisible="True"/>
+                            <field name="working_state" column_invisible="True"/>
+                            <field name="is_user_working" column_invisible="True"/>
+                            <field name="kringer_priority"/>
+                            <field name="detail_no"/>
+                            <field name="production_id"/>
+                            <field name="qty_production"/>
+                            <field name="qty_remaining"/>
+                            <field name="date_start"/>
+                            <field name="date_finished"/>
+                            <field name="duration_expected"/>
+                            <field name="duration_expected"/>
+                            <field name="duration"/>
+                            <field name="component_state"/>
+                            <field name="state" column_invisible="True"/>
+                        </list>
+                    </field>
+
+                </xpath> -->
+                <!-- <xpath expr="//field[@name='employee_ids']//list" position="attributes">
+                    <attribute name="limit">10</attribute> 
+                </xpath> -->
+            <!-- </field>
+        </record> -->
+        
+
+             
+</odoo>

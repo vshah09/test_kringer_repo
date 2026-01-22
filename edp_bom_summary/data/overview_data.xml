@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="active_bom_data" model="mrp.bom.overview">
+            <field name="name">Active BOM / Total BOM</field>
+            <field name="state">active_bom</field>
+        </record>
+        <record id="estimating_bom_data" model="mrp.bom.overview">
+            <field name="name">Estimating BOM</field>
+            <field name="state">estimate_bom</field>
+        </record>
+        <record id="engineering_bom_data" model="mrp.bom.overview">
+            <field name="name">Engineering BOM</field>
+            <field name="state">engineering_bom</field>
+        </record>
+        <record id="manufacturing_bom_data" model="mrp.bom.overview">
+            <field name="name">Manufacturing BOM</field>
+            <field name="state">manufacturing_bom</field>
+        </record>
+        <record id="open_sales_bom_data" model="mrp.bom.overview">
+            <field name="name">Open Sales / Total sales</field>
+            <field name="state">open_sales</field>
+        </record>
+        <record id="open_quotation_bom_data" model="mrp.bom.overview">
+            <field name="name">Open Quotations</field>
+            <field name="state">open_quotations</field>
+        </record>
+    </data>
+</odoo>

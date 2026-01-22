@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mrp_routing_prep_operation_wizard_form" model="ir.ui.view">
+        <field name="name">mrp.routing.prep.operation.wizard.form</field>
+        <field name="model">mrp.routing.prep.operation.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="mrp_routing_workcenter_id" readonly="1" invisible="1"/>
+                    <field name="operation"/>
+                    <field name="hit_time"/>
+                    <field name="no_hits"/>
+                    <field name="no_men"/>
+                    <field name="setup_time"/>
+                    <field name="run_time"/>
+                </group>
+                <footer>
+                    <button string="Apply" type="object" class="oe_highlight" name="apply_action"/>
+                    <button string="Cancel" class="oe_secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_category_form_view" model="ir.ui.view">
+        <field name="name">product.category.form</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="arch" type="xml">
+            <field name="parent_id" position="after">
+                <field name="is_default"/>
+                <field name="type"/>
+            </field>
+        </field>
+    </record>
+    <record id="product_template_form_view" model="ir.ui.view">
+        <field name="name">product.template.form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+             <field name="categ_id" position="replace">
+                 <field name="categ_id" Tracking="True"/>
+             </field>
+            <field name="categ_id" position="after">
+                <field name="categ_id_type" invisible="1"/>
+            </field>
+
+        </field>
+    </record>
+    <record id="product_template_action_finished_goods" model="ir.actions.act_window">
+        <field name="name">Finished Goods</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('categ_id.type','=','fg')]</field>
+        <field name="search_view_id" ref="stock.product_template_search_form_view_stock"/>
+        <field name="context">{'default_categ_id_type': 'fg','default_type': 'consu','default_is_storable':True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No product found. Let's create one!
+            </p>
+            <p>
+                Track your stock quantities by creating storable products.
+            </p>
+        </field>
+    </record>
+    <record id="product_template_action_semin_finished_goods" model="ir.actions.act_window">
+        <field name="name">Semi Finished Goods</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('categ_id.type','=','sg')]</field>
+        <field name="search_view_id" ref="stock.product_template_search_form_view_stock"/>
+        <field name="context">{'default_categ_id_type': 'sg','default_type': 'consu','default_is_storable':True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No product found. Let's create one!
+            </p>
+            <p>
+                Track your stock quantities by creating storable products.
+            </p>
+        </field>
+    </record>
+    <record id="product_template_action_raw_material" model="ir.actions.act_window">
+        <field name="name">Raw Material</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('categ_id.type','=','rm')]</field>
+        <field name="search_view_id" ref="stock.product_template_search_form_view_stock"/>
+        <field name="context">{'default_categ_id_type': 'rm','default_type': 'consu','default_is_storable':True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No product found. Let's create one!
+            </p>
+            <p>
+                Track your stock quantities by creating storable products.
+            </p>
+        </field>
+    </record>
+    <record id="sale.product_template_action" model="ir.actions.act_window">
+        <field name="context">{"search_default_filter_to_sell":1, "sale_multi_pricelist_product_template": 1,'default_type': 'consu','default_is_storable':True}</field>
+    </record>
+    <menuitem id="menu_finished_goods" name="Finished Goods"
+              action="product_template_action_finished_goods"
+              parent="stock.menu_stock_inventory_control"/>
+
+    <menuitem id="menu_semi_finished_goods" name="Semi Finished Goods"
+              action="product_template_action_semin_finished_goods"
+              parent="stock.menu_stock_inventory_control"/>
+    <menuitem id="menu_raw_material" name="Raw Material"
+              action="product_template_action_raw_material"
+              parent="stock.menu_stock_inventory_control"/>
+    <menuitem id="product_main_menu" name="Products" web_icon="verts_v16_kringer_product,static/description/icon.png" />
+    <menuitem id="product_sub_menu" name="Products" parent="product_main_menu"/>
+    <menuitem id="menu_configuration" name="Configuration" parent="product_main_menu"/>
+    <menuitem id="menu_product_category" name="Product Category"
+              action="product.product_category_action_form"
+              parent="menu_configuration"/>
+    <menuitem id="menu_all_product" name="All Product"
+              action="stock.product_template_action_product"
+              parent="product_sub_menu"/>
+    <menuitem id="menu_sub_finished_goods" name="Finished Goods"
+              action="product_template_action_finished_goods"
+              parent="product_sub_menu"/>
+
+    <menuitem id="menu_sub_semi_finished_goods" name="Semi Finished Goods"
+              action="product_template_action_semin_finished_goods"
+              parent="product_sub_menu"/>
+    <menuitem id="menu_sub_raw_material" name="Raw Material"
+              action="product_template_action_raw_material"
+              parent="product_sub_menu"/>
+
+</odoo>

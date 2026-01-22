@@ -1,0 +1,114 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+     <data>
+        <record id="kringer_job_order_form_view_inherit_manufacture" model="ir.ui.view">
+            <field name="name">job.order.manufacture.field.inherite</field>
+            <field name="model">job.order</field>
+            <field name="inherit_id" ref="verts_v16_kringer_order.kringer_job_order_form_view"/>
+            <field name="arch" type="xml">
+
+
+            <!-- Rearrange the manufacture order tree view of job order (its done by verts team)  -->
+                <xpath expr="//notebook//page[@name='manufacture_order_line']//list" position="replace">
+                  
+
+                      <list string="Manufacturing Order" delete="false" context="{                                         'default_is_auto_reload': True,                                     }" default_order="name asc">
+                                   <button name="action_noclick" title="This is Source MO" type="object" class="fa fa-hand-o-right" readonly="1" invisible="not is_source"/>
+                                   <field name="name"/>
+                                   <field name="release_order_id" optional="show"/>
+                                   <field name="detail_no" string="Detail No" optional="show"/>
+                                   <field name="prep_sequence" string="Sequence" optional="show"/>
+                                   <field name="operation_name" string="Operation" optional="show"/>
+                                   <field name="product_id" readonly="1" optional="show"/>
+                                    <field name="product_qty" optional="show"/>
+                                    <field name="origin" optional="show"/>
+                                    <field name="state" decoration-success="state in ('done', 'to_close')" decoration-warning="state == 'progress'" decoration-info="state == 'confirmed'" decoration-danger="state == 'cancel'" decoration-muted="state == 'draft'" optional="show" widget="badge" class="text-dark"/>
+                                    <field name="job_order_id" column_invisible="True"/>
+                                    <field name="lot_producing_id" optional="hide"/>
+                                    <field name="product_uom_id" optional="hide"/>
+                                    <field name="date_start" optional="hide"/>
+                                    <field name="workorder_ids" widget="many2many_tags" optional="hide"/>
+                                    <field name="company_id" column_invisible="True"/>
+                                    <field name="product_uom_category_id" column_invisible="True"/>
+                                    <field name="is_source" column_invisible="True"/>
+                        </list>
+                </xpath>
+
+                
+               
+
+                <xpath expr="//notebook//page[@name='release_order_line']//list" position="attributes">
+                    <attribute name="delete">false</attribute>
+                </xpath>
+                
+                <!-- Adding the po list in from view as invisible field to make sure it is being computed  -->
+                <xpath expr="//field[@name='kringer_priority']" position="after">
+                    <field name="customer_po_no_list" invisible="1"/>
+                    
+                </xpath>
+                <xpath expr="//button[@name='action_cancel']" position="attributes">
+                    <attribute name="confirm">Are you sure you want to cancel the job ? This action can't be undone.</attribute>
+                    <attribute name="groups">base_user_role.group_esatimator,base_user_role.group_job_super_user,base.group_erp_manager</attribute>
+                </xpath>
+                <xpath expr="//button[@name='action_cancel']" position="after">
+                    <button name="reset_to_draft" string="Set to draft" type="object" data-hotkey="z" groups="base.group_erp_manager"/>
+                </xpath>
+                <xpath expr="//button[@name='action_confirm']" position="attributes">
+                     <attribute name="groups">base_user_role.group_esatimator,base_user_role.group_job_super_user,base.group_erp_manager</attribute>
+                </xpath>
+                 <xpath expr="//button[@name='action_in_progress']" position="attributes">
+                     <attribute name="groups">base_user_role.group_esatimator,base_user_role.group_job_super_user,base.group_erp_manager</attribute>
+                </xpath>
+                 <xpath expr="//button[@name='action_invoice']" position="attributes">
+                     <attribute name="groups">base_user_role.group_esatimator,base_user_role.group_job_super_user,base.group_erp_manager</attribute>
+                </xpath>
+                <xpath expr="//button[@name='action_done']" position="attributes">
+                     <attribute name="groups">base_user_role.group_esatimator,base_user_role.group_job_super_user,base.group_erp_manager</attribute>
+                </xpath>
+
+                
+               
+                <xpath expr="//form//sheet/group/group[1]" position="after">
+                <group name="rack_description">
+                    <field name="rack_code"/>
+                    <field name="rack_description" readonly="0" widget="text" />
+                </group>
+                    
+                    
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Adding the po list in tree view as optional hidden field  -->
+        <record id="kringer_job_order_tree_view_inherit_verts_v16_kringer_order" model="ir.ui.view">
+            <field name="name">job.order.tree.po.inherited</field>
+            <field name="model">job.order</field>
+            <field name="inherit_id" ref="verts_v16_kringer_order.kringer_job_order_tree_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='kringer_priority']" position="after">
+                    <field name="customer_po_no_list" optional="hide"/>
+                    <field name="rack_code" optional="hide"/>
+                    <field name="rack_description" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+
+
+        <!-- Adding the Po list in search bar of job order tree view
+        which would let user search the job through the purchase orders of customer attched to it -->
+        <record id="view_job_order_po_number_search" model="ir.ui.view">
+            <field name="name">job.order.search.inherited</field>
+            <field name="model">job.order</field>
+            <field name="inherit_id" ref="verts_v16_kringer_order.view_job_order_filter"/>
+            <field name="arch" type="xml">
+                <field name="name" position="after">
+                    <field name="customer_po_no_list" filter_domain="[('customer_po_no_list','ilike',self)]"/>
+                    <field name="rack_code" filter_domain="[('rack_code','ilike',self)]"/>
+                    <field name="rack_description" filter_domain="[('rack_description','ilike',self)]"/>
+                </field>
+            </field>
+        </record>
+        
+    </data>
+    
+</odoo>

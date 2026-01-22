@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="jobs_purchase_status_report_wizard_view_form" model="ir.ui.view">
+        <field name="name">jobs.purchase.status.report.wizard.form</field>
+        <field name="model">jobs.purchase.status.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Job Production Schedule">
+                This will export a XLS file of purchase status of selected jobs.
+                <footer>
+                    <button string="Download" type="object" name="action_generate" class="btn fa fa-download text-suceess" data-hotkey="q"/>
+                    <button string="Cancel" special="cancel" data-hotkey="z" class="btn fa fa-times-circle text-danger"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_jobs_purchase_status_report_act_window" model="ir.actions.act_window">
+        <field name="name">Download Jobs Purchase Status</field>
+        <field name="res_model">jobs.purchase.status.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

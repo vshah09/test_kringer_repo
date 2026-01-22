@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <record model="engineering.task" id="enginerring_task_1">
+            <field name="name">Mold 1</field>
+            <field name="hour">8</field>
+        </record>
+        <record model="engineering.task" id="enginerring_task_2">
+            <field name="name">Design 1</field>
+            <field name="hour">8</field>
+        </record>
+        <record model="engineering.task" id="enginerring_task_3">
+            <field name="name">Design 2</field>
+            <field name="hour">16</field>
+        </record>
+        <record model="engineering.task" id="enginerring_task_4">
+            <field name="name">Design 3</field>
+            <field name="hour">32</field>
+        </record>
+        <record model="engineering.task" id="enginerring_task_5">
+            <field name="name">Processing 1</field>
+            <field name="hour">1</field>
+        </record>
+        <record model="engineering.task" id="enginerring_task_6">
+            <field name="name">Processing 2</field>
+            <field name="hour">3</field>
+        </record>
+        <record model="engineering.task" id="enginerring_task_7">
+            <field name="name">Processing 3</field>
+            <field name="hour">8</field>
+        </record>
+        <record model="engineering.task" id="enginerring_task_8">
+            <field name="name">Mold 2</field>
+            <field name="hour">16</field>
+        </record>
+        <record model="engineering.task" id="enginerring_task_9">
+            <field name="name">Mold 3</field>
+            <field name="hour">32</field>
+        </record>
+
+</data>
+</odoo>

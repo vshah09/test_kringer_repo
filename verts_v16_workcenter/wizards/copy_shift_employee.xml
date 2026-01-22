@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Copy Wizard -->
+        <record id="roster_copy_form_view_employee" model="ir.ui.view">
+            <field name="name">employee.copy.wizard.form.view</field>
+            <field name="model">employee.copy.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <notebook>
+                            <page string="Select employee">
+                                <field name="employee_copy_line_ids"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <footer>
+                        <button name="get_copy_record" class="btn btn-primary" string="Copy" type="object"/>
+                        <button string="Cancel" class="btn btn-danger" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="shift_roster_copy_employee" model="ir.actions.act_window">
+            <field name="name">Copy Lines</field>
+            <field name="res_model">employee.copy.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

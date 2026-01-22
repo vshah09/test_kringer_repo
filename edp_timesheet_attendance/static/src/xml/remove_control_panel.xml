@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<templates xml:space="preserve">
+    <!-- <t t-name="edp_timesheet_attendance.remove_form_control_panel_template" t-inherit="web.FormView" t-inherit-mode="primary" owl="1">
+
+    </t>  -->
+
+    <t t-name="edp_timesheet_attendance.remove_form_control_panel" t-inherit="web.ControlPanel" t-inherit-mode="primary">
+        <!-- <div hasclass="o_cp_pager" -->
+        <!-- <xpath expr="//div[hasclass('o_control_panel')]" position="replace" /> -->
+        <!-- <xpath expr="//div[hasclass('o_control_panel_main_buttons')]" position="replace" /> -->
+        <!-- <xpath expr="//div[hasclass('o_form_status_indicator_buttons')]" position="replace" /> -->
+</t>
+
+<t t-name="edp_timesheet_attendance.form_status_indicator" t-inherit="web.FormStatusIndicator">
+    <xpath expr="//div[hasclass('o_form_status_indicator_buttons')]" position="replace"/>
+</t>
+</templates>

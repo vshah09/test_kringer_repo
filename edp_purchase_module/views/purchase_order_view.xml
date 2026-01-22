@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <!-- Removing the delete option from the tree view  -->
+        <record id="purchase_order_tree_inherit" model="ir.ui.view">
+            <field name="name">purchase.order.tree.inherit</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_kpis_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//list" position="attributes">
+                    <attribute name="delete">0</attribute>
+                </xpath>
+            </field>
+        </record>
+        <record id="purchase_order_form_inherit_billing_shipping_page" model="ir.ui.view">
+            <field name="name">purchase.order.form.inherit</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+                
+                <form position="attributes">
+                    <attribute name="delete">false</attribute>
+                </form>
+
+                <!-- This button is only visible when the purchase order's is being confirmed -->
+                <xpath expr="//button[@name='button_confirm'][1]" position="attributes">
+                    <attribute name="confirm">Are you sure you want to confirm the purchase order ? This action can't be undone.</attribute>
+                </xpath>
+
+                <xpath expr="//button[@name='button_confirm'][2]" position="attributes">
+                    <attribute name="confirm">Are you sure you want to confirm the purchase order ? This action can't be undone.</attribute>
+                </xpath>
+                
+                <!-- This will hide the option to unlock the purchase order -->
+                <xpath expr="//button[@name='button_unlock']" position="attributes">
+                    <attribute name="groups">base.group_erp_manager</attribute>
+                    <!-- <attribute name="invisible">1</attribute> -->
+                </xpath>
+
+
+                <!-- Removing creating vendor option through many2one field so user would not be able to create a vendor through purchase order form -->
+                <xpath expr="//field[@name='partner_id']" position="attributes">
+                    <attribute name="options">{'no_create': True}</attribute>
+                </xpath>
+                 <!-- Adding vandor_po field after the catogory_id field in form -->
+                <field name="partner_ref" position="after">
+                        <!-- <field name="job_order_id" placeholder="e.g. JO1234"/> -->
+                        <field name="po_reference_no" invisible="state in ['sent', 'draft']"/>
+                </field>
+                
+                <field name="fiscal_position_id" position="after">
+                    <field name="is_shop_supplies_purchase" readonly="state not in ['sent', 'draft']"/>
+                </field>
+                <!-- Address for billing and shipping will be chosen here using the drop down. -->
+                <xpath expr="//notebook" position="inside">
+                    <page string="Billing &amp; Shipping Informations">
+                    
+
+                    <group>
+                        <group string="Address">
+                            <!-- <field name="billing_address"/> -->
+                            <field name="billing_address_id" context="{'show_address': 1}" options="{&quot;always_reload&quot;: True, &quot;highlight_first_line&quot;: True}" can_create="false"/>
+
+                            <!-- <field name="shipping_address" invisible="1"/> -->
+                            <field name="shipping_address_id" context="{'show_address': 1}" options="{&quot;always_reload&quot;: True, &quot;highlight_first_line&quot;: True}" can_create="false"/>
+                        
+                            
+                        </group>
+                            <group string="Shipping Information">
+                                <field name="fob_selection"/>
+                                <field name="FOB" readonly="0"/>
+                                <field name="ship_via" can_create="false"/>
+                                <field name="include_customs_broker"/>
+                                <field name="customs_broker" default="Russel A Farrow" invisible="not include_customs_broker"/>
+                            </group>
+                    </group>
+                    </page>
+                </xpath>
+
+                <!-- user_id field is being removed from it's position and we will place it inside the PO created by group -->
+                <xpath expr="//field[@name='user_id']" position="replace">
+
+                </xpath>
+
+                <!-- Here we are adding user name and email who created the purchase order -->
+                <page name="purchase_delivery_invoice" position="inside">
+                    <group string="PO Created By">
+                                <field name="create_uid" invisible="1"/>
+                                <field name="user_id" domain="[('share', '=', False)]" widget="many2one_avatar_user" can_create="False"/>
+                                <!-- <field name="created_by_name"/> -->
+                                <field name="created_by_email"/> 
+                    </group>
+                </page> 
+                
+            </field>
+        </record>
+        <record id="custom_purchase_order_filter" model="ir.ui.view">
+            <field name="name">custom.purchase.order.filter</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.view_purchase_order_filter"/> <!-- Inherit the existing view -->
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='draft']" position="after"> <!-- Inserting after a specific filter, change as needed -->
+                    <separator/>
+                    <filter string="Shop Supplies Purchases" name="is_shop_supplies_purchase" domain="[('is_shop_supplies_purchase', '=', True)]"/>
+                </xpath>
+            </field>
+        </record>
+        <record id="custom_purchase_order_view_search" model="ir.ui.view">
+            <field name="name">purchase.order.add.shop.supplies</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_view_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='starred']" position="after"> <!-- Inserting after a specific filter, change as needed -->
+                    <separator/>
+                    <filter string="Shop Supplies Purchases" name="is_shop_supplies_purchase" domain="[('is_shop_supplies_purchase', '=', True)]"/>
+                </xpath>
+            </field>
+        </record>
+        <record id="print_purchase_report" model="ir.actions.server">
+            <field name="name">Export PO Report</field>
+            <field name="model_id" ref="model_purchase_order"/>
+            <field name="binding_model_id" ref="model_purchase_order"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">action = records.print_purchase_report()</field>
+        </record> 
+    </data>
+</odoo>

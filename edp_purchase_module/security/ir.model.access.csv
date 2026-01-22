@@ -1,0 +1,6 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_shipping_information,access_shipping_information,model_shipping_information,base.group_user,1,1,1,1
+access_billing_shipping,access_billing_shipping,model_billing_shipping,base.group_user,1,1,1,1
+access_import_details_wizard,access_import_details_wizard,model_import_details_wizard,base.group_user,1,1,1,1
+access_import_details_lines,access_import_details_lines,model_import_details_lines,base.group_user,1,1,1,1
+access_purchase_order_report_wizard,access_purchase_order_report_wizard,model_purchase_order_report_wizard,base.group_user,1,1,1,1

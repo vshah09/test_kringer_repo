@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_invoice_document_inherit" inherit_id="account.report_invoice_document">
+
+               
+                <t t-if="o.partner_shipping_id and (o.partner_shipping_id != o.partner_id)">
+
+                   
+                        <div class="col-6">
+                            <t t-set="address">
+                                <div groups="account.group_delivery_invoice_address" name="shipping_address_block" class="mb-0">
+                                    <strong>Shipping Address:</strong>
+                                    <div t-field="o.partner_shipping_id" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                                </div>
+                            </t>
+                        </div>
+                        <div class="col-6">
+                            <t t-set="information_block">
+                                <strong>Sold To:</strong>
+                                <address t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                                <div t-if="o.partner_id.vat">
+                                    <t t-if="o.company_id.account_fiscal_country_id.vat_label" t-esc="o.company_id.account_fiscal_country_id.vat_label" id="inv_tax_id_label"/>
+                                    <t t-else="">Tax ID</t>: <span t-field="o.partner_id.vat"/>
+                                </div>
+                            </t>
+                        </div>
+                    
+                </t>
+
+ 
+
+                <div id="informations" class="row mb-4">
+                            <div class="col-auto col-3 mw-100 mb-2" t-if="o.po_number" name="po_number">
+                                <strong>PO number:</strong>
+                                <p class="m-0" t-field="o.po_number"/>
+                            </div>
+                             <div class="col-auto col-3 mw-100 mb-2" t-if="o.currency_id" name="currency_id">
+                                <strong>Currency:</strong>
+                                <p class="m-0" t-field="o.currency_id"/>
+                            </div>
+                        </div>
+                <xpath expr="//table[@name='invoice_line_table']/thead/tr/th[@name='th_priceunit']" position="before">
+                <th name="th_backorder_quantity" t-if="any(l.left_invoice_qty > 0 for l in o.invoice_line_ids)" class="text-end">
+                    <span>Back Order</span>
+                </th>
+                </xpath>
+
+            <!-- Add Back Order Quantity field after Quantity -->
+
+ 
+           <xpath expr="//table[@name='invoice_line_table']/tbody//td[@name='td_quantity']" position="after">
+            <td class="text-end" t-if="any(l.left_invoice_qty > 0 for l in o.invoice_line_ids)">
+                <span t-field="line.left_invoice_qty" />
+            
+            </td>
+           </xpath>
+           
+
+            <xpath expr="//t[@t-call='account.document_tax_totals_company_currency_template']" position="replace"/>
+
+        </template>
+
+        
+    </data>
+</odoo>

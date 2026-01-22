@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+ 
+<!-- Day in review report tree view -->
+ <record model="ir.ui.view" id="day_in_review_report_tree_view">
+      <field name="name">view.day.review.report</field>
+      <field name="model">account.analytic.line</field>
+      <field name="arch" type="xml">
+      
+      <list  create="false">
+                        <field name="date" />
+                        <field name="employee_id" widget="many2one_avatar_employee" />
+                        
+                         <field name="job_order_name" optional="show" />
+                        <field name="task_workorder" optional="show" />
+                         <field name="edp_work_order_id" optional="hide" />
+                        <field name="workcenter_id" optional="show" />
+                        <field name="release_order_id_1" optional="hide" />
+                        <field name="production_id" optional="hide" />
+                        
+                        <field name="project_id" required="1" options="{'no_create_edit': True, 'no_open': 1}" optional="hide"/>
+                        <field name="task_id" optional="hide" options="{'no_create_edit': True, 'no_open': True}" widget="task_with_hours" context="{'default_project_id': project_id}"/>
+                        <field name="name" optional="hide" required="0"/>
+                        <field name="unit_amount" optional="show" widget="timesheet_uom" sum="Total" decoration-danger="unit_amount &gt; 24 or unit_amount &lt; 0"/>
+                        <field name="company_id" column_invisible="True"/>
+                        <field name="user_id" column_invisible="True"/>
+
+        </list>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="day_in_review_shop_floor_report_tree_view">
+      <field name="name">view.day.review.shop.floor.report</field>
+      <field name="model">mrp.workcenter.productivity</field>
+      <field name="arch" type="xml">
+      
+      <list  create="false">
+
+      <field name="user_id" string="Employee"/>
+                                        <field name="job_oder_id" />
+                                        <field name="detail_no" />
+                                        <field name="workorder_id" column_invisible="1"/>
+                                        <field name="name"/>
+                                        <field name="workcenter_id"/>
+                                        <field name="date_start" />
+                                        <field name="date_end"/>
+                                        <field name="duration" string="Duration(Min)" widget="float_time" sum="Total duration"/>
+                                        <field name="company_id" column_invisible="1"/>
+                                        <field name="workorder_hours" string="Duration(Hour)" widget="float_time" sum="Total hours"/>
+                        
+
+        </list>
+      </field>
+    </record>
+
+
+  
+
+  <!-- Day in review report search view -->
+
+    <record id="view_day_view_report_search" model="ir.ui.view">
+              <field name="name">view.search.by.day.review.menu</field>
+              <field name="model">account.analytic.line</field>
+              <field name="arch" type="xml">
+              <search>
+                  <field name="date"/>
+                  <filter name="today" string="Today" domain="[('date', '&gt;=', datetime.datetime.now().strftime('%Y-%m-%d 00:00:00')),('date', '&lt;=',datetime.datetime.now().strftime('%Y-%m-%d 23:23:59'))]"/>
+                  <field name="project_id"/>
+                  <filter name="labour_hour" string="Labour Hour" domain="[('edp_work_order_id', '!=', False)]"/>
+                  <filter name="support_task" string="Support Task" domain="[('task_id', '!=', False)]"/>
+                  <field name="job_order_id_1"/>
+                  <field name="workcenter_id"/>
+                  <field name="edp_work_order_id"/>
+                  <field name="employee_id"/>
+                  <field name="name"/>
+                  <field name="task_workorder"/>
+
+                  
+
+                  <filter name="month" string="Date" date="date"/>
+                  
+                   <group expand="0" string="Group By">
+                        <filter string="Project" name="groupby_project" domain="[]" context="{'group_by': 'project_id'}"/>
+                        <filter string="Job Order" name="groupby_job" domain="[]" context="{'group_by': 'job_order_id_1'}"/>
+                        <filter string="Work center" name="groupby_work_center" domain="[]" context="{'group_by': 'workcenter_id'}"/>
+                        <filter string="Work Order" name="groupby_workorder" domain="[]" context="{'group_by': 'edp_work_order_id'}"/>
+                        <filter string="Manufracture Order" name="groupby_manufracture" domain="[]" context="{'group_by': 'production_id'}"/>
+                        <filter string="Employee" name="groupby_employee" domain="[]" context="{'group_by': 'employee_id'}"/>
+                    </group>
+                 
+      
+              </search>
+                   
+              </field>
+          </record>
+
+           <record id="view_day_view_report_shop_floor_search" model="ir.ui.view">
+              <field name="name">view.search.by.day.review.shop.floor.menu</field>
+              <field name="model">mrp.workcenter.productivity</field>
+              <field name="arch" type="xml">
+              <search>
+                  <field name="date_start"/>
+                  <filter name="today" string="Today" domain="[('date_start', '&gt;=', datetime.datetime.now().strftime('%Y-%m-%d 00:00:00')),('date_start', '&lt;=',datetime.datetime.now().strftime('%Y-%m-%d 23:23:59'))]"/>
+                  <field name="job_oder_id"/>
+                  <field name="workcenter_id"/>
+                  <field name="detail_no"/>
+                  <field name="user_id"/>
+                  <field name="name"/>
+                  <filter name="filter_date_start" string="Date" date="date_start"/>
+
+                  
+
+                  
+                   <group expand="0" string="Group By">
+                        <filter string="Job Order" name="groupby_job" domain="[]" context="{'group_by': 'job_oder_id'}"/>
+                        <filter string="Work center" name="groupby_work_center" domain="[]" context="{'group_by': 'workcenter_id'}"/>
+                        <filter string="Employee" name="groupby_employee" domain="[]" context="{'group_by': 'user_id'}"/>
+                    </group>
+                 
+      
+              </search>
+                   
+              </field>
+          </record>
+
+<!-- Day in review reprt action -->
+
+    <record model="ir.actions.act_window" id="action_job_day_in_review">
+      <field name="name">Day In Review</field>
+      <field name="res_model">account.analytic.line</field>
+      <field name="view_mode">list</field>
+      <field name="view_id" ref="day_in_review_report_tree_view"/>
+      <field name="domain">[('project_id', '!=', False)]</field>
+      <field name="context">{"search_default_today":1}</field>
+      <field name="search_view_id" ref="view_day_view_report_search"/>
+
+
+      <field name="help" type="html">
+                    <p class="o_view_nocontent_smiling_face">
+                        No Labour Hours Found.
+                  </p>
+                </field>
+    </record>
+
+
+    <!-- Day in review Shop floor reprt action -->
+
+    <record model="ir.actions.act_window" id="action_job_day_in_review_shop_floor">
+      <field name="name">Day In Review of Shop Floor</field>
+      <field name="res_model">mrp.workcenter.productivity</field>
+      <field name="view_mode">list</field>
+      <field name="view_id" ref="day_in_review_shop_floor_report_tree_view"/>
+      <!-- <field name="domain">[('project_id', '!=', False)]</field> -->
+      <field name="context">{"search_default_today":1}</field>
+      <field name="search_view_id" ref="view_day_view_report_shop_floor_search"/>
+
+
+      <field name="help" type="html">
+                    <p class="o_view_nocontent_smiling_face">
+                        No Labour Hours Found.
+                  </p>
+                </field>
+    </record>
+   
+ 
+<!-- report Menu in job parent // Day in review sub menu -->
+
+     <menuitem id="menu_edp_jobs_reports" 
+        name="Reports" 
+        parent="edp_jobs.edp_jobs_root"  
+        sequence="4"/>
+        
+      <menuitem id="menu_job_day_in_review_report" 
+            name="Day In Review"
+            parent="menu_edp_jobs_reports"
+            action="action_job_day_in_review"
+            sequence="1"/>
+
+      <menuitem id="menu_job_day_in_review_manufacture_report" 
+            name="Day In Review of Shop Floor"
+            parent="menu_edp_jobs_reports"
+            action="action_job_day_in_review_shop_floor"
+            sequence="2"/>
+
+         
+
+</odoo>
+
+

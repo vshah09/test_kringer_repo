@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="custom_hr_attendance_view_form" model="ir.ui.view">
+        <field name="name">custom.hr.attendance.form</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.hr_attendance_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Add the actions (buttons) to toggle the state -->
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button name="action_supervisor_approval" string="Supervisor Approval" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_hr_approval" string="HR Approval" type="object" class="oe_highlight" invisible="state != 'supervisor_approval'"/>
+                    <button name="action_payroll_approval" string="PayRoll Approval" type="object" class="oe_highlight" invisible="state != 'hr_approval'"/>
+                    <button name="action_confirm" string="Confirm" type="object" class="oe_highlight" invisible="state != 'payroll_approval'"/>
+                    <!-- <button name="action_confirm" string="Toggle Confirmed" type="object" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'confirmed')]}" /> -->
+                    <button name="action_back" type="object" string="Cancel" invisible="state == 'draft'"/>
+                    <!-- <button name="create_timesheet_attendance" type="object" string="Create"/> -->
+                    <!-- Add the label for the state field -->
+                    <field name="state" widget="statusbar"/>
+                </header>
+            </xpath>
+            <xpath expr="//field[@name='employee_id']" position="replace"/>
+            <xpath expr="//sheet//group" position="before">
+                <div class="oe_button_box" name="button_box">        
+                    <button string="Overview" type="object" name="action_open_attendance_timesheet_report_form" class="oe_stat_button" icon="fa-clock-o"/>
+                    <button string="Planning" class="oe_stat_button" icon="fa-tasks" name="action_view_planning" type="object"/>
+                 </div>
+                <div class="oe_title">
+                    <label for="employee_id" string="Employee"/>
+                    <h1>
+                        <field name="employee_id"/>
+                    </h1>
+                </div>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <!-- Add a field for record date -->
+                <field name="record_date" string="Record Date"/> 
+                <field name="planning_slot_id" invisible="1"/>
+                <!-- Add a notebook for additional notes -->
+                <notebook>    
+                    <!-- Add a page for notes -->
+                    <page name="notes" string="Information">
+                        <!-- Add a field for notes with a placeholder -->
+                        <field name="notes" placeholder="Notes"/>
+                    </page>
+                </notebook>
+            </xpath>
+            <xpath expr="//sheet" position="after">
+                <!-- Insert new elements after the <sheet> tag -->
+                
+                <chatter reload_on_attachment="True" open_attachments="True"/>
+               
+            </xpath>
+        </field>
+    </record>
+    <!-- (MIG18) need to fix for Kringer migration to 18 -->
+    
+    <!-- <record id="custom_hr_attendance_action_greeting_message" model="ir.actions.client">
+        <field name="name">Custom Message</field>
+        <field name="tag">hr_attendance_greeting_message2</field> 
+        <field name="inherit_id" ref="hr_attendance.hr_attendance_action_greeting_message"/>
+    </record> -->
+
+    
+
+    <!-- <record id="hr_attendance_action_greeting_message" model="ir.actions.client">
+        <field name="name">Message</field>
+        <field name="tag">edp_hr_attendance_greeting_message</field>
+    </record>
+
+   <record id="hr_attendance_action_my_attendances" model="ir.actions.client">
+        <field name="name">Attendance</field>
+        <field name="tag">edp_hr_attendance_my_attendances</field>
+        <field name="target">main</field>
+    </record> -->
+    
+    <!-- It will be visible to all the user -->
+    <!-- <menuitem id="edp_timesheet_attendance.menu_hr_attendance_my_attendances" name="Check In / Check Out" parent="hr_attendance.menu_hr_attendance_root" sequence="1" groups="hr.group_hr_user" action="edp_timesheet_attendance.hr_attendance_action_my_attendances"/> -->
+    
+    <!-- It would be visible to all the users -->
+    <menuitem id="menu_hr_attendance_view_attendances" name="Attendances" parent="hr_attendance.menu_hr_attendance_root" sequence="10"/>
+    
+    <!-- It will hide the check In/ Check Out tab which is now replaced with new check In / Check Out menu -->
+     <!-- (MIG18) need to fix for Kringer migration to 18     also can not update missing records--> 
+    <!-- <record model="ir.ui.menu" id="hr_attendance.menu_hr_attendance_my_attendances">
+        <field name="active" eval="False"/>
+    </record> -->
+
+    <!-- It will hide the kiosk mode for all the user  -->
+    <!-- (MIG18) need to fix for Kringer migration to 18     also can not update missing records--> 
+    <!-- <record model="ir.ui.menu" id="hr_attendance.menu_hr_attendance_kiosk_no_user_mode">
+        <field name="active" eval="False"/>
+    </record> -->
+
+    <!-- It will disable the old menu item which is now containaning two more submenu  -->
+    <record model="ir.ui.menu" id="hr_attendance.menu_hr_attendance_view_attendances">
+        <field name="active" eval="False"/>
+    </record>
+    
+    <!-- It will show the reporting menu to the specific groups user -->
+    <record model="ir.ui.menu" id="hr_attendance.menu_hr_attendance_reporting">
+        <!-- <field name="groups" eval="False"/> -->
+        <!-- <field name="groups_id" eval="[(4, ref('base_user_role.group_hr')), (4, ref('base_user_role.group_plan_supervisor'))]"/> -->
+        <field name="groups_id" eval="[Command.set([ref('base_user_role.group_hr'), ref('base_user_role.group_plan_supervisor')])]"/>
+    </record>
+
+</odoo>

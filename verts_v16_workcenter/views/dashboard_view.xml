@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="mrp_action_dashboard" model="ir.actions.client">
+            <field name="name">Dashboard</field>
+            <field name="tag">verts_v16_workcenter</field>
+        </record>
+
+        <menuitem id="menu_mrp_dashboards"
+                  name="Dashboard"
+                  action="verts_v16_workcenter.mrp_action_dashboard"
+                  parent="mrp.menu_mrp_root"
+                  sequence="0"/>
+</odoo>

@@ -1,0 +1,24 @@
+<odoo>
+    <record id="early_start_review_form_view" model="ir.ui.view">
+        <field name="name">early.start.review.form</field>
+        <field name="model">early.start.review</field>
+        <field name="arch" type="xml">
+            <form string="Early Start">
+                <sheet>
+                    <group>
+                        <field name="id" invisible="1"/>
+                        <field name="attendance_report_id" invisible="1"/>
+                        <field name="review_status" widget="radio" string="Type:" readonly="id"/>
+                        <field name="reason_id" placeholder="Reason....." required="1" readonly="id"/>
+                    </group>
+                    
+                    <footer>
+                        <button name="action_save" string="Save" type="object" class="btn fa fa-check text-success" invisible="id"/>
+                        <button name="action_close" string="Close" type="object" class="btn fa fa-times-circle text-danger" special="cancel"/>  
+                    
+                    </footer>
+                </sheet>            
+            </form>
+        </field>
+    </record>
+</odoo>

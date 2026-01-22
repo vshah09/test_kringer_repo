@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template xml:space="preserve">
+    <t t-extend="HrAttendanceGreetingMessage">
+        <t t-jquery="button.o_hr_attendance_button_dismiss" t-operation="before">
+            <t t-if="widget.attendance">
+                <t t-if="widget.attendance.check_out">
+                    <div class="flex-grow-1 fs-2 mx-2" style="padding: 10px;">
+                        <button class="o_hr_attendance_button_dismiss_review align-self-center btn btn-success btn-lg px-5 py-3">
+                            <i t-attf-class="fa fa-2x fa-check-square-o align-middle"/>
+                            <span class="fs-2" t-if="widget.attendance.check_out">REVIEW HOURS</span>
+                        </button>
+                    </div>
+                </t>
+            </t>
+        </t>
+        <t t-jquery="button.o_hr_attendance_button_dismiss" t-operation="before">
+            <t t-if="widget.attendance">
+                <t t-if="!widget.attendance.check_out">
+                    <div class="flex-grow-1 fs-2 mx-3" style="padding: 10px;">
+                        <button class="o_hr_attendance_button_dismiss_station align-self-center btn btn-success btn-lg px-5 py-3">
+                            <span class="fs-2" t-if="!widget.attendance.check_out">Select Station</span>
+                            <i t-attf-class="fa fa-2x fa-wrench align-middle"/>
+                        </button>
+                        <t t-if="!widget.is_general_employee">
+                            <button class="o_hr_attendance_button_open_my_tasks align-self-center btn btn-success btn-lg px-5 py-3">
+                                <span class="fs-2" t-if="!widget.attendance.check_out">My Tasks</span>
+                                <i t-attf-class="fa fa-2x fa-list align-middle"/>
+                            </button>
+                        </t>
+                        <!-- <button class="o_hr_attendance_button_open_my_tasks align-self-center btn btn-success btn-lg px-5 py-3">
+                            <span class="fs-2" t-if="!widget.attendance.check_out">My Tasks</span>
+                            <i t-attf-class="fa fa-2x fa-list align-middle"/>
+                        </button> -->
+                    </div>
+                    <!-- <div class="flex-grow-1 fs-2 mx-3" style="padding: 10px;">
+                        <button class="o_hr_attendance_button_open_my_tasks align-self-center btn btn-success btn-lg px-5 py-3">
+                            <span class="fs-2" t-if="!widget.attendance.check_out">My Tasks</span>
+                            <i t-attf-class="fa fa-2x fa-list align-middle"/>
+                        </button>
+                    </div>   -->
+                </t>
+            </t>
+        </t>
+    </t>
+
+    <!-- Adding an option to select station on top of check out too -->
+    <t t-extend="HrAttendanceCheckInOutButtons">
+        <t t-jquery="div" t-operation="before">
+            <t t-if="checked_in">
+                <div class="flex-grow-1">
+                    <button class="o_hr_attendance_button_dismiss_station align-self-center btn btn-success btn-lg px-5 py-3 mt-4 mb-2">
+                        <i t-attf-class="fa fa-2x fa-wrench align-middle"/>
+                        <span class="fs-2" t-if="checked_in">Select Station</span>
+                    </button>
+                    <t t-if="!widget.is_general_employee">
+                        <button class="o_hr_attendance_button_open_my_tasks align-self-center btn btn-success btn-lg px-5 py-3 mt-4 mb-2">
+                            <i t-attf-class="fa fa-2x fa-list align-middle"/>
+                            <span class="fs-2" t-if="checked_in">My Tasks</span>
+                        </button>
+                    </t>
+
+                    <!-- <button class="o_hr_attendance_button_open_my_tasks align-self-center btn btn-success btn-lg px-5 py-3 mt-4 mb-2">
+                        <i t-attf-class="fa fa-2x fa-list align-middle"/>
+                        <span class="fs-2" t-if="checked_in">My Tasks</span>
+                    </button> -->
+                </div>
+                <!-- <div class="flex-grow-1">
+                    <button class="o_hr_attendance_button_open_my_tasks align-self-center btn btn-success btn-lg px-5 py-3 mt-4 mb-2">
+                        <i t-attf-class="fa fa-2x fa-list align-middle"/>
+                        <span class="fs-2" t-if="checked_in">My Tasks</span>
+                    </button>
+                </div>                 -->
+            </t>
+        </t>
+    </t>
+
+    
+    
+</template>

@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+     <data>
+        <record id="kringer_job_order_form_view_inherit_shipping" model="ir.ui.view">
+            <field name="name">job.order.shipping.field.inherite</field>
+            <field name="model">job.order</field>
+            <field name="inherit_id" ref="verts_v16_kringer_order.kringer_job_order_form_view"/>
+            <field name="arch" type="xml">
+
+
+            <!-- Added Customer/Shipping Tab after Other Info Tab to display customer and shipping info  -->
+                <xpath expr="//notebook//page[@name='purchasing']" position="before">
+                        <page name="shipping_info" string="Customer/Shipping">
+                           <div class="row">
+                                <div class="col-5">
+                                    <group string="JOB Location Information">
+                                        <field name="company_id" style="width:25em" string="Prep"/>
+                                        <field name="state" widget="selection" readonly="state in ('close', 'invoice')" style="width:25em" required="1" string="Prep Status"/>
+                                       
+                                        <br/><br/>
+                                       
+                                        <field name="currency_id" style="width:20em" options="{'no_create':True,'no_open':True}" required="1" readonly="state in ('close', 'invoice')"/>
+                                        <field name="create_date" readonly="1"/>
+                                        <field name="create_uid" readonly="1" options="{'no_create': True,'no_open':True}"/>
+                                    </group>
+                                    <group string="Primary Quote Information">
+                                       
+                                        <field name="engineer_contact" options="{'no_create': True,'no_open':True}" readonly="state in ('close', 'invoice')"/>
+                                        <field name="eng_contact_phone" readonly="1"/>
+                                        <field name="eng_contact_mobile" readonly="1"/>
+                                        <field name="eng_contact_email" readonly="1"/>
+                                    </group>
+                                </div>
+                                <div class="col-5">
+                                    <group string="Customer Information">
+                                    <field string="Address" name="contact_address_complete"/>                   
+                                    <field name="phone" string="Phone"/>
+                                    <field name="email" string="Email"/>
+                                    </group>
+                                    <group name="ship-to" string="Ship To Information" readonly="state in ('close', 'invoice')">
+                                     <field name="ship_to_id" string="Ship To" domain="['|',('type', '=', 'delivery'),('is_company','=',True)]" options="{'no_create': True}"/>
+                                    </group>
+                                </div>
+                                <div class="col-2">
+                                    <group string="Shipping Information">
+                                        <field name="customer_pick_up" readonly="state in ('close', 'invoice')"/>
+                                        <field name="ews_freight" readonly="state in ('close', 'invoice')"/>
+                                      
+                                        <field name="max_units_load" readonly="state in ('close', 'invoice')"/>
+                                      
+                                    </group>
+                                </div> 
+                            </div>
+                       
+                        </page>
+
+                </xpath>
+               
+
+            </field>
+        </record>
+
+     
+
+  
+    </data>
+    
+</odoo>

@@ -1,0 +1,98 @@
+"id","type","city","company_id/id","company_type","country_id/id","email","mobile","name","comment","phone","state_id/id","street","street2","zip","website","supplier"
+"__export__.res_partner_6998","Contact","NORTH YORK","__export__.res_company_3","Company",,,,"3M CANADA INC.",,,,"155 LESMILL ROAD","PO BOX 1500","M3B 2T8","http://3m canada.ca","True"
+"__export__.res_partner_7036","Contact","JACKSON","__export__.res_company_3","Company",,"TORUMLER@ALRO.COM",,"ALRO PLASTICS",,"5177875500",,"2218 ENTERPRISE DRIVE",,"49204","http://WWW.ALRO.COM","True"
+"__export__.res_partner_7037","Contact","DETROIT","__export__.res_company_3","Company",,,,"ALRO STEEL CORPORATION",,"3133668000",,"18695 SHERWOOD AVE",,"48234-2813","HTTP://WWW.ALRO.COM","True"
+"__export__.res_partner_14094","Contact","Adrian","__export__.res_company_3","Company",,"dawn.black@anddev.com",,"Anderson Development Company",,,"base.state_us_35","1415E Michigan Street",,"49221",,"True"
+"__export__.res_partner_7056","Contact","GENEVA","__export__.res_company_3","Company",,,,"ARC RUBBER INC.","10-06-95
+FASTENAL PT NO. 63428; L11500C 11"" BLACK TY
+5000 PC'S @ $4.18/C","4404664555",,"100 WATER STREET",,"44041","http://WWW.ARCRUBBER.COM ","True"
+"__export__.res_partner_7065","Contact","SARNIA","__export__.res_company_3","Company",,,,"ASA ALLOYS",,"5193361936",,"1195 MICHENER ROAD","UNITS 6-10","N7S 4W3","HTTP://WWW.ASAALLOYS.COM/","True"
+"__export__.res_partner_78","Contact","Oldcastle","__export__.res_company_3","Company","base.ca",,,"CANADIAN IPG",,"519-916-1106 ","__export__.res_country_state_61","1895 BLACKACRE DR",,"N0R 1L0",,"True"
+"__export__.res_partner_13383","Contact","Rochester Hills","__export__.res_company_3","Company","base.us","Fenton.Elise@recticel.com",,"Carpenter Americas, Inc",,"248-243-3120","base.state_us_35","2923 Technology Drive",,"48309",,"True"
+"__export__.res_partner_8341","Contact","SAINT LOUIS","__export__.res_company_3","Company",,"Sandie.Miller@chemline.netdonotsend",,"CHEMLINE INC.",,"3146642230",,"5151 NATURAL BRIDGE",,"63115",,"True"
+"__export__.res_partner_13714","Contact","ASHTABULA","__export__.res_company_3","Company","base.us",,,"Chromaflo Technologies",,,"base.state_us_30","2600 MICHIGAN AVE","P.O. BOX 816","44004",,"True"
+"__export__.res_partner_18321","Contact","Bolingbrook","__export__.res_company_3","Company","__export__.res_country_272","brian.clark@clarkfoam.net",,"Clark Foam ProductsCorp",,"630-226-5900","base.state_us_14","655 Remington Blvd",,"60440",,"True"
+"__export__.res_partner_8717","Contact","GREENVILLE","__export__.res_company_3","Company",,"WILLIAM.MANN@CONPEARL.COM","8649916548","CON PEARL NORTH AMERICA INC","ALL ORDERS UNDER 250 SHEETS SUBJECT TO $150 PROCESSING FEE","8643650737",,"6400 AUGUSTA ROAD SUITE 101",,"29605-3752",,"True"
+"__export__.res_partner_13576","Contact","PERRYSBURG","__export__.res_company_3","Company",,"WKIBBEE@COOLSEALUSA.COM",,"COOLSEAL U.S.A",,"419-666-1111","base.state_us_30","232 J STREET","AMPOINT INDUSTRIAL PARK","43551",,"True"
+"__export__.res_partner_18495","Contact","London","__export__.res_company_3","Company","__export__.res_country_271",,,"Crawford Metal (London)",,"519-659-2080","__export__.res_country_state_154","3101 Gore Road",,"N5V 5C8",,"True"
+"__export__.res_partner_8450","Contact","Leamington","__export__.res_company_3","Company","base.ca",,,"E-DATA Plus.",,,"__export__.res_country_state_154","38 Erie St. N. ",,"N9G 0C1",,"True"
+"__export__.res_partner_7285","Contact","London","__export__.res_company_3","Company",,"customerservice_ON@emplastic.com",,"E.M. PLASTIC & ELECTRIC PRODUCTS LTD.","OLD ADDRESS: 1485 LAUZON ROAD, WINDSOR, ON., N8S 3N2
+OLD TEL: 1-519-944-9800 / FAX: 1-519-944-3245","5197370707","__export__.res_country_state_61","546 Admiral Drive",,"N5V 4L4","http://www.emplastic.com/","True"
+"__export__.res_partner_5224","Contact",,"__export__.res_company_3","Company",,"le@ennstex.com",,"ENNSTEXTILE",,"519773-8990",,,,,,"True"
+"__export__.res_partner_8582","Contact","AYLMER","__export__.res_company_3","Company","base.ca","INFO@ENNSTEX.COM",,"ENNS TEXTILE PACKAGING SOLUTIONS","RFQ MUST GO TO SIGMAPAC","5197738990","__export__.res_country_state_61","516 JOHN ST N","UNIT 2-1T","N5H 0A6",,"True"
+"__export__.res_partner_7312","Contact","Oldcastle","__export__.res_company_3","Company",,"pmolle@essexmetals.com",,"ESSEX METALS",,"5197371110",,"1905 Blackacre Drive",,"N0R 1L0","http://www.essexmetals.com/","True"
+"__export__.res_partner_7311","Contact","ESSEX","__export__.res_company_3","Company",,"PURCHASING@ESSEXWELD.COMdonotsend",,"ESSEX WELD SOLUTIONS LTD. 3",,"5197769153",,"340 ALLEN AVE",,"N8M3G6",,"True"
+"__export__.res_partner_6451","Contact","LEAMINGTON","__export__.res_company_3","Company","base.ca","purchasing_group@essexweld.com",,"EWS LEAMINGTON",,,"__export__.res_country_state_61","50 VICTORIA AVE NORTH",,"N8H2W1",,"True"
+"__export__.res_partner_13771","Contact","LANSING","__export__.res_company_3","Company",,,,"FLUID CHILLERS INC.",,"517-484-9190","base.state_us_35","2730 ALPHA ACCESS DRIVE",,"48910",,"True"
+"__export__.res_partner_18248","Contact","Leamington","__export__.res_company_3","Company","base.ca",,,"FullScale Electric",,"519-965-0053","__export__.res_country_state_154","5 Fischer Cr",,"N8H 4S6",,"True"
+"__export__.res_partner_5063","Contact","ELKHART","__export__.res_company_3","Company",,,,"GASKA TAPE ",,"8004275214",,"1810 W. LUSHER AVE",,"46514",,"True"
+"__export__.res_partner_7360","Contact","WINDSOR","__export__.res_company_3","Company",,"tomglspi@primus.ca",,"GREAT LAKES SAFETY PRODUCTS INC.","PRICING PER PO,S TO DATE:
+
+MAY 21ST., 1993
+FITTERS GLOVES..............$17.90 DOZ
+GL-1004 SAFETY LENSES.......$31.80 DOZ. PAIR
+
+MAY 31ST., 1993
+FITTERS GLOVES..............$15.65 DOZ
+WELDERS GLOVES..............$ 2.85 PAIR
+
+JUNE 7TH., 1993
+DISPOSABLE EAR PLUGS........$29.00 BOX
+WELDERS EYE EASE............$4.55 BOTTLE
+
+JUNE 8TH., 1993
+#1532-R REPLACEMENT LENSES..$ 2.35 PAIR
+#1532 SAFETY GLASSES........$ 3.45 PAIR
+
+JUNE 28TH., 1993
+FITTERS GLOVES..............$15.65 DOZ.
+WELDERS EYE EASE............$ 4.55 BOTTLE
+PAINT MASK FILTERS..........$28.00 BOX (6 UNITS)
+DUST MASK...................$16.45 BOX (20 UNITS)
+
+","5199726605",,"3356 WALKER ROAD",,"N8W 3S1","http://www.greatlakessafetyproducts.com/","True"
+"__export__.res_partner_8445","Contact","WINDSOR","__export__.res_company_3","Company",,"JEREMY@GREEN-PROCESSING.COM",,"GREEN PROCESSING COMPANY INC",,"5192551600",,"2249 SOUTH CAMERON",,"N9B 3P6",,"True"
+"__export__.res_partner_13739","Contact","Edina","__export__.res_company_3","Company",,"jimk@heigltech.com",,"Heigl Adhesives",,,"base.state_us_36","7667 Cahill RD ","Suite 100","55439",,"True"
+"__export__.res_partner_13753","Contact","BRIDGEVILLE","__export__.res_company_3","Company","base.us","chase.hubbell@us.hennecke.com",,"HENNECKE INC.",,"1-724-271-3062","base.state_us_39","1000 ENERGY DRIVE",,"15017","http://www.henneckeinc.com","True"
+"__export__.res_partner_13975","Contact","Pickering","__export__.res_company_3","Company","base.ca","mike.roberts@hmft.com",,"HMFT Inc- Pickering",,"800-628-5823","__export__.res_country_state_61","902 Dillingham Road",,"L1W 1Z6",,"True"
+"__export__.res_partner_8070","Contact","OLDCASTLE","__export__.res_company_3","Company",,"ORDER@ICSLASER.NET","5197960741","ICS LASER TECHNOLOGIES, INC.","MARK THOMAS","5197378888",,"5325 BRENDAN LANE ",,"N0R1L0","http://WWW.ICSLASER.NET","True"
+"__export__.res_partner_7422","Contact","WINDSOR","__export__.res_company_3","Company","base.ca",,,"INDUSTRIAL TOOL & SUPPLIES",,"5199699260","__export__.res_country_state_61","3300 WALKER ROAD",,"N8W 3S1",,"True"
+"__export__.res_partner_195","Contact","Mississauga","__export__.res_company_3","Company","base.ca","Angelo.Pagliuca@insight.com",,"INSIGHT",,"800.467.4448","__export__.res_country_state_61","2425 Matheson Blvd E #743",,"L4W 5K4",,"True"
+"__export__.res_partner_18339","Contact","Erie","__export__.res_company_3","Company",,"rick.reinbolt@instacote.com",,"InstaCote",,"734-847-5260","__export__.res_country_state_209","160 C Lavoy Road",,"48133",,"True"
+"__export__.res_partner_8562","Contact","RUTHVEN","__export__.res_company_3","Company",,"INFO@JIREHTOOLS.CA","5197948427","JIREH TOOLS",,"5193251212",,"1548 COUNTRY RD 34",,"N0P 2G0",,"True"
+"__export__.res_partner_8469","Contact","OLDCASTLE","__export__.res_company_3","Company","base.ca","kbcoc@kbctools.com",,"KBC TOOLS & MACHINERY",,"5197377000","__export__.res_country_state_61","5080 O'NEIL",,"N9A 6J3",,"True"
+"__export__.res_partner_7461","Contact","TORONTO","__export__.res_company_3","Company",,,,"KERRY INDUSTRIES LIMITED",,"4162917106",,"5250 FINCH AVENUE EAST, UNIT 8 & 9",,"M1S 5A4",,"True"
+"__export__.res_partner_18195","Contact","Brampton","__export__.res_company_3","Company","__export__.res_country_271","jpeterson@lairdplastics.com",,"Laird Plastics",,,"__export__.res_country_state_154","155 Orenda Road, Unit 4",,"L6W1W3",,"True"
+"__export__.res_partner_8572","Contact","WEST DEPTFORD","__export__.res_company_3","Company",,"NADIYA@LAMATEK.COM",,"LAMATEK",,,,"1226 FOREST PARKWAY",,"08066","http://WWW.LAMATEK.COM","True"
+"__export__.res_partner_7504","Contact","BLENHEIM","__export__.res_company_3","Company",,"pfenton@libbymfg.com ",,"LIBBY MANUFACTURING COMPANY LIMITED",,"5197359421",,"19376 GORE ROAD",,"N0P 1A0",,"True"
+"__export__.res_partner_384","Contact","Ayr","__export__.res_company_3","Company","base.ca","psmith@liftsafeinspections.com",,"LIFTSAFE ENGINEERING",,"519-896-2430 ext. 110","__export__.res_country_state_61","306 Darrell Drive",,"N0B 1E0",,"True"
+"__export__.res_partner_7554","Contact","CHICAGO","__export__.res_company_3","Company",,"cle.sales@mcmaster.com",,"MCMASTER-CARR SUPPLY COMPANY",,"3309955500",,,"PO BOX 4355","60680",,"True"
+"__export__.res_partner_14218","Contact","Leamington","__export__.res_company_3","Company","base.ca","hvogt@phoenixcncmachining.com",,"Phoenix CNC Machining",,,"__export__.res_country_state_61","912 Mersea Road 6",,"N8H3V8",,"True"
+"__export__.res_partner_8496","Contact"," KITCHENER","__export__.res_company_3","Company",,"BBROADERS@PIEDMONTPLASTICS.COM",,"PIEDMONT PLASTICS",,"5197256111",,"550 TRILLIUM DR UNIT 8",,"N2R 1K3","http://WWW.PIEDMONTPLASTICS.COM","True"
+"__export__.res_partner_18214","Contact","Woodbridge","__export__.res_company_3","Company",,,,"Plas-Tech",,"416-736-0004","__export__.res_country_state_154","350 Vaughan Valley Blvd",,"L4H 3C3",,"True"
+"__export__.res_partner_12323","Contact","Gral. Escobedo","__export__.res_company_3","Company","base.mx",,,"PROTE SA DE CV",,"528182390212","__export__.res_country_state_103","Raul Caballero Escamilla #407","Col. Union Agropecuaria Lazaro Cardenas","66053",,"True"
+"__export__.res_partner_7743","Contact","London","__export__.res_company_3","Company",,,,"RUSSEL METALS INC",,"519-451-1140","__export__.res_country_state_61","685 Hale Street",,"N5W1J1",,"True"
+"__export__.res_partner_7756","Contact","HAMILTON","__export__.res_company_3","Company",,,,"SAMUEL SON & COMPANY LIMITED (HAMILTON)",,"9055471931",,"1835 BURLINGTON STREET EAST",,"L8H 3L5",,"True"
+"__export__.res_partner_18213","Contact","Hamilton","__export__.res_company_3","Company",,"Brandon.Rigg@samuel.com","905-301-2075","Samuel, Son & Co",,"905-573-9100","__export__.res_country_state_61","410 Nash Road North",,"L8H 7R9",,"True"
+"__export__.res_partner_13601","Contact","TORONTO","__export__.res_company_3","Company",,"order@sculpturesupply.com",,"SCULPTURE SUPPLY CANADA",,,"__export__.res_country_state_61","345 MUNSTER AVE",,"M8Z 3C6",,"True"
+"__export__.res_partner_7773","Contact","WATERVILLE","__export__.res_company_3","Company",,"orders@seagateplastics.com",,"SEAGATE PLASTICS",,"4198785010",,"1110 DISHER DRIVE",,"43566",,"True"
+"__export__.res_partner_8615","Contact","EL CAJON","__export__.res_company_3","Company",,"INFO@SHEFFIELDCUTTINGEQUIP.COM",,"SHEFFIELD CUTTING EQUIPMENT","VELCRO/RUBBER CUTTING MACHINE","6192800278",,"460 CYPRESS LANE",,"92020","http://SHEFFIELDCUTTINGEQUIP.COM","True"
+"__export__.res_partner_8095","Contact","COMBER","__export__.res_company_3","Company",,"dlrgshuttleworth@gosfieldtel.com#http://dlrgshuttleworth@gosfieldtel.com#shuttleworthupholstery@teksavvy.com","5199804474","SHUTTLEWORTHS UPHOLSTERY",,"5199804474",,"6335 TAYLOR AVE",,,,"True"
+"__export__.res_partner_13866","Contact","MADISON HEIGHTS","__export__.res_company_3","Company","base.us","advanced.resins@us.sika.com",,"SIKA CORPORATION ",,,"base.state_us_35","30800 STEPHENSON HIGHWAY",,"48071",,"True"
+"__export__.res_partner_18185","Contact","Pasadena","__export__.res_company_3","Company","base.us","daniel@silverfernchemical.com",,"Silver Fern Chemical",,,"base.state_us_44","13103 Bay Park Road","Suite B","77507",,"True"
+"__export__.res_partner_18242","Contact","Toronto","__export__.res_company_3","Company","base.ca","azelau@sircomachinery.com",,"SIRCO MACHINERY",,"416-255-1321","__export__.res_country_state_154","40 Jutland Road",,"M8Z 2G9",,"True"
+"__export__.res_partner_108","Contact","Windsor","__export__.res_company_3","Company","base.ca",,,"SKY INDUSTRIAL",,"519-737-7004 ","__export__.res_country_state_61","1560 Moro Drive",,"N9A 6J3",,"True"
+"__export__.res_partner_13552","Contact","Boisbriand","__export__.res_company_3","Company","__export__.res_country_271","commande@spark-co.com",,"Spark",,,"__export__.res_country_state_119","4900 Ambroise-Lafortune","Unit 9 ","J7H 1S6",,"True"
+"__export__.res_partner_13501","Contact","LONDON","__export__.res_company_3","Company",,"Design@srdltd.ca",,"SRD",,"519 451 1232 EXT 103","__export__.res_country_state_61","105 Bessemer Road","Unit #5","N6E 1P9",,"True"
+"__export__.res_partner_14055","Contact","Windsor","__export__.res_company_3","Company","base.ca","apageau@sterlingfuels.ca",,"Sterling Fuels",,"5192534694","__export__.res_country_state_61","3665 Russell Street",,"N9C 1E9",,"True"
+"__export__.res_partner_8009","Contact","TECUMSEH","__export__.res_company_3","Company",,,,"STOCK",,,,,,"N9A 6J3",,"True"
+"__export__.res_partner_343","Contact","Oldcastle","__export__.res_company_3","Company",,"bgross@liftservices.ca",,"Sunbelt Rentals-",,"519-737-9848","__export__.res_country_state_61","2000 North Talbot Rd",,"N9G 0C1",,"True"
+"__export__.res_partner_18238","Contact","Windsor","__export__.res_company_3","Company","base.ca","info.ca@telsonic.com",,"Telesonic Ultrasonics",,"5199159900","__export__.res_country_state_61","3215 Jefferson Blvd","Suite 301","N8T 2W7",,"True"
+"__export__.res_partner_7870","Contact","TILBURY","__export__.res_company_3","Company",,,,"TILBURY STEEL SERVICE CENTRE INC.",,"5196820000",,"37 MILL STREET WEST",,"N0P 2L0",,"True"
+"__export__.res_partner_8379","Contact","MCGREGOR","__export__.res_company_3","Company",,"SALES@TIMBERWOLFGROUP.COM",,"TIMBERWOLF FOREST PRODUCTS","OUR FREIGHT","5197269653",,"7781 HOWARD AVE.",,"N0R1J0",,"True"
+"__export__.res_partner_13938","Contact","Louisville","__export__.res_company_3","Company","base.us","info@toplinemh.com",,"Top Line Material Handling",,"502-297-8686 ","base.state_us_18","2600 Holloway Road",,"40299 ",,"True"
+"__export__.res_partner_18355","Contact","Changzhou","__export__.res_company_3","Company","base.cn","louise@topsunfoam.com",,"TopSun",,"008618915897870","__export__.res_country_state_228","No2-907# Dianya Plaza","Xinbei District","213022",,"True"
+"__export__.res_partner_7930","Contact","STANDISH","__export__.res_company_3","Company",,"megan.osier@vantageplastics.comDONOTSEND",,"VANTAGE PLASTICS",,"9898461029",,"1415 WEST CEDAR",,"48658",,"True"
+"__export__.res_partner_7931","Contact","BRAMPTON","__export__.res_company_3","Company",,,,"VELCRO CANADA LIMITED",,"9057911630",,"114 EAST DRIVE",,"L6T 1C1",,"True"
+"__export__.res_partner_7962","Contact","WINDSOR","__export__.res_company_3","Company",,"MGOSSELIN@WFSLTD.COM",,"WINDSOR FACTORY SUPPLY LIMITED",,"5193265767",,"730 E.C. ROW EAST",,"N8Y 3J3",,"True"
+"__export__.res_partner_8415","Contact","ELKHART","__export__.res_company_3","Company","base.us",,,"WORLD WIDE FOAM LTD. ",,"5749688268","base.state_us_15","1806 Conant Street",,"46516","HTTP://WWW.WORLDWIDEFOAM.COM/","True"

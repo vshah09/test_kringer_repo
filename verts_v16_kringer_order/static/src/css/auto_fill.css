@@ -1,0 +1,26 @@
+#list_matches td {
+    padding-left: 7px !important;
+    padding-right: 7px !important;
+    padding-top: 3px !important;
+    padding-bottom: 3px !important;
+}
+#list_matches td:hover{
+    background: lightgray;
+}
+.list_matches{
+    width: 100%;
+    cursor: pointer;
+}
+#list_matches{
+    z-index: 1051;
+    position: absolute;
+    background: #ffffff;
+    overflow-y: scroll;
+    height: auto;
+    display:none;
+    width: 42% !important;
+    border: 1px solid #E5E5E5;
+    font-size: 16px;
+    padding: 5px 0px;
+    font-weight: 400;
+}

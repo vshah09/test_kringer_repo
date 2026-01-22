@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="mrp_bom_form_view_support_task" model="ir.ui.view">
+            <field name="name">mrp.bom.form.support.task</field>
+            <field name="model">mrp.bom</field>
+            <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+            <field name="arch" type="xml">
+                <page name="miscellaneous" position="before">
+                    <page name="Support Task">
+                        <field name="project_task_ids" widget="section_and_note_one2many" on_change="1">
+                            <list string="Support Task" editable="bottom" delete="False">
+                                <field name="sequence" widget="handle" invisible="display_type == 'line_section'"/>
+                                <field name="display_type" column_invisible="1"/>
+                                <field name="name" readonly="display_type == 'line_section'" widget="section_and_note_text" optional="show"/>
+                                <field name="job_order_id" column_invisible="1"/>
+                                <field name="user_ids" widget="many2many_tags"/>
+                                <field name="allocated_hours"/>
+                                <field name="effective_hours" column_invisible="1"/>
+                                <field name="remaining_hours" column_invisible="1"/>
+                                <field name="is_bom_locked" column_invisible="1"/>
+                                <button name="open_custom_form" type="object" class="fa fa-fw o_button_icon fa-external-link" invisible="1"/>
+                                <button name="unlink" class="o_list_record_remove text-center fa fa-trash-o" type="object" invisible="display_type == 'line_section' or is_bom_locked == True"/>
+                                <control>
+                                    <create string="Add a line"/>
+                                    <button name="action_import_engineering_task_bom" class="btn-link" type="object" string="Import Engineering Task" context="{'active_id': parent.id}"/>
+                                    <button name="action_import_shop_floor_task_bom" class="btn-link" type="object" string="Import Shop Floor Task" context="{'active_id': parent.id}"/>
+                                </control>
+                            </list>
+                        </field>
+                    </page>
+                </page>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="purchase_order_form_inherit_add_import_details" model="ir.ui.view">
+            <field name="name">purchase.order.line.tree.addimportdetails</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='product_id']" position="attributes">
+                    <attribute name="domain">[('categ_id.type','=','rm')]</attribute>
+                    <attribute name="options">{'no_create':True}</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='product_qty']" position="after">
+
+                        <field name="product_uom_qty" string="To Receive Qty"  optional="hide"></field>
+                   
+                </xpath>
+                <!-- This adds a button in existing tree to add import details -->
+                <xpath expr="//control" position="inside">
+                    <button name="action_add_import_details" class="btn-link" type="object" string="Add import details" context="{'active_id': parent.id}"/>
+                </xpath>
+                <!-- <xpath expr="//notebook//page[position()=1]//list//field[@name='price_unit']" position="before">
+                    <button name="open_quantity_allocation" title="Open Job Quantity Allocation Wizard" type="object" class="fa fa-external-link btn btn-secondary"/>
+                </xpath> -->
+            </field>
+        </record>
+    </data>
+</odoo>

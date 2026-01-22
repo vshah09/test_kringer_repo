@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+      <record id="hr_employee_view_inherit" model="ir.ui.view">
+          <field name="name">hr.employee.form.inherit</field>
+          <field name="model">hr.employee</field>
+          <field name="inherit_id" ref="hr.view_employee_form"/>
+          <field name="arch" type="xml">
+              <xpath expr="//page[@name='public']//field[@name='resource_calendar_id']" position="after">
+                <field name="shift_roster_id"/>
+              </xpath>
+              <xpath expr="//form//field[@name='coach_id']" position="after">
+                <field name="workcenter_type_id"/>
+              </xpath>
+              <xpath expr="//page[@name='hr_settings']" position="after">
+                <page string="Shift Allocation">
+                      <field name="shift_roster_line">
+                          <list editable="bottom" delete="0" create="0">
+                              <field name="shift_roster_id"/>
+                              <field name="employee_id"/>
+                              <field name="start_date"/>
+                              <field name="end_date"/>
+                              <field name="resource_calendar_id"/>
+                          </list>
+                      </field>
+                  </page>
+              </xpath>
+          </field>
+      </record>
+
+      <record id="view_attendance_tree_view_inherit" model="ir.ui.view">
+          <field name="name">resource.calendar.attendance.tree.inherit</field>
+          <field name="model">resource.calendar.attendance</field>
+          <field name="inherit_id" ref="resource.view_resource_calendar_attendance_tree"/>
+          <field name="arch" type="xml">
+              <xpath expr="//field[@name='date_to']" position="after">
+                <field name="working_hours"/>
+              </xpath>
+          </field>
+      </record>
+
+</odoo>

@@ -1,0 +1,225 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <record id="mrp_bom_line_view_form_inherited" model="ir.ui.view">
+            <field name="name">mrp.bom.line.form.inherit.operation</field>
+            <field name="model">mrp.bom.line</field>
+            <field name="inherit_id" ref="verts_v16_kringer_order.mrp_bom_line_view_form"/>
+            <field name="arch" type="xml">
+                <!-- When user tries to create a product in bom line they would have not be able to create product directly 
+                It will ask user to edit the fields  -->
+                <xpath expr="//field[@name='product_id']" position="attributes">
+                    <attribute name="options">{'no_create': True}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='from_component_id']" position="attributes">
+                    <attribute name="options">{'no_create': True}</attribute>
+                </xpath>
+
+                <!-- User would have to create and edit the partner id here , they would not be able to create directly. -->
+                <xpath expr="//field[@name='partner_id']" position="attributes">
+                    <attribute name="options">{'no_quick_create': True}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='bom_prep_operation_line_ids']" position="before">
+                    <button name="update_default_product_prep_operation" string="Update default product Operation" type="object" class="oe_highlight, btn-primary"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="mrp_bom_form_view_extend" model="ir.ui.view">
+            <field name="name">mrp.bom.form.inherit</field>
+            <field name="model">mrp.bom</field>
+            <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='code']" position="after">
+                    <field name="currency_id" create="false" invisible="1"/>
+                </xpath>
+                <page name="operations" position="after">
+                        <!-- <script type="text/javascript" src="/edp_bom_summary/static/src/js/open_wizard.js"></script> -->
+                    <page name="Summary">
+                        <field name="total_rack_weight" invisible="1"/>
+                        <field name="total_prep_labour" invisible="1"/>
+                        <field name="total_setup_time" invisible="1"/>
+                        <field name="total_engineering_task_hours" invisible="1"/>
+                        <field name="total_shop_task_hours" invisible="1"/>
+                        <group class="d-flex">
+                            <group string="Cost Chart" class="ml-4 mr-4 bom_summary w-100" style="max-width: 20% !important;">
+                                <!-- <div  style="width:400px !important;"> -->
+                                <div>
+                                <!-- widget="custom_o2m_widget" -->
+                                <field name="summary_cost_chart_ids" nolabel="1" widget="custom_o2m_widget">
+                                <list editable="bottom" create="0" delete="0">
+                                <field name="name" nolabel="1" readonly="1" force_save="1"/>
+                                <field name="cost_rate_type" column_invisible="1"/>
+                                <field name="rate" nolabel="1" force_save="1" readonly="cost_rate_type in ['us_labour_rate', 'mxn_labour_rate', 'tare_weight', 'max_weight_per_truck', 'actual_freight', 'inbound_freight', 'update_quoted_price', 'die_cut_cost']" invisible="cost_rate_type in ['update_quoted_price','inbound_freight','stackable_rack', 'include_actual_freight', 'vehicle_type', 'include_engineering_cost', 'include_shop_cost']" decoration-bf="name == 'Inbound Freight'" decoration-info="is_enable == False and name == 'Inbound Freight'" decoration-danger="is_enable == True and name == 'Inbound Freight'"/>
+                                <field name="is_enable" nolabel="1" invisible="cost_rate_type not in ['stackable_rack', 'include_actual_freight', 'include_engineering_cost', 'include_shop_cost', 'inbound_freight', 'update_quoted_price']" widget="boolean_toggle_confirm"/>
+                                <field name="vehicle_type_id" widget="selection" nolabel="1" invisible="cost_rate_type != 'vehicle_type'"/>
+                                <!-- <field name="vehicle_type_id" invisible="1"/> -->
+                                <!-- <button name="open_inbound_freight" attrs="{'invisible': [('cost_rate_type', '!=', 'inbound_freight')]}" type="object" title="Weld Inches" class="fa fa-external-link btn btn-secondary" /> -->
+                                </list>
+                                </field>
+
+                                </div>
+                            </group>
+
+                            <group class="ml-4 mr-4 bom_summary w-100" style="max-width: 25% !important;">
+                                <group string="Currency Chart" class="w-100">
+                                    <field name="currency_configuration_ids" nolabel="1">
+                                        <list editable="bottom" create="0" delete="0">
+                                            <field name="currency_id" required="1"/>
+                                            <field name="sale_rate" required="1" string="Sell Rate"/>
+                                            <field name="labour_rate" required="1"/>
+                                            <field name="exchange_buy_rate" required="1" options="{'no_create': True}"/>
+                                        </list>
+                                    </field>
+                                </group>
+                                
+                                <group string="Engineering Task" class="w-100">
+                                    <field name="engineering_support_task_summary_ids" readonly="1" nolabel="1">
+                                        <list string="Engineering Task" editable="bottom" readonly="1" create="0" delete="0">
+                                            <field name="name" string="Engineering Support Task" readonly="1"/>
+                                            <field name="allocated_hours" string="Hours" sum="Total"/>
+                                        </list>
+                                    </field>
+                                </group>
+
+                                <group string="Support Task" class="w-100">
+                                    <field name="shop_support_task_summary_ids" readonly="1" nolabel="1">
+                                        <list string="Shop Floor Support Task" editable="bottom" readonly="1" create="0" delete="0">
+                                            <field name="name" readonly="1" string="Shop Floor Support Task"/>
+                                            <field name="allocated_hours" string="Hours" sum="Total"/>
+                                        </list>
+                                    </field>
+                                </group>
+                            </group>
+
+                            <group string="Summary Detail Table" class="ml-4 mr-4 bom_summary w-100" id="summary_detail_group" style="max-width: 55% !important;">
+                                <div>
+                                    <div>
+                                    <field name="summary_detail_table_ids" nolabel="1" widget="summary_detail_table_widget">
+                                    
+                                    <list editable="bottom" create="0" delete="0" on_row_clicked="edp_bom_summary.open_wizard.openWizard(parent.id)">
+                                    <field name="bom_id" column_invisible="1"/>
+                                    <field name="summary_detail_type" column_invisible="1"/>
+                                    <field name="name" readonly="1" force_save="1"/>
+                                    <!-- <button name="open_wizard" title="Open Wizard" type="object" class="fa fa-external-link btn btn-secondary" attrs="{'invisible': [('summary_detail_type', '!=', 'prep_labour')]}" context="{'active_id': parent.id}"/> -->
+                                    <!-- <field name="cad_cost" force_save="1" attrs="{'readonly': [('summary_detail_type', '!=', 'quoted_price')]}" /> -->
+                                    <field name="cad_cost" string="CAD" force_save="1" readonly="summary_detail_type != 'quoted_price'" decoration-danger="(summary_detail_type == 'prep_labour' or summary_detail_type == 'material_cost') and cad_cost == 0"/>
+                                    <!-- attrs="{'readonly': [('summary_detail_type', 'in', ['prep_labour', 'material_cost', 'material_markup_cost', 'manufacturing_cost', 'commissions', 'factory_cost', 'freight_cost', 'net_selling_price', 'duty_cost', 'brokerage_cost', 'engineering_task','shop_floor_task','basic_selling_price'])]}" -->
+
+                                    <field name="us_cost" string="USD" force_save="1" readonly="1"/>
+                                    <!-- attrs="{'readonly': [('summary_detail_type', 'in', ['prep_labour'])]}" -->
+
+                                    <field name="mxn_cost" string="MXN" force_save="1" readonly="1"/>
+                                    <!-- attrs="{'readonly': [('summary_detail_type', 'in', ['prep_labour'])]}" -->
+
+                                    <field name="run_time_min" force_save="1" readonly="summary_detail_type != 'quoted_price'" invisible="summary_detail_type in ['material_cost', 'material_markup_cost', 'manufacturing_cost', 'commissions', 'factory_cost', 'freight_cost', 'net_selling_price', 'duty_cost', 'brokerage_cost', 'engineering_task', 'shop_floor_task', 'basic_selling_price', 'quoted_price', 'incoming_material_cost', 'incoming_teriff_price', 'outgoing_tariff_price']"/>
+                                    <!-- attrs="{'readonly': [('summary_detail_type', 'in', ['prep_labour', 'weld_labour', 'gut_labour', 'paint_labour', 'stencil_labour', 'assembly_labour', 'inspect_labour', 'fixture_labour', 'tooling_labour', 'proto_labour', 'design_labour'])]}" -->
+
+                                    <field name="setup_per_piece_min" force_save="1" readonly="summary_detail_type != 'quoted_price'" invisible="summary_detail_type in ['material_cost', 'material_markup_cost', 'manufacturing_cost', 'commissions', 'factory_cost', 'freight_cost', 'net_selling_price', 'duty_cost', 'brokerage_cost', 'engineering_task', 'shop_floor_task', 'basic_selling_price', 'quoted_price', 'incoming_material_cost', 'incoming_teriff_price', 'outgoing_tariff_price']"/>
+                                    <!-- attrs="{'readonly': [('summary_detail_type', 'in', ['prep_labour', 'gut_labour', 'stencil_labour', 'tooling_labour'])]}" -->
+
+                                    <field name="qty_totals" force_save="1" readonly="summary_detail_type != 'quoted_price'" invisible="summary_detail_type in ['material_cost', 'material_markup_cost', 'manufacturing_cost', 'commissions', 'factory_cost', 'freight_cost', 'net_selling_price', 'duty_cost', 'brokerage_cost', 'engineering_task', 'shop_floor_task', 'basic_selling_price', 'quoted_price', 'incoming_material_cost', 'incoming_teriff_price', 'outgoing_tariff_price']"/>
+                                    <!-- attrs="{'readonly': [('summary_detail_type', 'in', ['prep_labour'])]}" -->
+
+                                    <field name="hours_per_piece" force_save="1" readonly="summary_detail_type != 'quoted_price'" invisible="summary_detail_type in ['material_cost', 'material_markup_cost', 'manufacturing_cost', 'commissions', 'factory_cost', 'freight_cost', 'net_selling_price', 'duty_cost', 'brokerage_cost', 'engineering_task', 'shop_floor_task', 'basic_selling_price', 'quoted_price', 'incoming_material_cost', 'incoming_teriff_price', 'outgoing_tariff_price']"/>
+                                    <!-- attrs="{'readonly': [('summary_detail_type', 'in', ['prep_labour'])]}" -->
+
+                                    <field name="total_hours" force_save="1" readonly="summary_detail_type != 'quoted_price'" invisible="summary_detail_type in ['material_cost', 'material_markup_cost', 'manufacturing_cost', 'commissions', 'factory_cost', 'freight_cost', 'net_selling_price', 'duty_cost', 'brokerage_cost', 'engineering_task', 'shop_floor_task', 'basic_selling_price', 'quoted_price', 'incoming_material_cost', 'incoming_teriff_price', 'outgoing_tariff_price']"/>
+                                    
+                                    </list>
+                                    </field>
+                                    </div>
+                                </div>
+                            </group>
+                       </group>
+                    </page>
+
+                </page>
+
+                <xpath expr="//page[@name='miscellaneous']" position="before">
+                    
+                    <field name="contain_liquid_detail" invisible="1"/>
+                    <page string="Liquid Summary" name="liquid_summary" invisible="not contain_liquid_detail">
+                        <field name="liquid_ids" readonly="1" delete="0" options="{'no_create_edit': 1}">
+                            <list create="0" delete="0">
+                                <field name="detail_no"/>
+                                <field name="liquid_selection" string="Type"/>
+                                <field name="product_id"/>
+                                <field name="product_qty"/>
+                                <field name="estimated_unit_liquid" sum="total"/>
+                                <field name="estimated_total_liquid" sum="total" optional="hide"/>
+                                <field name="estimated_unit_liquid_cost" sum="total" optional="hide"/>
+                                <field name="estimated_total_liquid_cost" sum="total" optional="hide"/>
+                                <field name="liquid_uom_id"/>
+                                <field name="actual_unit_liquid" sum="total"/>
+                                <field name="actual_total_liquid" sum="total" optional="hide"/>
+                                <field name="actual_unit_liquid_cost" sum="total" optional="hide"/>
+                                <field name="actual_total_liquid_cost" sum="total" optional="hide"/>
+
+                                <button string="Edit" name="action_edit_record" type="object" class="fa fa-pencil" context="{'bom_id':parent.id}" invisible="parent.bom_details == 'estimated'"/>
+                            </list>
+                            <form>
+                                <sheet> 
+                                    <group>
+                                        <group string="Basic Information">
+                                            <field name="detail_no"/>
+                                            <field name="product_id"/>
+                                            <field name="product_qty"/>
+                                        </group>
+                                        <group string="Product Information">
+                                            <label for="length"/>
+                                            <div class="o_row">
+                                                <field name="length"/>
+                                                <field name="length_uom_id"/>
+                                            </div>
+
+                                            <label for="width"/>
+                                            <div class="o_row">
+                                                <field name="width"/>
+                                                <field name="width_uom_id"/>
+                                            </div>
+                                            
+                                            <label for="thickness"/>
+                                            <div class="o_row">
+                                                <field name="thickness"/>
+                                                <field name="thickness_uom_id"/>
+                                            </div>
+                                        </group>
+                                    </group>   
+                                    <group>
+                                        <group string="Estimated Liquid">
+                                            <label for="estimated_unit_liquid"/>
+                                            <div class="o_row">
+                                                <field name="estimated_unit_liquid"/>
+                                                <field name="liquid_uom_id"/>
+                                            </div>
+                                            <label for="estimated_total_liquid"/>
+                                            <div class="o_row">
+                                                <field name="estimated_total_liquid"/>
+                                                <field name="liquid_uom_id"/>
+                                            </div>
+
+                                        </group>
+                                        <group string="Estimated Liquid">
+                                            <label for="actual_unit_liquid"/>
+                                            <div class="o_row">
+                                                <field name="actual_unit_liquid"/>
+                                                <field name="liquid_uom_id"/>
+                                            </div>
+                                            <label for="actual_total_liquid"/>
+                                            <div class="o_row">
+                                                <field name="actual_total_liquid"/>
+                                                <field name="liquid_uom_id"/>
+                                            </div>
+                                        </group>
+                                    </group>   
+                                </sheet>
+                            </form>
+                        </field>
+                    </page>
+                </xpath>
+                
+            </field>
+        </record>
+    </data>
+</odoo>

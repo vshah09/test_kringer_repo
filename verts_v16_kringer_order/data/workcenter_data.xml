@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="workcenetr_prep_operation" model="mrp.workcenter">
+            <field name="name">Prep Operation</field>
+        </record>
+    </data>
+</odoo>

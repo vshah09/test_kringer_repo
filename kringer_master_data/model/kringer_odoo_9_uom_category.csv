@@ -1,0 +1,8 @@
+id,category_id/id,name,uom_type,ews_id
+ews_sale_mrp.pdf_1,ews_sale_mrp.product_uom_categ_ewsi,C,Reference Unit of Measure for this category,uom_1
+ews_sale_mrp.pdf_2,ews_sale_mrp.product_uom_categ_ewsi,CFT,Reference Unit of Measure for this category,uom_2
+ews_sale_mrp.pdf_3,ews_sale_mrp.product_uom_categ_ewsi,CWT,Reference Unit of Measure for this category,uom_3
+ews_sale_mrp.pdf_4,ews_sale_mrp.product_uom_categ_ewsi,EACH,Reference Unit of Measure for this category,uom_4
+ews_sale_mrp.pdf_5,ews_sale_mrp.product_uom_categ_ewsi,FOOT,Reference Unit of Measure for this category,uom_5
+ews_sale_mrp.pdf_6,ews_sale_mrp.product_uom_categ_ewsi,GAL,Reference Unit of Measure for this category,uom_6
+ews_sale_mrp.pdf_7,ews_sale_mrp.product_uom_categ_ewsi,INCH,Reference Unit of Measure for this category,uom_7

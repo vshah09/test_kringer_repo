@@ -1,0 +1,105 @@
+/*.modal-lg {
+    width: 60% !important;  
+    max-width: 60% !important; 
+}*/
+.custom_hierarchy_main .o_hierarchy_node {
+    min-height: 220px !important;
+}
+
+.custom_hierarchy_main .o_hierarchy_container .o_hierarchy_node_container {
+    max-width: 280px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.custom_hierarchy_main .o_hierarchy_node_content .o_hierarchy_node_body:nth-child(2) {
+    border-bottom: 1px solid #CCC;
+    height: auto !important;
+    padding: 5px 7px;
+}
+
+.custom_hierarchy_main .o_hierarchy_node .o_hierarchy_node_body:last-child > div{
+    height: 100%;
+    min-height: 120px;
+    overflow-y: auto;
+    padding: 7px 10px 10px;
+}
+
+.custom_hierarchy_main .o_hierarchy_node  button.o_hierarchy_node_button {
+    border-bottom: 1px solid #d8dadd;
+    border-top: 1px solid #d8dadd;
+}
+
+.custom_hierarchy_main .o_hierarchy_row:nth-child(1) ~ .o_hierarchy_row > .o_hierarchy_node_container::before {content: "";height: 40px;width: 2px;background: #ababb1;margin: 0 auto;}
+
+.custom_hierarchy_main .o_hierarchy_separator {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.custom_hierarchy_main .o_hierarchy_row:nth-child(1) ~ .o_hierarchy_row > .o_hierarchy_node_container {
+    position: relative;
+    margin-top: 0;
+    padding-top: 0 !important;
+}
+
+.custom_hierarchy_main .o_hierarchy_node_container .o_hierarchy_node_button_container:empty {
+    height: 0;
+}
+
+.custom_hierarchy_main .o_hierarchy_renderer .o_hierarchy_container{
+    display: block !important;
+}
+
+.custom_hierarchy_main .o_hierarchy_container .o_hierarchy_row.row {
+    flex-wrap: nowrap !important;
+    max-width: 95%;
+    width: 100%;
+    overflow: hidden;
+    overflow-x: auto;
+    justify-content: unset !important;
+}
+
+.custom_hierarchy_main .o_hierarchy_parent_node_container span {
+    display: block;
+    margin-bottom: 20px;
+}
+
+
+/* .o_hierarchy_row:nth-child(1) ~ .o_hierarchy_separator{
+    display: none !important;
+}
+
+.o_hierarchy_row:nth-child(1) ~ .o_hierarchy_row > .o_hierarchy_node_container::after {
+    content: "";
+    background: #ababb1;
+    height: 2px;
+    position: absolute;
+}
+.o_hierarchy_row:nth-child(1) ~ .o_hierarchy_row > .o_hierarchy_node_container:not(:last-child):not(:first-child)::after {
+    width: 100%;
+}
+
+.o_hierarchy_row:nth-child(1) ~ .o_hierarchy_row > .o_hierarchy_node_container:last-child:after{
+    width: calc(50% - 8px);
+}
+
+.o_hierarchy_row:nth-child(1) ~ .o_hierarchy_row > .o_hierarchy_node_container:first-child:after{
+    width: calc(50% + 10px);
+    right: -10px; 
+}
+
+
+.o_hierarchy_row:nth-child(1) ~ .o_hierarchy_row:before {
+    content: "";
+    height: 60px;
+    width: 2px;
+    background: #ababb1;
+    position: absolute;
+    top: -35px;
+}
+
+.o_hierarchy_row:nth-child(1) ~ .o_hierarchy_row {
+    padding-top: 40px !important;
+    position: relative;
+} */

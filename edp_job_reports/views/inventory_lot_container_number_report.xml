@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+     <!--Adding a test comment  -->
+  <record id="view_job_production_lot_tree" model="ir.ui.view">
+        <field name="name">stock.production.lot.tree</field>
+        <field name="model">stock.lot</field>
+        <field name="arch" type="xml">
+            <list string="Lots/Container Numbers" multi_edit="1">
+                <field name="name" decoration-bf="1"/>
+                <!-- <field name="ref" optional="show"/> -->
+                <field name="product_id" readonly="1"/>
+                <field name="product_qty" readonly="1"/>
+                <!-- <field name="create_date" optional="show"/> -->
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="last_delivery_partner_id" optional="hide" string="Transfer to"/>
+            </list>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="search_job_product_lot_filter">
+        <field name="name">product.filter.lot.search</field>
+        <field name="model">stock.lot</field>
+        <field name="arch" type="xml">
+            <search string="Product Lots Filter">
+                <field name="name" string="Lot/ContainerNo"/>                
+                <field name="product_id"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_lot" string="Lot/ContainerNo" domain="['|', ('name', 'ilike', self),('ref', 'ilike', self)]" context="{'group_by': 'name'}"/>  
+                    <filter name="group_by_product" string="Product" domain="[]" context="{'group_by': 'product_id'}"/>        
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_menu_job_inventory_report" model="ir.actions.act_window">
+        <field name="name">Lots Containers Numbers</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">stock.lot</field>
+        <field name="view_ids" eval="[
+                                        (5, 0, 0),(0, 0, {'view_mode': 'list', 'view_id': ref('view_job_production_lot_tree')})                         
+                                      ]"/>
+        <field name="search_view_id" ref="search_job_product_lot_filter"/>
+        <field name="context">{'search_default_group_by_lot': 1, 'display_complete': True, 'default_company_id': allowed_company_ids[0]}</field>
+        <field name="help" type="html">
+          <p class="o_view_nocontent_smiling_face">
+            Add a lot/serial number
+          </p><p>
+            Lots/Serial numbers help you tracking the path followed by your products.
+            From their traceability report you will see the full history of their use, as well as their composition.
+          </p>
+        </field>
+    </record>
+
+     <record model="ir.ui.view" id="view_production_lot_form_content_id">
+        <field name="name">product.lot.content.inherit</field>
+        <field name="model">stock.lot</field>
+         <field name="inherit_id" ref ="stock.view_production_lot_form"/>
+        <field name="arch" type="xml">
+          <!-- <notebook position = "inside"> -->
+          <page  name="description" position = "before">
+            <page string = "Content" name ="lot_content" >
+              <field name="production_ids" mode="list"> 
+                                 <list string="Lot Content Table" name="lot_content_table" create="false" delete="false">
+                                                                       
+                                    <field name="job_order_id"/>
+                                    <field string = 'Detail No' name="detail_no"/>
+                                    <field string = "Product" name="product_id"/>
+                                    <field string ='Length' name = 'bom_length'/>
+                                    <field string ='Width' name="bom_width"/>
+                                    <field string = "Operation" name="workorder_operation_name"/>
+                                    <field string = "Quantity" name="product_qty"/>
+                                    <field string = "MO State" name="state"/> 
+                                </list> 
+                                
+                            </field> 
+
+                           
+            </page>
+              </page>
+          <!-- </notebook> -->
+            
+        </field>
+    </record>
+
+       <menuitem id="menu_job_inventory_report" 
+            name="Lots/Containers"
+            parent="menu_edp_jobs_reports"
+            action ="action_menu_job_inventory_report"
+            sequence="4"/>
+
+</odoo>
+
+
+  

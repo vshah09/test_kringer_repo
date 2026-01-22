@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+
+  <record id="mrp_production_tree_view_planning_inherit" model="ir.ui.view">
+    <field name="name">mrp.production.tree.inherit.planning</field>
+    <field name="model">mrp.workorder</field>
+    <field name="inherit_id" ref="mrp.mrp_production_workorder_tree_view"/>
+    <field name="arch" type="xml">
+         <field name="qty_remaining" position="before">
+            <field name="qty_production" string="Required Qty"/>
+        </field>
+    </field>
+</record>
+
+
+ <record id="joborder_line_gantt_production" model="ir.ui.view">
+        <field name="name">mrp.production.job.order.gantt.production</field>
+        <field name="model">mrp.workorder</field>
+        <field name="arch" type="xml">
+        
+        <!-- removing js from this view                 js_class="edp_job_gantt" -->
+
+            <gantt class="o_mrp_workorder_gantt" date_stop="date_finished" date_start="date_start" string="Job Orders" default_group_by="workcenter_id" create="0" delete="0"
+                progress="progress" plan="0"
+                decoration-danger="json_popover and 'text-danger' in json_popover"
+                decoration-success="state == 'done'"
+                decoration-warning="state == 'cancel' or (json_popover and 'text-warning' in json_popover)"
+                color="workcenter_id"
+                display_unavailability="1"
+                default_scale="week"
+                progress_bar="workcenter_id"
+
+               >
+                <field name="detail_no"/>
+                <field name="duration_expected"/>
+                <field name="duration"/>
+                <field name="date_start"/>
+                <field name="state"/>
+                <field name="workcenter_id"/>
+                <field name="qty_remaining"/>
+                <field name="mo_name"/>
+                <field name="partner_id"/>
+                <field name="programer_id"/>
+                <field name="due_date"/>
+                <field name="due_date_as_char"/>
+                <field name="json_popover"/>
+
+                <templates>
+                    
+                    <div t-name="gantt-popover" class="container-fluid" title="test">
+                        <div class="row g-0">
+                            <div class="col">
+                                <ul class="ps-1 mb-0 list-unstyled">
+                                    <li><strong>Wo No: </strong> <t t-out="mo_name"/></li>
+                                    <li><strong>Quantity: </strong> <t t-out="qty_remaining"/></li>
+                                    <li><strong>Start Date: </strong> <t t-out="userTimezoneStartDate.format('L LTS')"/></li>
+                                    <li><strong>Stop Date: </strong> <t t-out="userTimezoneStopDate.format('L LTS')"/></li>
+                                    <li><strong>Workcenter: </strong> <t t-out="workcenter_id[1]"/></li>
+                                    <li><strong>Expected Duration: </strong> <t t-out="duration_expected"/> min</li>
+                                    <li><strong>Actual Duration: </strong> <t t-out="duration"/> min</li>
+                                    <li><strong>Customer: </strong> <t t-out="partner_id[1]"/></li>
+                                    <li><strong>Program Manager: </strong> <t t-out="programer_id[1]"/></li>
+                                    <li><strong>Due Date: </strong> <t t-out="due_date_as_char"/></li>
+
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                     
+                </templates>
+            </gantt>
+        </field>
+    </record>
+
+    <record id="view_mrp_production_joborder_planning_view_filter" model="ir.ui.view">
+        <field name="name">mrp.production.work.order.select</field>
+        <field name="model">mrp.workorder</field>
+        <field name="arch" type="xml">
+            <search string="Search Work Orders">
+                <field name="name" string="Work Order"/>
+                <field name="workcenter_id"/>
+                <field name="production_id"/>
+                <field name="job_order_id"/>
+                <field name="release_order_id"/>
+                <field name="product_id"/>
+                <filter string="In Progress" name="progress" domain="[('state', '=', 'progress')]"/>
+                <filter string="Ready" name="ready" domain="[('state', '=', 'ready')]"/>
+                <filter string="Waiting" name="waiting" domain="[('state', '=', 'waiting')]"/>
+                <filter string="Pending" name="pending" domain="[('state', '=', 'pending'), ('production_state', '!=', 'draft')]"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'pending'), ('production_state', '=', 'draft')]"/>
+                <filter string="Finished" name="finish" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter string="Late" name="late" domain="['&amp;', ('date_start', '&lt;', current_date), ('state', '=', 'ready')]"
+                    help="Production started late"/>
+                <group expand="0" string="Group By">
+                    
+                    <filter string="Job Order" name="job_order" domain="[]" context="{'group_by': 'job_order_id'}"/>
+                    <filter string="Release Order" name="release_order" domain="[]" context="{'group_by': 'release_order_id'}"/>
+                    <filter string="Manufacturing Order" name="production" domain="[]" context="{'group_by': 'production_id'}"/>
+                    <filter string="Work Center" name="work_center" domain="[]" context="{'group_by': 'workcenter_id'}"/>
+                    <filter string="Work  Order" name="work_order" domain="[]" context="{'group_by': 'name'}"/>
+                    <filter string="Status" name="status" domain="[]" context="{'group_by': 'state'}"/>
+                    <filter string="Scheduled Date" name="scheduled_month" domain="[]" context="{'group_by': 'date_start'}"/>
+                </group>
+             </search>
+        </field>
+    </record>
+
+
+        
+
+        <record model="ir.actions.act_window" id="action_job_order_planning">
+        <field name="name">Job Order Planning</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">mrp.workorder</field>
+        <field name="domain">[('production_state','not in',('done','cancel')),('job_order_id.state','not in',('done','cancel'))]</field>
+        <field name="view_mode">gantt,list,form,calendar,pivot,graph</field>
+        <field name="search_view_id" ref="view_mrp_production_joborder_planning_view_filter"/>
+        <field name="view_id" ref="joborder_line_gantt_production"/>
+        <field name="context">{'search_default_work_center': True,'search_default_release_order': True,'search_default_job_order': True,'search_default_ready': True, 'search_default_waiting': True, 'search_default_progress': True, 'search_default_pending': True}</field>
+        
+        <field name="help" type="html">
+
+          <p class="o_view_nocontent_smiling_face">
+            No work orders to do!
+          </p><p>
+            Work orders are operations to do as part of a manufacturing order.
+            Operations are defined in the bill of materials or added in the manufacturing order directly.
+          </p>
+        </field>
+    </record>
+        
+
+
+      <menuitem id="menu_mrp_joborder_production"
+        name="Planning by Job Order"
+        sequence="2"
+        action="action_job_order_planning"
+        parent="mrp_workorder.mrp_workorder_menu_planning"/>
+
+  </data>
+
+</odoo>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="project.action_view_all_task" model="ir.actions.act_window">
+            <!-- Filtering out headers (engineering and shop floor task line sections) which are stored as a task -->
+            <field name="domain">[('display_type', '!=','line_section'),('display_type', '!=','line_note')]</field>
+        </record>
+    </data>
+</odoo>

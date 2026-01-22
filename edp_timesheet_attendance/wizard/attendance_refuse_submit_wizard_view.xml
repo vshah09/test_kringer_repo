@@ -1,0 +1,117 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="attendance_refuse_submit_wizard_view_form" model="ir.ui.view">
+        <field name="name">attendance.refuse.submit.wizard.view.form</field>
+        <field name="model">attendance.refuse.submit.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Attendance">
+                <div colspan="2" class="alert alert-info text-center mb-0" role="alert" invisible="not_approved_ids_count != 0">
+                    <div>
+                        <p class="my-0">
+                            All entries sent for approval. No further submissions possible. To reject prior entries, contact your supervisor.
+                        </p>
+                    </div>
+                </div>
+                <sheet>
+                    <group>
+                        <field name="edp_hr_timesheet_attendance_report_id" invisible="1"/>
+                        <field name="not_approved_ids_count" invisible="1"/>
+                        <field name="extra_worked_hours" invisible="1"/>
+                        <group>
+                            <div class="oe_title" style="width:320px !important;">
+                                <label for="employee_id" string="Employee"/>
+                                <h1 style="width:320px !important;">
+                                    <field name="employee_id" readonly="1"/>
+                                </h1>
+                            </div>
+                        </group>
+                        <group>
+                            <div class="oe_title">
+                                <label for="record_date" string="Date"/>
+                                <h1 style="width:320px !important;">
+                                    <field name="record_date" readonly="1"/>
+                                </h1>
+                            </div>
+                        </group>
+                    </group>
+                    <group colspan="4" col="4">
+                       <group>
+                            <field name="date_start_hh_mm"/>
+                            <field name="date_end_hh_mm"/>
+                        </group>
+                        <group>
+                            <div class="oe_title">
+                                <label for="attendance_hours" string="Regular Hours"/>
+                                <h1 style="width:80px !important;">
+                                    <field name="attendance_hours" widget="float_time" readonly="1"/>
+                                </h1>
+                            </div>
+                        </group>
+                        
+                        <group invisible="extra_worked_hours == 0" >
+                            <div class="oe_title">
+                                <label for="total_worked_hours" string="Total Worked Hours"/>
+                                <h1 style="width:80px !important;">
+                                    <field name="total_worked_hours" widget="float_time" readonly="1"/>
+                                </h1>
+                            </div>
+                        </group>
+                        <group invisible="extra_worked_hours == 0">
+                            <div class="oe_title">
+                                <label for="extra_worked_hours" string="Extra Worked Hours"/>
+                                <h1 style="width:80px !important;">
+                                    <field name="extra_worked_hours" widget="float_time" readonly="1"/>
+                                </h1>
+                            </div>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Attendance List">
+                            <field name="hr_attendance_ids">
+                                <list  create="0" delete="0">
+                                    <field name="check_in"/>
+                                    <field name="check_out"/>
+                                    <field name="state"/>
+                                    <field name="worked_hours" string="Work Hours" widget="float_time"/>
+                                </list>
+                            </field>
+                            <group>
+                                <group class="oe_subtotal_footer oe_right" name="attendance_hours">
+                                    <span class="o_td_label float-start">
+                                        <label class="fw-bold" for="attendance_hours" string="Hours Spent"/>
+                                    </span>
+                                    <field name="attendance_hours" widget="timesheet_uom" nolabel="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page name="notes" string="Previously Added Notes" invisible="notes == ''">
+                            <field name="notes" readonly="1" invisible="1"/>
+                            <field name="note_ids">
+                                <list create="0" delete="0" options="{ 'no_open': True}">
+                                    <field name="reason_note"/>
+                                    <field name="requested_hours"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <footer>
+                    <!-- if there are some entries not sent for approval yet -->
+                    <button name="action_submit" string="Confirm Hours" type="object" class="btn fa fa-check text-success" invisible="not_approved_ids_count == 0"/>    
+                    <button name="action_refuse" string="Refuse Hours" type="object" class="btn fa fa-times-circle text-danger" invisible="not_approved_ids_count == 0"/>   
+                    <button string="Lunch/leave Property" special="cancel" class="btn fa fa-asterisk" invisible="not_approved_ids_count == 0"/>
+                    <!-- close window only option when all other are sent for approval -->
+                    <button string="close" special="cancel" type="object" class="btn fa fa-times-circle text-danger" invisible="not_approved_ids_count != 0"/>   
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="attendance_refuse_submit_wizard_action_form" model="ir.actions.act_window">
+        <field name="name">Attendance Entries</field>
+        <field name="res_model">attendance.refuse.submit.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

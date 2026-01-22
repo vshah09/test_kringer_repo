@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+<!-- Set non billable delivery smart Button in job order page -->
+        <record id="kringer_job_order_form_view_inherit_non_blilable" model="ir.ui.view">
+            <field name="name">Job.order.form.inherited.nonbillable</field>
+            <field name="model">job.order</field>
+            <field name="inherit_id" ref="verts_v16_kringer_order.kringer_job_order_form_view"/>
+            <field name="arch" type="xml">
+                
+                <xpath expr="//sheet/div[@name='button_box']/button[@name='action_view_delivery']" position="after">
+                    <button type="object" title="Non-Billable Delivery" name="action_view_non_billable_delivery" class="oe_stat_button"  icon="fa-truck" string="Non-Billable Delivery"/>
+                </xpath>
+             
+
+
+            </field>
+        </record>
+
+        
+    </data>
+</odoo>

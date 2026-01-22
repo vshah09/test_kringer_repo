@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <record id="kringer_job_order_form_view_inherit_work_order_report" model="ir.ui.view">
+            <field name="name">work.order.report.inherited</field>
+            <field name="model">job.order</field>
+            <field name="inherit_id" ref="verts_v16_kringer_order.kringer_job_order_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook//page[@name='support_task']//list//field[@name='effective_hours']" position="before">
+                    <button name="open_support_task_costing" title="Open Support Task Allocation" type="object" class="fa fa-external-link btn btn-secondary"/>
+                </xpath>
+
+                <xpath expr="//sheet/div[@name='button_box']/button[@name='action_view_sale_orders']" position="replace"/>
+                <xpath expr="//sheet/div[@name='button_box']/button[@name='action_view_planning_by_work_order']" position="replace"/>
+                <xpath expr="//sheet/div[@name='button_box']/button[@name='action_view_document']" position="replace"/>
+                
+                <xpath expr="//sheet/div[@name='button_box']/button[@name='action_view_project']" position="after">
+                    <button class="oe_stat_button" name="action_view_sale_orders" type="object" icon="fa-dollar" invisible="not sale_order_id" groups="sales_team.group_sale_salesman">
+                        <div class="o_field_widget o_stat_info">
+                            <span class="o_stat_value">
+                                1
+                            </span>
+                            <span class="o_stat_text">Sale</span>
+                        </div>
+                    </button>
+                </xpath>
+                <xpath expr="//sheet/div[@name='button_box']/button[@name='action_view_customer_po']" position="after">
+                    <button type="object" name="action_view_planning_by_work_order" class="oe_stat_button" icon="fa-credit-card" invisible="work_order_count == 0" string="Planning By Work Center">
+                        </button>
+                    <button type="object" name="action_view_document" class="oe_stat_button" icon="fa-puzzle-piece" invisible="not project_id" string="Documents">
+                    </button>
+                </xpath>
+                <xpath expr="//sheet/div[@name='button_box']/button[@name='action_view_sale_orders']" position="after">
+                    <button type="object" name="action_view_material_cost" class="oe_stat_button" icon="fa-calculator" string="Material Cost"/>
+                    <button type="object" name="action_view_support_task_cost" class="oe_stat_button" icon="fa-calculator" string="Support Task Cost"/>
+                    <button type="object" name="action_view_manufacturing_cost" class="oe_stat_button" icon="fa-calculator" string="Manufacturing Cost"/>
+                </xpath>
+
+                <xpath expr="//page[@name='other_info']" position="before">
+                    <page name="purchasing" string="Purchasing Information">
+                        <group>
+                           
+                            <group>
+                                <field name="filter_release_order" String="Filter By Release Order" options="{'no_create': True}" domain="[('job_order_id', '=', context.get('active_id'))]"/>
+                            </group>
+                            <group>
+                                <field name="check_incomplete_purchase"/>
+                            </group>
+                            
+                        </group>
+                        <field name="filter_work_order_report_ids">
+                            <list create="0" delete="0" editable="top" readonly="1" decoration-danger="po_qty+scrap_qty&gt; total_po_qty">
+                                
+                                <button name="edit_vendor" type="object" icon="fa-pencil"/>
+                                <field name="detail_no"/>
+                                <field name="release_order_id" readonly="1"/>
+                                <field name="purchase_component_id" readonly="1"/>
+                                <field name="partner_id"/>
+                                <field name="po_qty"/>
+                                <field name="scrap_pieces" optional="hide"/>
+                                <field name="scrap_qty" optional="hide"/>
+                                <field name="total_pieces" column_invisible="True"/>
+                                <field name="total_pieces_1"/>
+                                <field name="yield_value"/>
+                                <field name="total_po_qty"/>
+                                <field name="is_purchased_fully" column_invisible="True"/>
+                                <button name="create_purchase_order" type="object" string="Purchase" icon="fa-credit-card" invisible="is_purchased_fully"/>
+                                <button name="create_ext_purchase_order" type="object" string="Send Quotation" icon="fa-paper-plane" invisible="is_purchased_fully"/>
+                                <button name="action_auto_allocation" type="object" string="Auto Allocation" icon="fa-refresh" invisible="is_purchased_fully"/>
+                                
+                                <field name="po_count" optional="hide"/>
+
+                                <button name="action_view_purchase_order" type="object" string="View PO" icon="fa-eye" invisible="po_count == 0"/>
+                                <field name="reserve_qty"/>
+                                <!-- <button name="action_open_bom_line" type="object" string="Open Bom" icon="fa-archive" /> -->
+                                <button name="action_reserve_qty" type="object" string="RESERVE" icon="fa-archive"/>
+                                <button name="action_unreserve_qty" type="object" string="UNRESERVE" icon="fa-chain-broken" invisible="reserve_qty == 0"/>
+                            </list>
+                        </field>
+                        <button width="400px" style="width :500px!important" string="Fetch Default Vendor List" icon="fa-get-pocket" name="fetch_default_vendor" type="object"/>
+                        <button width="400px" style="width :500px!important" string="Auto Allocatation" icon="fa-refresh" name="action_auto_allocation" type="object"/>
+                    </page>
+                    <page name="vendor_list" string="Vendors">
+                        <div class="oe_button_box" name="button_box_2">
+                            <button string="Initial Vendor List" name="creat_initial_vendor_list_bom_based" type="object"/>
+                            <button string="Update Vendor List" name="update_vendor_list" type="object"/>
+                            <button string="Other Vendor List" name="creat_other_vendor_list_bom_based" type="object"/>
+                        </div>
+                        <field name="vendor_list">
+                            <list create="0" delete="0" editable="top" readonly="1">
+                                <field name="vendor" string="Vendor" readonly="1"/>
+                                <button name="create_purchase_order" type="object" string="Purchase" icon="fa-credit-card"/>
+                                <field name="po_count" optional="hide"/>
+                                <field name="vendor_selection" widget="badge" string="Vendor Type" optional="hide"/>
+                                <button name="action_view_purchase_order" type="object" string="View PO" icon="fa-eye" invisible="po_count == 0"/>
+                            </list>
+                        </field>
+                        <separator string="Other Vendors"/>
+                        <field name="other_vendor_list">
+                            <list create="0" delete="0" editable="top" readonly="1">
+                                <field name="vendor" string="Vendor" readonly="1"/>
+                                <field name="product_ids" string="Products" widget="many2many_tags" optional="hide"/>
+                                <button name="create_purchase_order" type="object" string="Send Quotation" class="fa fa-paper-plane"/>
+                            </list>
+                        </field>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="kringer_job_order_tree_view_inherit_verts_v16_kringer_order_incomplete_purchase" model="ir.ui.view">
+            <field name="name">job.order.tree.incomplete.purchase.inherited</field>
+            <field name="model">job.order</field>
+            <field name="inherit_id" ref="verts_v16_kringer_order.kringer_job_order_tree_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='kringer_priority']" position="after">
+                    <field name="contains_incomplete_purchase" invisible="1"/>
+                </xpath>
+            </field>
+        </record>
+        <record id="view_job_order_filter_inherited" model="ir.ui.view">
+            <field name="name">job.order.search.inherited</field>
+            <field name="model">job.order</field>
+            <field name="inherit_id" ref="verts_v16_kringer_order.view_job_order_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='open_jobs']" position="after">
+                    <separator/>
+                    <filter string="Incomplete Purchase" name="contains_incomplete_purchase" domain="[('contains_incomplete_purchase', '=', True)]"/>
+                </xpath>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

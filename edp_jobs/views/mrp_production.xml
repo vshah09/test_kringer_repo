@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+     <record model="ir.ui.view" id="view_mrp_production_filter_inherit">
+            <field name="name">mrp.production.select.filter.inherit</field>
+            <field name="model">mrp.production</field>
+            <field name="inherit_id" ref="mrp.view_mrp_production_filter"/>
+            <field name="arch" type="xml">
+                <search position="inside">
+                <field name="job_order_id"/>
+                <filter string="To Do Jobs" name="no_job" domain="[('job_order_id', '!=', False),('job_order_id.state','not in',('done','cancel'))]"
+                       />
+                
+                    <group expand="0" string="Group By..." >
+                        <!-- Existing group filters... -->
+                        <filter string="Job Order" name="job_order" domain="[]" context="{'group_by': 'job_order_id'}"/>
+                        
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="mrp.mrp_production_action" model="ir.actions.act_window">
+            <!-- we can add it later -->
+            <!-- <field name="domain">[('job_order_id', '!=', False)]</field> -->
+            <field name="context">{'search_default_job_order': True,'search_default_todo': True,'default_company_id': allowed_company_ids[0],'search_default_no_job': 1,}</field>
+        </record>
+</odoo>

@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="attendance_timesheet_approval_wizard_view_form" model="ir.ui.view">
+        <field name="name">attendance.timesheet.approval.wizard.view.form</field>
+        <field name="model">attendance.timesheet.approval.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Send an SMS">
+
+                <!-- Mass mode information (res_ids versus active domain) -->
+                <div colspan="2" class="alert alert-info text-center mb-0" role="alert" invisible="invalid_count_ids == 0 or valid_count_ids == 0">
+                    <div>
+                        <p class="my-0">
+                            <field class="oe_inline fw-bold" name="invalid_count_ids" readonly="1"/> out of
+                            <field class="oe_inline fw-bold" name="total_count_ids" readonly="1"/> attendance entries are not being approved.
+                        </p>
+                    </div>
+                </div>
+                <div colspan="2" class="alert alert-info text-center mb-0" role="alert" invisible="valid_count_ids != 0">
+                    <div>
+                        <p class="my-0">
+                            Any attendance entry out of
+                            <field class="oe_inline fw-bold" name="total_count_ids" readonly="1"/> is not being approved. 
+                        </p>
+                    </div>
+                </div>
+                
+                <div colspan="2" class="alert alert-info text-center mb-0" role="alert" invisible="invalid_count_ids == 0">
+                    <div invisible="invalid_state_ids == 0">
+                        <p class="my-0">
+                            <field class="oe_inline fw-bold" name="invalid_state_ids" readonly="1"/> Entry out of 
+                            <field class="oe_inline fw-bold" name="invalid_count_ids" readonly="1"/>
+                            is not in right state.
+                        </p>
+                    </div>
+                    <div invisible="invalid_access_ids == 0">
+                        <p class="my-0">
+                            <field class="oe_inline fw-bold" name="invalid_access_ids" readonly="1"/> Entry out of 
+                            <field class="oe_inline fw-bold" name="invalid_count_ids" readonly="1"/>
+                            would require access.
+                        </p>
+                    </div>
+                    <div invisible="invalid_state_access_ids == 0">
+                        <p class="my-0">
+                            <field class="oe_inline fw-bold" name="invalid_state_access_ids" readonly="1"/> Entry out of 
+                            <field class="oe_inline fw-bold" name="invalid_count_ids" readonly="1"/>
+                            would require access and needs to be in right state.
+                        </p>
+                    </div>
+                </div>
+                <sheet>
+                    <group>
+                        <!-- <field name="composition_mode" invisible="1"/>
+                        <field name="comment_single_recipient" invisible="1"/> -->
+                        <group invisible="valid_count_ids == 0">
+                            <field name="res_id" invisible="1"/>
+                            <field name="res_ids" invisible="1"/>
+                            <field name="state" invisible="1"/>
+                            <field name="new_state" invisible="1"/>
+                            <field name="valid_count_ids" invisible="1"/>
+                            <field name="invalid_state_ids" invisible="1"/>
+                            <field name="invalid_access_ids" invisible="1"/>
+                            <field name="invalid_state_access_ids" invisible="1"/>
+                            <field name="select_all" on_change="1" widget="checkbox" editable="True"/>
+                        </group>
+                        <notebook>
+                            <page string="Entries Being Approved" invisible="valid_count_ids == 0">
+                                <field name="attendance_timesheet_approval_line_ids" widget="checkbox_highlighted">
+                                    <list  create="0" delete="0">
+                                        <field name="select_components" widget="boolean_checkbox"/>
+                                        <field name="edp_hr_timesheet_attendance_report_id" readonly="1" column_invisible="True"/>
+                                        <field name="employee_id" readonly="1"/>
+                                        <field name="record_date"/>
+                                        <field name="attendance_hours" readonly="1"/>
+                                        <field name="state"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Other Entries" invisible="invalid_count_ids == 0">
+                                <field name="attendance_timesheet_ignored_line_ids">
+                                    <list  create="0" delete="0">
+                                        <field name="edp_hr_timesheet_attendance_report_id" readonly="1" column_invisible="True"/>
+                                        <field name="employee_id" readonly="1"/>
+                                        <field name="record_date"/>
+                                        <field name="not_state"/>
+                                        <field name="not_access"/>
+                                        <field name="attendance_hours" readonly="1"/>
+                                        <field name="state"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </group>
+                </sheet>
+                <footer>
+                    <!-- attrs doesn't work for 'disabled'-->
+                    <button name="action_supervisor_approval" string="Supervisor Approval" type="object" class="oe_highlight" data-hotkey="q" invisible="state != 'draft' or valid_count_ids == 0" />
+                    <button name="action_hr_approval" string="HR Approval" type="object" class="oe_highlight" invisible="state != 'supervisor_approval' or valid_count_ids == 0"/>
+                    <button name="action_payroll_approval" string="PayRoll Approval" type="object" class="oe_highlight" invisible="state != 'hr_approval' or valid_count_ids == 0"/>
+                    <button name="action_confirm" string="Confirm" type="object" class="oe_highlight" invisible="valid_count_ids == 0 or state != 'payroll_approval'"/>            
+                    <button string="Close" class="btn btn-secondary" special="cancel" data-hotkey="z"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="attendance_timesheet_approval_wizard_action_form" model="ir.actions.act_window">
+        <field name="name">Approve Entries</field>
+        <field name="res_model">attendance.timesheet.approval.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

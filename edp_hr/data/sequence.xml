@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!-- "Sequence Of Employee ID" -->
+
+    <data noupdate="1">
+        <record id="sequence_kringer_employee" model="ir.sequence">
+            <field name="name">Kringer Employee Id</field>
+            <field name="code">kringer.employee.id</field>
+            <field name="active">TRUE</field>
+            <field name="number_next_actual">2000</field>
+            <field name="number_increment">1</field>
+        </record>
+    </data>
+</odoo>

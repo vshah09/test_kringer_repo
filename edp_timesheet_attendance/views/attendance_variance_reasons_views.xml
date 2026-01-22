@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="view_attendance_variance_reasons_tree" model="ir.ui.view">
+        <field name="name">attendance.variance.reasons.tree</field>
+        <field name="model">attendance.variance.reasons</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="late_start" widget="boolean_toggle"/>
+                <field name="early_start" widget="boolean_toggle"/>
+                <field name="late_finish" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_attendance_variance_reasons_form" model="ir.ui.view">
+        <field name="name">attendance.variance.reasons.form</field>
+        <field name="model">attendance.variance.reasons</field>
+        <field name="arch" type="xml">
+            <form string="Attendance">
+                <sheet>
+                    <label for="name" string="Reason"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"  widget="text" placeholder="Reason....." required="1"/>
+                        </h1>
+                    </div>
+                    <group string="Selection" col="3">
+                        <group>
+                            <field name="late_start" widget="boolean_toggle"/>
+                        </group>
+                        <group>
+                            <field name="early_start" widget="boolean_toggle"/>
+                        </group>
+                        <group>
+                            <field name="late_finish" widget="boolean_toggle"/>    
+                        </group>
+                    </group>
+                </sheet>            
+            </form>
+        </field>
+    </record>
+
+    <record id="action_attendance_variance_reasons" model="ir.actions.act_window">
+        <field name="name">Attendance Variance Reasons</field>
+        <field name="res_model">attendance.variance.reasons</field>
+        <field name="view_mode">list,form</field>
+    </record>
+ 
+
+    <menuitem id="menu_attendance_variance_reasons_list" 
+            name="Attendance Variance Reasons List" 
+            groups="base_user_role.group_hr,base_user_role.group_plan_supervisor"
+            parent="edp_timesheet_attendance.menu_hr_attendance_view_attendances" 
+            action="action_attendance_variance_reasons"
+    />
+
+</odoo>

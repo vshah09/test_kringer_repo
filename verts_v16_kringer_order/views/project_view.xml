@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="edit_project" model="ir.ui.view">
+            <field name="name">project.project.form</field>
+            <field name="model">project.project</field>
+            <field name="inherit_id" ref="project.edit_project"/>
+            <field name="arch" type="xml">
+                <field name="label_tasks" position="after">
+                    <field name="is_kringer_project" invisible="1"/>
+                </field>
+                <xpath expr="//field[@name='name']" position="attributes">
+                    <attribute name="readonly">is_kringer_project == True</attribute>
+                </xpath>
+            </field>
+        </record>
+        <record id="view_task_form2" model="ir.ui.view">
+            <field name="name">project.task.form</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_form2"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='project_id']" position="after">
+                    <field name="job_order_id" invisible="1"/>
+                    <field name="is_kringer_task" invisible="1"/>
+                </xpath>
+                <xpath expr="//field[@name='project_id']" position="attributes">
+                    <attribute name="readonly">is_kringer_task == True</attribute>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

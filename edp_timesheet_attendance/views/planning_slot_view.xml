@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="planning_view_form_inherit_add_lunch" model="ir.ui.view">
+        <field name="name">planning.slot.view.form.inherit</field>
+        <field name="model">planning.slot</field>
+        <field name="inherit_id" ref="planning.planning_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='slot_info_right']//div[1]" position="after">
+                <label for="lunch_start_hour" string="Lunch Time" invisible="not employee_id"/>
+                <div class="o_row" invisible="not employee_id">
+                    <field name="lunch_start_hour" nolabel="1"/>
+                    <field name="lunch_start_minute" nolabel="1"/>
+                    <i class="fa fa-long-arrow-right mx-1" aria-label="Arrow icon" title="Arrow"/>
+                    <field name="lunch_end_hour" nolabel="1"/>
+                    <field name="lunch_end_minute" nolabel="1"/>    
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+
+    <t t-name="edp_timesheet_attendance.AttendanceTimeField" owl="1">
+        <t t-if="ShowFlag">
+            <div class="input-group d-flex o_AttendanceTime_field" t-on-click="(ev)=>this.ViewAction(ev)">
+                <!-- <CharField t-props="props"/> -->
+                <!-- <t t-set="fileUpload" t-value="getFileUpload()"/> -->
+                <!-- <t t-if="ShowFlag">
+                    <CharField  t-if="emailDomain" t-props="props"/>
+                </t> -->
+
+                <t t-if="ColorType == 1">
+                    <span class="input-group-text border-0 rounded-0 btn btn-success" >
+                        <!-- <CharField t-props="props"/> -->
+                        <span t-esc="formattedValue" />
+                    </span>    
+                </t>
+                <t t-if="ColorType == 2">
+                    <span class="input-group-text border-0 rounded-0 btn btn-danger" >
+                        <!-- <CharField t-props="props"/> -->
+                        <span t-esc="formattedValue" />
+                    </span>    
+                </t>
+                <t t-if="ColorType == 3">
+                    <span class="input-group-text border-0 rounded-0 btn btn-warning" style="background-color : #FF7F50">
+                        <!-- <CharField t-props="props"/> -->
+                        <span t-esc="formattedValue" />
+                    </span>    
+                </t>
+                <!-- <t t-if="color_val == 1">
+                    <span>
+                        111111111
+                    </span>
+                </t> -->
+                <!-- <CharField t-props="props"/>
+    
+                <span class="input-group-text border-0 rounded-0">
+                    <span t-esc="emailDomain"/>
+                </span> -->
+            </div>
+        </t>
+        <t t-if="!ShowFlag">
+            <div class="input-group d-flex o_AttendanceTime_field">
+                <!-- <CharField t-props="props"/> -->
+                <span t-esc="formattedValue" />
+            </div>
+        </t>
+        
+    </t>
+    
+</templates>

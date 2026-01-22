@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+<!-- Set prep master smart Button in job order page -->
+        <record id="kringer_job_order_form_view_inherit_prep_master_report" model="ir.ui.view">
+            <field name="name">prep.master.report.inherited</field>
+            <field name="model">job.order</field>
+            <field name="inherit_id" ref="verts_v16_kringer_order.kringer_job_order_form_view"/>
+            <field name="arch" type="xml">
+                
+                <xpath expr="//sheet/div[@name='button_box']/button[@name='action_view_sale_orders']" position="after">
+                    <button type="object" name="action_prep_master_report" class="oe_stat_button"  icon="fa-file-text-o" string="Prep Master Report"/>
+                </xpath>
+                <!-- Set prep master smart Button in job order page of release order tree view -->
+                <xpath expr="//notebook//page[@name='release_order_line']//list//field[@name='state']" position="after">
+                    <button name="action_prep_master_built_line_by_release_order" title="Prep Master Report" type="object"  icon="fa-list" class="btn btn-secondary" />
+                </xpath>
+
+
+            </field>
+        </record>
+
+        <record id="print_production_schedule_jobs" model="ir.actions.server">
+            <field name="name">Print Production Schedule</field>
+            <field name="model_id" ref="model_job_order"/>
+            <field name="binding_model_id" ref="model_job_order" />
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">action = records.print_schedule()</field>
+        </record>
+        <record id="print_purchase_status_report" model="ir.actions.server">
+            <field name="name">Print Purchase Status Report</field>
+            <field name="model_id" ref="model_job_order"/>
+            <field name="binding_model_id" ref="model_job_order" />
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">action = records.print_purchase_status_report()</field>
+        </record>
+        <record id="print_job_material_purchase_report" model="ir.actions.server">
+            <field name="name">Jobs Material report</field>
+            <field name="model_id" ref="model_job_order"/>
+            <field name="binding_model_id" ref="model_job_order" />
+            <field name="binding_view_types">form,list</field>
+            <field name="state">code</field>
+            <field name="code">action = records.print_job_material_purchase_report()</field>
+        </record>
+        
+    </data>
+</odoo>

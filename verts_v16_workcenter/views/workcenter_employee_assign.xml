@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+  
+
+        <record id="mrp_employee_workcenter_view_inherit" model="ir.ui.view">
+            <field name="name">mrp.employee.workcenter.form.inherit</field>
+            <field name="model">mrp.workcenter</field>
+            <field name="inherit_id" ref="mrp.mrp_workcenter_view"/>
+            <field name="arch" type="xml">
+              <xpath expr="//group[@name='workorder_employee']" position="attributes">
+                  <attribute name="invisible">1</attribute>
+                  <!-- <attribute name="groups">!mrp_workcenter.workorder_employee</attribute> -->
+              </xpath>
+             <page name="capacity" position="after">
+                    <page name="allowed_employees" string = "Allowed Employees">
+                    
+                    <field name="employee_ids" context="{'default_workcenter_id': id}">
+                                <list editable="bottom">
+                                    <field name="shift_roster_id"/>
+                                    <field name="company_id" column_invisible="True"/>
+                                    <field name = 'name'/>
+                                    <field name= 'resource_calendar_id' optional="show"/>
+                                    <field name = 'job_order_ids' widget='many2many_tags' optional="show"/>
+                                    <field name = 'release_order_ids' widget='many2many_tags' optional="show"/>
+                                    <field name = 'mo_ids' widget='many2many_tags' optional="show"/>
+                                    <field name = 'current_workcenter_id' widget='many2many_tags' optional="show"/>
+                                    <field name = 'workorder_ids' widget='many2many_tags' optional="show"/>      
+                                   
+
+
+                                       
+                                </list>
+                        </field>
+
+                        
+                    </page>
+             </page>
+                
+            </field>
+        </record>
+
+</odoo>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+
+
+   
+
+<!-- "Record of Kringer Phone List" -->
+    <record id="view_employee_phonelist_tree" model="ir.ui.view">
+            <field name="name">hr.employee.tree</field>
+            <field name="model">hr.employee</field>
+            <field name="arch" type="xml">
+                <list string="Employees" default_order="department_id ASC, employee_id_custom ASC" expand="context.get('expand', False)" create="false" edit="false" delete="false" sample="1" js_class="hr_employee_list">
+                    <field name="employee_id_custom"/>
+                    <field name="name" readonly="1"/>
+                    <field name="work_phone" class="o_force_ltr" readonly="1"/>
+                    <field name="mobile_phone" class="o_force_ltr" readonly="1"/>
+                    <field name="work_email"/>
+                    <field name="department_id"/>
+                    <field name="job_id"/>
+                    <field name="company_id" column_invisible="True"/>
+                </list>
+            </field>
+        </record>
+
+    <record id="open_view_employee_phonelist_" model="ir.actions.act_window">
+            <field name="name">Employees Phone List</field>
+            <field name="res_model">hr.employee</field>
+            <field name="view_mode">list</field>
+            <field name="view_id" ref="view_employee_phonelist_tree"/>
+            <field name="search_view_id" ref="hr.view_employee_filter"/>
+            <field name="help" type="html">
+             <p class="o_view_nocontent_smiling_face">
+               Add a new employee
+             </p><p>
+               With just a quick glance on the Odoo employee screen, you
+               can easily find all the information you need for each person;
+               contact data, job position, availability, etc.
+             </p>
+            </field>
+        </record>
+
+      <menuitem id="employee_menu_phone_list"
+              action="open_view_employee_phonelist_"
+              parent="hr.menu_hr_employee_payroll"
+              name="Phone List"
+              sequence="2"/>
+
+  </data>
+
+</odoo>

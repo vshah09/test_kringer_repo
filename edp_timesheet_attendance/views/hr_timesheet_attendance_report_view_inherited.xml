@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_timesheet_attendance_report_search_inherit" model="ir.ui.view">
+            <field name="name">Custom Search for HR timesheet attendance report</field>
+            <field name="model">hr.timesheet.attendance.report</field>
+            <field name="inherit_id" ref="hr_timesheet_attendance.view_hr_timesheet_attendance_report_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@name='group_by_month']" position="after">
+                    <searchpanel class="o_documents_search_panel">
+                        <field name="user_id" select="multi" enable_counters="1" string="Employee"/>
+                        <!-- <field name="week_number"/> -->
+                    </searchpanel>                    
+                </xpath>
+            </field>
+        </record>
+        <record id="hr_timesheet_attendance.action_hr_timesheet_attendance_report" model="ir.actions.act_window">
+            <field name="view_mode">graph,pivot,list</field>
+            <field name="context">{'search_default_group_by_user':1}</field>
+        </record>
+        <record id="action_hr_timesheet_attendance_report_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">list</field>
+            <field name="view_id" ref="hr_timesheet_attendance.hr_timesheet_attendance_report_view_tree"/>
+            <field name="act_window_id" ref="hr_timesheet_attendance.action_hr_timesheet_attendance_report"/>
+        </record>
+    </data>
+</odoo>

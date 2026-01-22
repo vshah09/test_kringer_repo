@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="kringer_prep_operation_form_view" model="ir.ui.view">
+        <field name="name">prep.operation.form.view</field>
+        <field name="model">prep.operation</field>
+        <field name="arch" type="xml">
+            <form string="Prep Operation">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" required="1" readonly="1"/>
+                            <label for="hit_time"/>
+                            <div name="hit_time" class="d-flex">
+                                <field name="hit_time"/>
+                                <field name="hit_time_unit"/>
+                            </div>
+                            <field name="no_hits"/>
+                            <field name="no_men"/>
+                        </group>
+                        <group>
+                            <label for="run_time"/>
+                            <div name="run_time" class="d-flex">
+                                <field name="run_time"/>
+                                <field name="run_time_unit"/>
+                            </div>
+                            <label for="setup_time"/>
+                            <div name="setup_time" class="d-flex">
+                                <field name="setup_time"/>
+                                <field name="setup_time_unit"/>
+                            </div>
+                            <field name="short_name" required="1" readonly="1"/>
+                            <field name="mrp_workcenter_id"/>
+                        </group>
+                    </group>
+                    <chatter reload_on_attachment="True" open_attachments="True"/>
+                    <!-- <div class="oe_chatter">
+                        <field name="message_follower_ids" groups="base.group_user"/>
+                        <field name="message_ids"/>
+                    </div> -->
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="kringer_prep_operation_list_view">
+        <field name="name">prep.operation.tree.view</field>
+        <field name="model">prep.operation</field>
+        <field name="arch" type="xml">
+            <list string="Prep Operation">
+                <field name="name"/>
+                <field name="hit_time"/>
+                <field name="no_hits"/>
+                <field name="no_men"/>
+                <field name="setup_time"/>
+                <field name="run_time"/>
+                <field name="short_name"/>
+                <field name="mrp_workcenter_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="kringer_prep_operation_action_id" model="ir.actions.act_window">
+        <field name="name">Prep Operation</field>
+        <field name="res_model">prep.operation</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Sorry! Not find any Sales Forecast. Please Create!
+            </p>
+        </field>
+    </record>
+    <menuitem id="menu_prep_operation" parent="mrp.menu_mrp_configuration" action="kringer_prep_operation_action_id" name="Prep Operation" sequence="101"/>
+</odoo>

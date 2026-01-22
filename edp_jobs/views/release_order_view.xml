@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>  
+        <record id="kringer_release_order_form_view_unit_cost_inherit" model="ir.ui.view">
+            <field name="name">release.order.form.view.unit.cost.inherited</field>
+            <field name="model">release.order</field>
+            <field name="inherit_id" ref="verts_v16_kringer_order.kringer_release_order_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet/group/group[6]" position="replace">
+                    <!-- Replace the group to modify the attributes such as unit cost should be visible in all state 
+                    And unit cost currency should be editable also total cost currency would be same as unit cost currency -->
+                    <group>
+                        <label for="unit_cost"/>
+                            <div class="o_row">
+                                <field name="unit_cost"/>
+                                <field name="unit_cost_currency" options="{'no_open':True,'no_create':True}" readonly="0"/>
+                            </div>
+                            <label for="total_cost" invisible="state == 'draft'"/>
+                            <div class="o_row" invisible="state == 'draft'">
+                                <field name="total_cost"/>
+                                <field name="total_cost_currency" options="{'no_open':True,'no_create':True}" readonly="1"/>
+                            </div>
+                            <field name="buyers_no"/>
+                            <field name="notes"/>
+                        </group>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="kringer_release_order_form2_view_inherit_unit_cost_report" model="ir.ui.view">
+            <field name="name">job.order.form.view.unit.cost.inherited</field>
+            <field name="model">job.order</field>
+            <field name="inherit_id" ref="verts_v16_kringer_order.kringer_job_order_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet//form[@name='release_order_form']//sheet/group/group[6]" position="replace">
+                    <!-- Replace the group to modify the attributes such as unit cost should be visible in all state 
+                    And unit cost currency should be editable also total cost currency would be same as unit cost currency -->
+                    <group>
+                        <label for="unit_cost"/>
+                            <div class="o_row">
+                                <field name="unit_cost"/>
+                                <field name="unit_cost_currency" options="{'no_open':True,'no_create':True}" readonly="0"/>
+                            </div>
+                            <label for="total_cost" invisible="state == 'draft'"/>
+                            <div class="o_row" invisible="state == 'draft'">
+                                <field name="total_cost"/>
+                                <field name="total_cost_currency" options="{'no_open':True,'no_create':True}" readonly="1"/>
+                            </div>
+                            <field name="buyers_no"/>
+                            <field name="notes"/>
+                        </group>
+                </xpath>
+            </field>
+        </record>
+</odoo>

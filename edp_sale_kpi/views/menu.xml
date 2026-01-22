@@ -1,0 +1,39 @@
+<odoo>
+    <!-- Top-level menu -->
+    <menuitem id="menu_scorecard_kpi_root"
+              name="Scorecard KPI"
+              sequence="20"
+              web_icon="edp_sale_kpi,static/description/icon.png"/>
+
+    
+
+    <menuitem id="menu_view_score_card_form"
+              name="Estimate Score Card"
+              parent="menu_scorecard_kpi_root"
+              action="edp_sale_kpi.action_view_score_card_form"
+              sequence="10"/>
+
+    <menuitem id="menu_view_sale_score_card_form"
+              name="Sale Score Card"
+              parent="menu_scorecard_kpi_root"
+              action="edp_sale_kpi.action_view_sale_score_card_form"
+              sequence="20"/>
+
+    <menuitem id="menu_view_purchase_score_card_form"
+              name="Purchase Score Card"
+              parent="menu_scorecard_kpi_root"
+              action="edp_sale_kpi.action_view_purchase_score_card_form"
+              sequence="30"/>
+
+    <menuitem id="menu_hr_efficiency_scorecard"
+              name="Controller Scorecard"
+              parent="menu_scorecard_kpi_root"
+              action="edp_sale_kpi.action_hr_efficiency_scorecard"
+              sequence="40"/>
+
+    <menuitem id="menu_view_production_scorecard"
+              name="Production Scorecard"
+              parent="menu_scorecard_kpi_root"
+              action="edp_sale_kpi.action_view_production_score_card_form"
+              sequence="50"/>
+</odoo>

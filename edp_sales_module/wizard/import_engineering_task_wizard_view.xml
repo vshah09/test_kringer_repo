@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_import_engineering_task" model="ir.ui.view">
+            <field name="name">import.engineering.task.wizard.form</field>
+            <field name="model">import.engineering.task.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Add Engineering Task">
+                <field name="select_all" on_change="1"  widget="checkbox" editable="True"/>
+
+                    <field name="copy_line_ids" widget="checkbox_highlighted">
+                        <list editable="bottom" create="0" delete="false">
+                            <field name="select_components"  />
+                            <field name="name" can_create="true" can_write="true"/>
+                            <field name="hour" can_create="true" can_write="true"/>
+                            </list>
+                    </field>
+            
+                    <footer>
+                        <button name="action_add_exiting_components" string="Add" type="object" class="oe_highlight, btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+            </form>
+            </field>
+        </record>
+
+        <!-- <record id="action_add_import_details" model="ir.actions.act_window">
+            <field name="name">Add Import Details</field>
+            <field name="res_model">import.details.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_add_import_details"/>
+            <field name="target">new</field>
+        </record> -->
+
+        
+
+    </data>
+</odoo>

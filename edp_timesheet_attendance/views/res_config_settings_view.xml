@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.attendance.cutoff</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="100"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='hr_attendance']" position="inside">
+                <!-- Add a new h2 after the existing one -->
+                
+                    <div class="row mt16 o_settings_container" name="pincode_setting_container_2">
+                        <h2>Shift Timing</h2>
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Start Time</span>
+                                <div class="text-muted">
+                                    <p style="margin-bottom: 0">Use 24H time format. It would be used to classify shifts.</p>
+                                    <p style="margin-bottom: 0">i.e. If morning shift start time is set to 5:00 AM, then employee who punched in after 4:30 AM (default allowance 30 minutes can be chosen in the next section) would classify as morning shift. </p>
+                                </div>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <div class="content-group">
+                                    <div class="row mt16">
+                                        <group>
+                                            <span class="o_form_label">Morning Shift    </span>
+                                            <div>
+                                                <field name="morning_hour_selection"  class="text-center me-2" style="width: 20% !important;"/>
+                                                <field name="morning_minute_selection"  class="text-center me-2" style="width: 20% !important;"/>
+                                            </div>
+                                        </group>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <div class="content-group">
+                                    <div class="row mt8">
+                                        <group>
+                                            <span class="o_form_label" style="margin-right:25px !important;">Mid Shift    </span>
+                                            <div>
+                                                <field name="mid_hour_selection"  class="text-center me-2" style="width: 20% !important;"/>
+                                                <field name="mid_minute_selection"  class="text-center me-2" style="width: 20% !important;"/>
+                                            </div>
+                                        </group>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <div class="content-group">
+                                    <div class="mt8">
+                                        <group>
+                                            <span class="o_form_label" style="margin-right:12px!important;">Night Shift</span>
+                                            <div >
+                                                <field name="night_hour_selection"  class="text-center me-2" style="width: 20% !important;"/>
+                                                <field name="night_minute_selection"  class="text-center me-2" style="width: 20% !important;"/>
+                                            </div>
+                                        </group>
+                                    </div>
+                                </div>
+                            </div>
+                           
+                        </div>
+
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Shift End Time</span>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <div class="content-group">
+                                    <div class="row mt16">
+                                        <group>
+                                            <span class="o_form_label">Morning Shift    </span>
+                                            <div>
+                                                <field name="morning_hour_end_selection"  class="text-center me-2" style="width: 20% !important;"/>
+                                                <field name="morning_minute_end_selection"  class="text-center me-2" style="width: 20% !important;"/>
+                                            </div>
+                                        </group>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <div class="content-group">
+                                    <div class="row mt8">
+                                        <group>
+                                            <span class="o_form_label" style="margin-right:25px !important;">Mid Shift    </span>
+                                            <div>
+                                                <field name="mid_hour_end_selection"  class="text-center me-2" style="width: 20% !important;"/>
+                                                <field name="mid_minute_end_selection"  class="text-center me-2" style="width: 20% !important;"/>
+                                            </div>
+                                        </group>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <div class="content-group">
+                                    <div class="mt8">
+                                        <group>
+                                            <span class="o_form_label" style="margin-right:12px!important;">Night Shift</span>
+                                            <div >
+                                                <field name="night_hour_end_selection"  class="text-center me-2" style="width: 20% !important;"/>
+                                                <field name="night_minute_end_selection"  class="text-center me-2" style="width: 20% !important;"/>
+                                            </div>
+                                        </group>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Lunch Start Time</span>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <div class="content-group">
+                                    <div class="row mt16">
+                                        <group>
+                                            <span class="o_form_label">Morning Shift    </span>
+                                            <div>
+                                                <field name="morning_lunch_start_hour"  class="text-center me-2" style="width: 20% !important;"/>
+                                                <field name="morning_lunch_start_minute"  class="text-center me-2" style="width: 20% !important;"/>
+                                            </div>
+                                        </group>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <div class="content-group">
+                                    <div class="row mt8">
+                                        <group>
+                                            <span class="o_form_label" style="margin-right:25px !important;">Mid Shift    </span>
+                                            <div>
+                                                <field name="mid_lunch_start_hour"  class="text-center me-2" style="width: 20% !important;"/>
+                                                <field name="mid_lunch_start_minute"  class="text-center me-2" style="width: 20% !important;"/>
+                                            </div>
+                                        </group>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <div class="content-group">
+                                    <div class="mt8">
+                                        <group>
+                                            <span class="o_form_label" style="margin-right:12px!important;">Night Shift</span>
+                                            <div >
+                                                <field name="night_lunch_start_hour"  class="text-center me-2" style="width: 20% !important;"/>
+                                                <field name="night_lunch_start_minute"  class="text-center me-2" style="width: 20% !important;"/>
+                                            </div>
+                                        </group>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Lunch End Time</span>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <div class="content-group">
+                                    <div class="row mt16">
+                                        <group>
+                                            <span class="o_form_label">Morning Shift    </span>
+                                            <div>
+                                                <field name="morning_lunch_end_hour"  class="text-center me-2" style="width: 20% !important;"/>
+                                                <field name="morning_lunch_end_minute"  class="text-center me-2" style="width: 20% !important;"/>
+                                            </div>
+                                        </group>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <div class="content-group">
+                                    <div class="row mt8">
+                                        <group>
+                                            <span class="o_form_label" style="margin-right:25px !important;">Mid Shift    </span>
+                                            <div>
+                                                <field name="mid_lunch_end_hour"  class="text-center me-2" style="width: 20% !important;"/>
+                                                <field name="mid_lunch_end_minute"  class="text-center me-2" style="width: 20% !important;"/>
+                                            </div>
+                                        </group>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <div class="content-group">
+                                    <div class="mt8">
+                                        <group>
+                                            <span class="o_form_label" style="margin-right:12px!important;">Night Shift</span>
+                                            <div >
+                                                <field name="night_lunch_end_hour"  class="text-center me-2" style="width: 20% !important;"/>
+                                                <field name="night_lunch_end_minute"  class="text-center me-2" style="width: 20% !important;"/>
+                                            </div>
+                                        </group>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Time Allowance</span>
+                                <div class="text-muted">
+                                    Set starting time to distinguish the shifts ( i.e. If 7:00 AM is the morning shift time then if an employee punches in withing (allowance hours before 7:00-till 7'0 clock) and until  (allowance hours for mid shift before mid shift start time)
+                                </div>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <div class="content-group">
+                                    <div class="row mt16">
+                                        <group>
+                                            <span class="o_form_label">Morning Shift    </span>
+                                            <div>
+                                                <field name="morning_allowed_minute_selection"  class="text-center me-2" style="width: 20% !important;"/>
+                                            </div>
+                                        </group>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <div class="content-group">
+                                    <div class="row mt8">
+                                        <group>
+                                            <span class="o_form_label" style="margin-right:25px !important;">Mid Shift    </span>
+                                            <div>
+                                                <field name="mid_allowed_minute_selection"  class="text-center me-2" style="width: 20% !important;"/>
+                                            </div>
+                                        </group>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <div class="content-group">
+                                    <div class="mt8">
+                                        <group>
+                                            <span class="o_form_label" style="margin-right:12px!important;">Night Shift</span>
+                                            <div >
+                                                <field name="night_allowed_minute_selection"  class="text-center me-2" style="width: 20% !important;"/>
+                                            </div>
+                                        </group>
+                                    </div>
+                                </div>
+                            </div>
+                           
+                        </div>
+
+                    </div>
+                
+            </xpath>
+        </field>
+    </record>
+</odoo>

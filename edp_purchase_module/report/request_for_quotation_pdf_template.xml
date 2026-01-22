@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<template id="report_request_for_quotation_pdf">
+    <t t-call="web.external_layout">
+        <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang)"/>
+
+        <div class="page">
+            <div class="oe_structure"/>
+            
+            <div class="mt-4">
+                <h2 >Quote Request</h2>
+            </div>
+            
+            <div id="informations" class="row mt-4 ">
+
+                    <div t-if="o.state in ['purchase','done'] and o.date_approve" class="col-3 ">
+                        <strong>Date:</strong>
+                        <p t-esc="o.date_approve and o.date_approve.strftime('%Y-%m-%d')" class="m-0"/>
+                    </div>
+                    <div class="col-3">
+                        <strong>From:</strong>
+                        
+                        <p class="m-0"><span t-field="o.partner_id"/></p>
+                    </div>
+                    <div class="col-3">
+                        <strong>Job No:</strong>
+                        <p class="m-0"><span t-field="o.job_order_id"/></p>
+                    </div>
+                </div>
+                
+                
+
+            <table class="table table-sm mt-4" style="border: 1px solid black;">
+                <thead style="display: table-row-group">
+                    <tr style='background-color:#999999; color: black;'>
+                        <th name="th_quantity" ><strong>Qty</strong></th>
+                        <th name="th_product"><strong>Product</strong></th>
+                        <th name="th_description"><strong>Description</strong></th>
+                        <th name="th_length" ><strong>Length(in.)</strong></th>
+                        <th name="th_width" ><strong>Width(in.)</strong></th>
+                        <th name="th_WD_2" ><strong>Total Weight</strong></th>
+                        
+                        <th name="th_P_U" ><strong>P/U</strong></th>
+                        <th name="th_price_unit"><strong>Price</strong></th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-set="current_subtotal" t-value="0"/>
+                    <t t-set="total_weight" t-value="0"/>
+                    <t t-foreach="o.order_line" t-as="line">
+                        <tr t-att-class="'bg-200 fw-bold o_line_section' if line.display_type == 'line_section' else 'fst-italic o_line_note' if line.display_type == 'line_note' else ''">
+                            <t t-if="not line.display_type">
+                                <td >
+                                    <span t-esc="int(line.product_qty)"/>
+                                </td>
+                                <td id="product" >
+                                    <span t-field="line.product_id.name"/>
+                                </td>
+                                <td id="description" >
+                                    <span t-field="line.name"/>
+                                </td>
+                                <td id="length">
+                                    <span t-field="line.product_id.material_length"/>
+                                </td>
+                                <td id="width">
+                                    <span t-field="line.product_id.material_width"/>
+                                </td>
+                                <td >
+                                    <span t-field="line.product_id.weight"/>
+                                </td>
+                                <td > <span t-field="line.product_uom.name" groups="uom.group_uom"/></td>
+                                <td><span></span></td>
+                            </t>
+                            <t t-if="line.display_type == 'line_section'">
+                                <td colspan="99" id="section">
+                                    <span t-field="line.name"/>
+                                </td>
+                                <t t-set="current_section" t-value="line"/>
+                                <t t-set="current_subtotal" t-value="0"/>
+                            </t> 
+                        </tr>
+                    </t>
+                    <tr style="border: none; border-left: none; border-right: none;">
+                        <td colspan="3" style="border: none; border-left: none; border-right: none;"></td>
+                        <td style="border: none; border-left: none; border-right: none;">
+                            <strong>Total Weight</strong>
+                        </td>
+                        <td colspan="3" style="border: none; border-left: none; border-right: none;">
+                            <span t-esc="total_weight"/>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+
+            
+    <div class="row mt-4">
+        <div class="col-6">
+            <div id="informations" class="mt-2">
+                <div class="row">
+                    <div >
+                        <strong>Description:</strong>
+                        <span>SHOP CLEAN UP/ MAINT</span>
+                    </div>
+                    
+                </div>
+                <div class="row">
+                    <div >
+                        <strong>Rack Code:</strong>
+                        <span>K1042</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 d-flex align-items-start justify-content-end">
+            <div class="box-container" style="width:100%">
+                <div class="box" style="border: 1px solid black; padding: 2px; height: 60px;">
+                    <span class="font-weight-bold" >For WO</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+            <p t-field="o.notes" class="mt-2"/>
+            <div class="oe_structure"/>
+        </div>
+    </t>
+</template>
+
+<template id="request_for_quotation_pdf_template">
+    <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="o">
+            <t t-call="edp_purchase_module.report_request_for_quotation_pdf" t-lang="o.partner_id.lang"/>
+        </t>
+    </t>
+</template>
+
+<template inherit_id='purchase.report_purchasequotation' id="report_purchasequotation_extend">
+    <xpath expr="//t[@t-foreach='docs']" position="replace">
+        <t t-foreach="docs" t-as="o">
+            <t t-call="edp_purchase_module.report_request_for_quotation_pdf" t-lang="o.partner_id.lang"/>
+        </t>
+    </xpath>
+</template>
+
+
+</odoo>

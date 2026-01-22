@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+   <data>
+        <record id="view_project_task_form_inherit2" model="ir.ui.view">
+            <field name="name">project.task.form.inherit</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_form2"/>
+            <field name="arch" type="xml">
+                <!-- This adds a button in existing tree to add import details -->
+                <!-- <xpath expr="//control" position="inside">
+                    <button name="action_add_import_details" class="btn-link" type="object" string="Add Import Details" context="{'active_id': parent.id}"/>
+                </xpath> -->
+                <xpath expr="//notebook//page[@id='timesheets_tab']//list//field[@name='employee_id']" position="after">
+                    <field name="task_id" invisible="1"/>
+                    <field name="job_order_id" invisible="1"/>
+                    <field name="temp_product_id" invisible="1"/>
+                    <field name="release_order_id" options="{'no_create': True}" required="1"/>
+                    <field name="hourly_cost" invisible="1"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+    <record id="project_task_form3" model="ir.ui.view">
+            <field name="name">project.task.form3</field>
+            <field name="model">project.task</field>
+            <field name="arch" type="xml">
+                <form string="Support Task Hours Allocation">
+                    <sheet>
+                        <separator string="Task Information" />
+                        <group >
+                            <field name="name" string="Task" readonly="1"/>
+                            <field name="job_order_id" readonly="1"/>
+ 
+                            <field name="allocated_hours" readonly="1"/>
+                            <field name="product_tmpl_id" readonly="1"/>
+                        </group>
+                        <separator string="Hours Allocation"/>
+                        <field name="support_task_costing_ids">
+                            <list editable="bottom">
+                                <field name="project_task_id" context="{'project_task_id':project_task_id}" column_invisible="True"/>
+                                <field name="job_order_id" column_invisible="True"/>
+                                <field name='product_id' column_invisible="True"/>
+                                <field name="release_order_id" options="{'no_create': True}" />
+                                <!-- <field name="detail_no"/> --> 
+                                <!-- <field name="project_task_id" readonly="1" invisible="1"/> -->
+                                <field name="estimated_hours" sum="Cost"/>
+                            </list>
+                            <!-- <form>
+                                <field name="purchase_qty" readonly="1" widget="float_time" placeholder="Total Purchase Qty" class="oe_bold"/>
+                            </form> -->
+                        </field>
+                    </sheet>
+                </form>
+            </field>
+    </record>
+    
+    <record id="view_support_task_costing_tree" model="ir.ui.view">
+            <field name="name">support.task.costing.tree</field>
+            <field name="model">support.task.costing</field>
+            <field name="arch" type="xml">
+                <list sample="0" create="0" delete="0" >
+                    <field name="name"/>
+                    <field name="release_order_id" optional="hide"/>
+                    <field name="job_order_id" optional="hide"/>
+                    <field name="sale_order_id" column_invisible="True"/>
+                    <field name="currency_id" column_invisible="True"/>
+                    <field name="product_id" optional="hide"/>
+                    <field name="category"/>
+                    <field name="estimated_hours" width="150px"/>
+                    <field name="estimated_laboure_hour_rate" width="150px" optional="hide"/>
+                    <field name="estimated_task_cost" width="150px" widget="monetary" sum="total" />
+                    <field name="actual_hours" width="150px" />
+                    <field name="actual_task_cost" width="150px" widget="monetary" sum="total" />
+                    <button name="actual_support_task_cost_breakdown"  title="Actual Support Task Cost Breakdown" type="object" class="fa fa-external-link btn btn-secondary"/>
+                    <field name="support_task_revenue" width="150px" widget="monetary"  sum="Total" decoration-success="(support_task_revenue > 0)"  decoration-danger="(0 > support_task_revenue)" />
+				    <field name="support_task_cost_variance" width="150px" decoration-success="(support_task_cost_variance > 0)"  decoration-danger="(0 > support_task_cost_variance)"/>
+				
+                </list>
+            </field>
+    </record>
+
+    	
+	<record id="support_task_costing_search_view" model="ir.ui.view">
+    <field name="name">support.task.costing.search.view</field>
+    <field name="model">support.task.costing</field>
+    <field name="arch" type="xml">
+        <search>
+			<field name="name" string="Task" filter_domain="[('name', 'ilike', self)]"/>
+			<field name="job_order_id" string="JOb Order" filter_domain="[('job_order_id', 'ilike', self)]"/>
+			<field name="product_id" string="Product" filter_domain="[('product_id', 'ilike', self)]"/>
+            <field name="release_order_id" string="Release Order" filter_domain="[('release_order_id.display_name', 'ilike', self)]"/>
+            <!-- <field name="job_order_id"/> -->
+			<!-- <field name="product_id"/> -->
+            <filter string="Engineering Tasks" name="engineering_filter" domain="[('category','=','Engineering')]"/>
+            <filter string="Shop Floor Tasks" name="shop_floor_filter" domain="[('category','=','Shop Floor')]"/>
+			
+			<!-- <field name="job_order_id" string="Job Order" filter_domain="[('job_order_id', '=', self)]"/> -->
+			<filter name="job_order_id_filter" string="Job Order" context="{'group_by': 'job_order_id'}" />
+			<filter name="product_id_filter" string="Product" context="{'group_by': 'product_id'}"/>
+			<filter name="release_order_id_filter" string="Release Order" context="{'group_by': 'release_order_id'}"/>
+        </search>
+       
+    </field>
+	</record>
+
+    <record model="ir.ui.view" id="support_task_costing_graph_view">
+		<field name="name">support.task.costing.grpah.view</field>
+		<field name="model">support.task.costing</field>
+		<field name="arch" type="xml">
+                <graph string="Support Tasks Cost Analysis" type="bar" >
+                    <field name="job_order_id"/>
+                    <field name="actual_task_cost" type="measure"/>
+					<field name="estimated_task_cost" type="measure" />
+                </graph>
+        </field>
+    </record>
+
+    <record id="action_support_task_cost_reports" model="ir.actions.act_window">
+        <field name="name">Support Task Costing</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">support.task.costing</field>
+        <field name="view_mode">list,form,graph</field>    
+
+		<field name="context">{'search_default_job_order_id_filter':1,'search_default_product_id_filter':1,'search_default_release_order_id_filter':1}</field>
+    </record>
+
+    <record id="action_support_task_cost_reports_tree" model="ir.actions.act_window">
+		<field name="name">Support Task Costing (Tree View)</field>
+		<field name="type">ir.actions.act_window</field>
+		<field name="res_model">support.task.costing</field>
+		<field name="view_mode">list,form</field>
+		<field name="context">{'search_default_job_order_id_filter': 1, 'search_default_product_id_filter': 1,'search_default_release_order_id_filter':1}</field>
+	</record>
+
+	<record id="action_support_task_cost_reports_graph" model="ir.actions.act_window">
+		<field name="name">Support Task Costing (Graph View)</field>
+		<field name="type">ir.actions.act_window</field>
+		<field name="res_model">support.task.costing</field>
+		<field name="view_mode">graph</field>
+		<field name="context">{'search_default_job_order_id_filter': 1,'search_default_product_id_filter': 0}</field>
+	</record>
+
+    <menuitem   id="menu_purchase_support_task_cost"
+                name="Support Task Costing"
+                parent="purchase.purchase_report_main"
+                action="action_support_task_cost_reports" 
+                sequence="2"/>
+</odoo>

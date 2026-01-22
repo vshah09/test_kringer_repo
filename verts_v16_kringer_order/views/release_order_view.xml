@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="kringer_release_order_form_view" model="ir.ui.view">
+        <field name="name">release.order.form.view</field>
+        <field name="model">release.order</field>
+        <field name="arch" type="xml">
+            <form string="Job Order">
+                <header>
+                    <button name="engineering_release_order" type="object" string="Engineering" invisible="state != 'draft'" groups="verts_v16_kringer_order.group_button_engineer_release"/>
+                    <button name="back_to_draft" type="object" string="Back to Draft" invisible="state != 'engineering' and state != 'cancel'" groups="verts_v16_kringer_order.group_button_engineer_release"/>
+                    <button name="purchasing_release_order" type="object" string="Purchasing" invisible="state != 'engineering'" groups="purchase.group_purchase_manager"/>
+                    <button name="create_mo_button" type="object" string="Create MO" class="btn-primary" invisible="state == 'draft' or state == 'engineering' or state == 'done' or state == 'cancel'" groups="purchase.group_purchase_manager,mrp.group_mrp_manager"/>
+                    <button name="back_to_engineering" type="object" string="Back to Engineering" invisible="state != 'purchasing'" groups="purchase.group_purchase_manager"/>
+                    <button name="manufacturing_release_order" type="object" string="Manufacturing" invisible="state != 'purchasing'" groups="mrp.group_mrp_manager"/>
+                    <button name="back_to_purchasing" type="object" string="Back to Purchasing" invisible="state != 'manufacturing'" groups="mrp.group_mrp_manager"/>
+                    <button name="done_release_order" type="object" string="Done" invisible="state != 'manufacturing'"/>
+                    <button name="cancel_release_order" type="object" string="Cancel" invisible="state == 'cancel'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="manufacturing_order_view" type="object" class="oe_stat_button" icon="fa-wrench" invisible="mrp_production_count == 0">
+                            <field name="mrp_production_count" widget="statinfo" string="Manufacturing Order"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="description"/>
+                        <h1>
+                            <field name="description" default_focus="1" widget="auto_fill"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="state" invisible="1"/>
+                        <group string="Basic Information">
+                            <field name="job_order_id" required="state == 'draft'" readonly="state != 'draft'" options="{'no_create': True, 'no_create_edit':True}"/>
+                            <field name="sale_order_id" required="state == 'draft'" readonly="state != 'draft'" options="{'no_create': True, 'no_create_edit':True}"/>
+                            <field name="product_domain" invisible="1"/>
+                            <field name="product_id" required="state == 'draft'" readonly="state != 'draft'" options="{'no_create': True, 'no_create_edit':True}"/>
+                            <field name="release_no" required="state == 'draft'" readonly="state != 'draft'"/>
+                        </group>
+
+                        <group string="Customer Given">
+                            <field name="cu_release_date" required="state == 'draft'" readonly="state != 'draft'"/>
+                            <field name="cu_release_qty" required="state == 'draft'" readonly="state != 'draft'"/>
+                            <field name="cu_purchase_qty" required="state == 'draft'" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Purchase Approval">
+                            <field name="po_customer_id" options="{'no_create': True, 'no_create_edit':True}"/>
+                            <field name="purchase_release_date" required="state == 'purchasing'" readonly="state != 'purchasing'" invisible="state == 'draft' or state == 'engineering'"/>
+                            <field name="po_qty" required="state == 'draft'" readonly="state != 'draft'"/>
+                            <field name="po_approved"/>
+                        </group>
+                        <group string="Engineer Approval" invisible="state == 'draft'">
+                            <field name="engi_release_date" required="state == 'engineering'" readonly="state != 'engineering'" invisible="state == 'draft'"/>
+                            <field name="engi_release_qty" required="state == 'engineering'" readonly="state != 'engineering'" invisible="state =='draft'"/>
+                            <field name="engi_purchase_qty" required="state == 'engineering'" readonly="state != 'engineering'" invisible="state == 'draft'"/>
+                        </group>
+                        <separator/>
+                        <group>
+                            <field name="start_seq_no"/>
+                            <field name="end_seq_no"/>
+                        </group>
+                        <group>
+                            <label for="unit_cost" invisible="state == 'draft'"/>
+                            <div class="o_row" invisible="state == 'draft'">
+                                <field name="unit_cost"/>
+                                <field name="unit_cost_currency" options="{'no_open':True,'no_create':True}" readonly="1"/>
+                            </div>
+                            <label for="total_cost_currency" invisible="state == 'draft'"/>
+                            <div class="o_row" invisible="state == 'draft'">
+                                <field name="total_cost"/>
+                                <field name="total_cost_currency" options="{'no_open':True,'no_create':True}" readonly="1"/>
+                            </div>
+                            <field name="buyers_no"/>
+                            <field name="notes"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="kringer_release_order_list_view">
+        <field name="name">release.order.tree.view</field>
+        <field name="model">release.order</field>
+        <field name="arch" type="xml">
+            <list string="Release Order">
+                <field name="display_name" string="Description"/>
+                <field name="job_order_id"/>
+                <field name="sale_order_id"/>
+                <field name="product_id"/>
+                <field name="po_qty" optional="hide"/>
+                <field name="release_no" optional="hide"/>
+                <field name="cu_release_date" optional="hide"/>
+                <field name="cu_release_qty" optional="hide"/>
+                <field name="cu_purchase_qty" optional="hide"/>
+                <field name="engi_release_date" optional="hide"/>
+                <field name="engi_release_qty" optional="hide"/>
+                <field name="engi_purchase_qty" optional="hide"/>
+                <field name="purchase_release_date" optional="hide"/>
+                <field name="unit_cost" optional="hide"/>
+                <field name="total_cost"/>
+                <field name="po_id" optional="hide"/>
+                <field name="buyers_no" optional="hide"/>
+                <field name="state"/>
+                <field name="start_seq_no" optional="hide"/>
+                <field name="end_seq_no" optional="hide"/>
+                <field name="po_approved" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="kringer_release_order_action_id" model="ir.actions.act_window">
+        <field name="name">Release Order</field>
+        <field name="res_model">release.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Sorry! Not find any Sales Forecast. Please Create!
+            </p>
+        </field>
+    </record>
+    <menuitem id="menu_release_order" parent="sale.sale_order_menu" action="kringer_release_order_action_id" name="Release Order" sequence="102"/>
+</odoo>

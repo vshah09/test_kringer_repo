@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="MrpDashboard">
+        <div class="oh_dashboards" style="margin-top: 20px; overflow-y: scroll;vertical-align: middle;overflow-x: clip;max-height: -webkit-fill-available;">
+            <div class="container-fluid o_mrp_dashboard">
+            </div>
+        </div>
+    </t>
+
+    <t t-name="DashboardFilter">
+        <div class="row main-section DashboardFilter">
+            <div class="inner_select" style="display: flex;font-size:medium;padding-left: 3rem;">
+                <p style="margin-right: 11px;">
+                    <select class="inner_select" id="workcenter_date_filter" name="workcenter_date_filter" 
+                        style="width: 75px; text-align:center;">
+                        <!-- <option value="Workcenter_null"></option> -->
+                        <option value="Workcenter_day">Day</option>
+                        <option value="Workcenter_week" selected="selected">Week</option>
+                        <option value="Workcenter_month">Month</option>
+                        <option value="Workcenter_year">Year</option>
+                    </select>
+                </p>
+                <t t-set="startD" t-value="startDate"/>
+                <t t-set="endD" t-value="endDate"/>
+                <p style="margin-left: 20px;color: brown;">Start Date :</p>
+                <p style="margin-left: 20px;">
+                    <input type="date" class="inner_select" id="start_date" t-att-value="startD"/>
+                </p>
+                <p style="margin-left: 20px;color: brown;">End Date :</p>
+                <p style="margin-left: 20px;">
+                    <input type="date" class="inner_select" id="end_date" t-att-value="endD"/>
+                </p>
+                <p style="margin-left: 20px;color: brown;">Type :</p>
+                <p style="margin-left: 20px;">
+                    <select class="inner_select" id="workcenter_selection" name="workcenter_selection">
+                        <!-- <option value="Workcenter_nill"></option> -->
+                        <option value="Workcenter">Workcenter</option>
+                        <option value="Workcenter_type">Workcenter Type</option>
+                    </select>
+                </p>
+                <p style="margin-left: 20px;color: brown;">Status :</p>
+                <p style="margin-left: 20px;">
+                    <select class="inner_select" id="workorder_selection" name="workcenter_selection">
+                        <!-- <option value="Workcenter_nill"></option> -->
+                        <option value="planned">Planned</option>
+                        <option value="unplanned">Unplanned</option>
+                    </select>
+                </p>
+                <div style="margin-left:2rem;">
+                    <button class="btn btn-primary" id="filter_apply" style="background-color:brown !important;">Apply</button>
+                </div>
+            </div>
+        </div>
+        <t t-if="applied">
+            <div class="row main-section text_notes" style="padding-top:2rem;padding-left: 2rem;">
+                <p style="font-size: medium;font-weight: bold;">Please apply start date / end date and Type....!</p>
+            </div>
+        </t>
+    </t>
+
+    <!-- For Workcenter -->
+
+    <t t-name="DashboardMrp">
+        <div class="container-fluid">
+            <div class="row" style="padding-top:2rem;">
+                <t t-foreach="result[0]" t-as="a">
+                    <div class="col-md-4">
+                        <div class="card p-3 mb-4 example_a workcenter_data" style="background-color:#f5f2f5 !important;">
+                            <div class="d-flex justify-content-between" style="height:10rem;">
+                                <div class="d-flex flex-row align-items-flex-start">
+                                    <div class="c-details" style="width: 20rem;">
+                                        <h2 class="mb-0"><t t-esc="a.workcenter_name"/></h2>
+                                        <t t-if="a.workcenter_type_name">
+                                            <h4><span style="color: blue;">Type- <t t-esc="a.workcenter_type_name"/></span></h4>
+                                        </t>
+                                        <h4><span style="color: darkmagenta;">Total Workorders- <t t-esc="a.workorders_length"/></span></h4>
+                                        <h4>
+                                            <button class="btn btn-primary" id="workcenter_id">Assign Employee
+                                                <input type="hidden" name="workcenter_id" t-att-value="a.workcenter_id"/>
+                                            </button>
+                                        </h4>
+                                    </div>
+                                </div>
+                                <div style="width: 25rem;">
+                                    <div class="ms-2 c-details">
+                                        <h4 style="color:red;">
+                                            <span><t t-esc="a.employee_hours"/></span>
+                                            <span class="ms-4">Assigned Employee Hours</span>
+                                        </h4>
+                                    </div>
+                                    <div class="ms-2 c-details">
+                                        <h4 style="color:green;">
+                                            <span><t t-esc="a.planned_hours"/></span>
+                                            <span class="ms-4">Planned Hours</span>
+                                        </h4>
+                                    </div>
+                                    <div class="ms-2 c-details">
+                                        <h4 style="color:brown;">
+                                            <span><t t-esc="a.total_hours"/></span>
+                                            <span class="ms-4">Total Workcenter hours</span>
+                                        </h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="height:246px; overflow:scroll;">
+                                <table class="card-table table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Priority</th>
+                                            <th scope="col">WO No.</th>
+                                            <th scope="col">Start Date</th>
+                                            <th scope="col">End Date</th>
+                                            <th scope="col">Qty</th>
+                                            <th scope="col">Expected Duration</th>
+                                            <th scope="col">Real Duration</th>
+                                            <th scope="col">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-if="a.workorders_length == 0">
+                                            <tr>
+                                                <td>
+                                                No Record Available....!
+                                                </td>
+                                            </r>
+                                        </t>
+                                        <t t-foreach="a.workorders" t-as="w">
+                                            <tr>
+                                                <td><t t-esc="w.kringer_priority"/></td>
+                                                <td><t t-esc="w.name"/></td>
+                                                <td><t t-esc="w.date_start"/></td>
+                                                <td><t t-esc="w.date_finished"/></td>
+                                                <td><t t-esc="w.qty_remaining"/></td>
+                                                <td><t t-esc="w.duration_expected"/></td>
+                                                <td><t t-esc="w.duration"/></td>
+                                                <td><t t-esc="w.state"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+
+
+    <!-- For Workcenter Type -->
+
+    <t t-name="DashboardMrpType">
+        <div class="container-fluid">
+            <div class="row" style="padding-top:2rem;">
+                <t t-foreach="result[1]" t-as="a">
+                    <div class="col-md-4">
+                        <div class="card p-3 mb-4 example_a workcenter_type_data" style="background-color:#f5f2f5 !important;">
+                            <input type="hidden" name="workcenter_type_id" t-att-value="a.workcenter_type_id"/>
+                            <div class="d-flex justify-content-between" style="height:10rem;">
+                                <div class="d-flex flex-row align-items-flex-start">
+                                    <div class="c-details" style="width: 20rem;">
+                                        <h2 class="mb-0"><t t-esc="a.workcenter_type_name"/></h2>
+                                        <h4><span style="color: darkmagenta;">Total Workorders- <t t-esc="a.workorders_length"/></span></h4>
+                                    </div>
+                                </div>
+                                <div style="width: 25rem;">
+                                    <div class="ms-2 c-details">
+                                        <h4 style="color:red;">
+                                            <span><t t-esc="a.employee_hours"/></span>
+                                            <span class="ms-4">Assigned Employee Hours</span>
+                                        </h4>
+                                    </div>
+                                    <div class="ms-2 c-details">
+                                        <h4 style="color:green;">
+                                            <span><t t-esc="a.planned_hours"/></span>
+                                            <span class="ms-4">Planned Hours</span>
+                                        </h4>
+                                    </div>
+                                    <div class="ms-2 c-details">
+                                        <h4 style="color:brown;">
+                                            <span><t t-esc="a.total_hours"/></span>
+                                            <span class="ms-4">Total Workcenter hours</span>
+                                        </h4>
+                                    </div>
+                                    <div class="ms-2 c-details">
+                                        <h4 style="color:blueviolet;">
+                                            <span><t t-esc="a.labour_hours"/></span>
+                                            <span class="ms-4">Labour hours</span>
+                                        </h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="height:246px; overflow:scroll;">
+                                <table class="card-table table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Priority</th>
+                                            <th scope="col">WO No.</th>
+                                            <th scope="col">Start Date</th>
+                                            <th scope="col">End Date</th>
+                                            <th scope="col">Qty</th>
+                                            <th scope="col">Expected Duration</th>
+                                            <th scope="col">Real Duration</th>
+                                            <th scope="col">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-if="a.workorders_length == 0">
+                                            <tr>
+                                                <td>
+                                                No Record Available....!
+                                                </td>
+                                            </r>
+                                        </t>
+                                        <t t-foreach="a.workorders" t-as="w">
+                                            <tr>
+                                                <td><t t-esc="w.kringer_priority"/></td>
+                                                <td><t t-esc="w.name"/></td>
+                                                <td><t t-esc="w.date_start"/></td>
+                                                <td><t t-esc="w.date_finished"/></td>
+                                                <td><t t-esc="w.qty_remaining"/></td>
+                                                <td><t t-esc="w.duration_expected"/></td>
+                                                <td><t t-esc="w.duration"/></td>
+                                                <td><t t-esc="w.state"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+
+
+</templates>

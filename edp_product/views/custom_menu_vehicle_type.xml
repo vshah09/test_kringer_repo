@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!-- vehicle type tree view -->
+<record id="view_vehicle_type" model="ir.ui.view">
+        <field name="name">view.vehicletype</field>
+        <field name="model">vehicle.type</field>        
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/> 
+                <field name="usable_length"/>
+                <field name="usable_height"/>
+                <field name="usable_width"/>
+                <field name="max_weight"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- vehicle tye form view -->
+
+    <record id="view_vehicle_type_form" model="ir.ui.view">
+        <field name="name">view.vehicletype.form</field>
+        <field name="model">vehicle.type</field>        
+        <field name="arch" type="xml">
+            <form>
+            
+                <sheet>
+                    <group>
+
+                        <group>
+                            <field name="name" placeholder="Eg. Trailar" required="true" /> 
+                        </group>
+                        <group>
+                            <field name="usable_length" placeholder=""/> 
+                        </group>
+                        <group>
+                            <field name="usable_height" placeholder=""/> 
+                        </group>
+                        <group>
+                            <field name="usable_width" placeholder=""/> 
+                        </group>
+                        <group>
+                            <field name="max_weight" placeholder=""/> 
+                        </group>
+                    </group>
+                        <group>
+                                <field name="active" widget="boolean_toggle"/>
+                        </group>
+                </sheet>                            
+            </form>
+        </field>
+    </record>
+<record id="action_vehicle_type_show" model="ir.actions.act_window">
+        <field name="name">Vehicle Type</field>
+        <field name="res_model">vehicle.type</field>        
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_vehicle_type"/>        
+    </record>
+     
+        <record id="action_vehicle_type_tree_view" model="ir.actions.act_window.view">
+            <field eval="1" name="sequence"/>
+            <field name="view_mode">list</field>
+            <field name="view_id" ref="view_vehicle_type"/>
+            <field name="act_window_id" ref="action_vehicle_type_show"/>
+        </record>
+        <record id="action_vehicle_type_form" model="ir.actions.act_window.view">
+            <field eval="2" name="sequence"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_vehicle_type_form"/>
+            <field name="act_window_id" ref="action_vehicle_type_show"/>
+        </record>
+
+<!-- menu vehicle type -->
+
+ <menuitem
+        id="maintainence_vehicle_type"
+        name="Vehicle Type"
+        parent="sale.menu_sale_config"
+        action="action_vehicle_type_show"
+        sequence="10"
+        />
+</odoo>

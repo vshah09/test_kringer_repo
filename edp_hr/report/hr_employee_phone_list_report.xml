@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    <!-- "Report Of Phone List" -->
+
+     <record id="hr_employee_print_phone_list" model="ir.actions.report">
+        <field name="name">Print Phone List</field>
+        <field name="model">hr.employee</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">edp_hr.print_employee_phone_list</field>
+        <field name="report_file">edp_hr.print_employee_phone_list</field>
+        <field name="print_report_name">'Employee PhoneList - %s' % (object.name).replace('/', '')</field>
+        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_type">report</field>
+     </record>
+    </data>
+
+</odoo>
+

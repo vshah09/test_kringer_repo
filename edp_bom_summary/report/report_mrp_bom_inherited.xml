@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_mrp_bom_inherited" inherit_id="mrp.report_mrp_bom">
+        
+        <xpath expr="//thead//tr//th[@class='text-center']" position="replace">
+            <!-- removed the availability -->
+        </xpath>
+        <xpath expr="//tbody//tr//td[@class='text-center']" position="replace">
+            <!-- removed the availability -->
+        </xpath>
+         <xpath expr="//thead//tr//th[3]" position="after">
+            <th class="text-end">Total Pieces</th>
+        </xpath>
+        <xpath expr="//tbody//tr//td[@class='text-start']" position="after">
+            <td/> 
+        </xpath>
+    </template>
+    <template id="report_mrp_bom_pdf_line_inherited" inherit_id="mrp.report_mrp_bom_pdf_line">
+        <xpath expr="//td[@class='text-center']" position="replace">
+            <!-- removed the availability column -->
+        </xpath>
+         <xpath expr="//td[@class='text-start']" position="after">
+            <td class="text-end">
+                <span>
+                    <!-- <t t-if="l.get('level', 0) == 1"> -->
+                        <t t-if="l.get('show_total_pieces',0) == 1 ">
+                            <t t-esc="l['total_pieces']"/>
+                        </t> 
+                        <t t-if="l.get('total_pieces',False) != False ">
+                            <!-- <t t-esc="l['total_pieces']"/> -->
+                            <!-- <span t-if="l.get('route_name')"><t t-esc="l['route_name']"/></span> -->
+                        </t> 
+                    <!-- </t>                        -->
+                </span>
+            </td>
+        </xpath>
+    </template>
+    
+</odoo>

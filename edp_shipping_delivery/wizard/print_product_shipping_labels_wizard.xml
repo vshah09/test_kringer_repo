@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="view_print_product_shipping_labels_wizard" model="ir.ui.view">
+            <field name="name">print.product.shipping.label.wizard.form</field>
+            <field name="model">print.product.shipping.label.wizard</field>
+            <field name="arch" type="xml">
+                <!-- <form string="Product Label Preview" js_class="print_product_form_view"> -->
+                <form string="Product Label Preview" >
+                <group>
+                    <group>
+                        <field name="stock_picking_id" invisible="0"/>
+                        <field string="Ship To" name="delivery_partner_id" widget="res_partner_many2one" context="{'res_partner_search_mode': 'customer', 'show_address': 1, 'show_vat': True}" />
+                        <field name="job_order_id" />
+                        <field name="printer_id" options="{'no_create': True}" required="1"/>
+                        <field name="select_all" on_change="1"  widget="checkbox" editable="True"/>
+                        <field name="label_qty" />
+                        <!-- <button name="print_configured_barcode" string="Print Labels" type="object" class="oe_highlight, btn-primary"/> -->
+                    </group>
+                    <!-- <group style="width: 40%;">
+                        <div style="text-align:center; width:250px!important; height:160px!important;" >
+                            <div id="container2">
+                                content
+                            </div>
+                            <div style="width: 1%">
+                                <field name='json_dumps_dict'/>
+                            </div>
+                        </div>
+                    </group> -->
+                    <field name="copy_line_ids" widget="checkbox_highlighted">
+                        <list editable="bottom" create="0"  edit="1" delete="false">
+                            <field name="select_components" widget="boolean_checkbox"/>
+                            <field name="label_qty"/>
+                            <field name="product_id" readonly="0"/>
+                            <field name="po_number" readonly="0"/>
+                            <field name="product_qty" string="Product Qty"/>    
+                        </list>
+                    </field>
+                </group>
+                <footer>
+                    <button name="print_configured_barcode" string="Print Labels" type="object" class="oe_highlight, btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+            </field>
+        </record>        
+
+</odoo>

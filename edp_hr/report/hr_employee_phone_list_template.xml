@@ -1,0 +1,51 @@
+<odoo>
+    <data>
+    <!-- "Template Of Phone List" -->
+
+        <template id="print_employee_phone_list">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="department">
+                    <div class="page">
+                     <div class="header" style="height: 0; padding: 0;"/>
+                        <div class="content">
+                               
+
+                                    <div class="header-title" style="text-align: center;">
+                                        <h2>Employee Phone List</h2>
+                                    </div>
+                               
+                                <table class="table table-sm mt-4" style="width: 100%; border: 1px solid black; border-collapse: collapse; border-spacing: 0">
+                                    <thead>
+                                        <tr style="background-color: #D3D3D3;">
+                                            <th t-attf-style="height: 48px; width: 7%;  border: 1px solid #000;">Emp ID</th>
+                                            <th t-attf-style="height: 48px; width: 15%; border: 1px solid #000;">Name</th>
+                                            <th t-attf-style="height: 48px; width: 20%; border: 1px solid #000;">Work Email</th>
+                                            <th t-attf-style="height: 48px; width: 15%; border: 1px solid #000;">Work Phone</th>
+                                            <th t-attf-style="height: 48px; width: 10%; border: 1px solid #000;">Mobile Phone</th>
+                                            <th t-attf-style="height: 48px; width: 15%; border: 1px solid #000;">Department</th>
+                                            <th t-attf-style="height: 48px; width: 17%; border: 1px solid #000;">Job Position</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="docs" t-as="employee">
+                                            <tr>
+                                                <td t-attf-style="width: 7%;  border: 1px solid #000; text-align: center; padding: 10px;"><span t-field="employee.employee_id_custom"/></td>
+                                                <td t-attf-style="width: 15%; border: 1px solid #000; padding: 10px;"><span t-esc="employee.name"/></td>
+                                                <td t-attf-style="width: 20%; border: 1px solid #000; padding: 10px;"><span t-esc="employee.work_email"/></td>
+                                                <td t-attf-style="width: 15%; border: 1px solid #000; padding: 10px;"><a t-attf-href="tel:{{ employee.work_phone }}"><span t-esc="employee.work_phone"/></a></td>
+                                                <td t-attf-style="width: 10%; border: 1px solid #000; padding: 10px;"><span t-esc="employee.mobile_phone"/></td>
+                                                <td t-attf-style="width: 15%; border: 1px solid #000; padding: 10px;"><span t-field="employee.department_id.name"/></td>
+                                                <td t-attf-style="width: 17%; border: 1px solid #000; padding: 10px;"><span t-field="employee.job_id.name"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                        </div>
+                        <div class="footer">Report Footer</div>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+
+</odoo>

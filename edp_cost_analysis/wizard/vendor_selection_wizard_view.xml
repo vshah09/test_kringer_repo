@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+	<record id="vendor_selection_wizard_form" model="ir.ui.view">
+        <field name="name">Vendor Selection Wizard Form</field>
+        <field name="model">vendor.selection.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Vendor Selection Wizard">
+                <sheet>
+                    <field name="material_line_id" invisible="1" />
+                    <group>
+                        <field name="purchase_component_id"/>
+                        <field name="po_qty"/>
+                    </group>
+                    <notebook>
+                        <page string="Vendors" name="vendor_page">
+                            <group>
+                                <!-- <separator string="Supplier's list"/> -->
+                                <field name="vendor_selection_line_wizard_ids"  string="" css="my_custom_section_one2many" force_save="1">
+                                    <list create="0" delete="0">
+                                        <field name="Vendor" readonly="1" force_save="1" />
+                                        <field name="material_line_id" column_invisible="1"  force_save="1"/>
+                                        <field name="vendor_selection" readonly="1" widget="badge" force_save="1" />
+                                        <button name="create_purchase_order" type="object" string="Send Quotation" class="fa fa-paper-plane"/>
+                                    </list>
+                                </field>
+                            </group>
+                        </page>
+                    </notebook>
+                    <!-- <footer>
+                        <button string="Cancel" special="cancel" />
+                    </footer> -->
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

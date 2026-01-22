@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+
+
+<!-- Prep Master Built Qty break down search view -->
+
+     <record id="view_prep_master_report_built_qty_search" model="ir.ui.view">
+              <field name="name">view.search.by.prep_master._built.qty.line</field>
+              <field name="model">prep.master.built.line</field>
+              <field name="arch" type="xml">
+              <search>
+                 
+                  <field name="release_order_id"/>
+                  <field name="production_id"/>
+                  
+                   <group expand="0" string="Group By">
+                        <filter string="Release Order" name="groupby_release" domain="[]" context="{'group_by': 'release_order_id'}"/>
+                        <filter string="Manufracture Order" name="groupby_manufracture" domain="[]" context="{'group_by': 'production_id'}"/>
+                    </group>
+                 
+      
+              </search>
+                   
+              </field>
+          </record>
+<!-- Prep Master Built Qty break down Tree view -->
+  <record id="view_break_down_built_qty" model="ir.ui.view">
+            <field name="name">prep.master.built.qty.line</field>
+            <field name="model">prep.master.built.line</field>
+              <field name="arch" type="xml">
+                    <list create="false" edit="false" delete="false">
+                      <field name="release_order_id" optional="show"/>
+                      <field name="production_id" optional="show"/>
+                      <field name="detail_no" optional="hide"/>
+                      <field name="work_order_id" optional="hide"/>
+                      <field name="mrp_operation_name" optional="hide"/>
+                      <field name="employee_id" optional="show"/>
+                      <field name="timeStamp" optional="show"/>
+                      <field name="built_qty" sum="Total"/>
+                      
+                     
+                    </list>
+              
+            </field>
+        </record>
+
+
+<!-- Prep Master Report Tree view -->
+  <record id="prep_master_report_data_tree_view" model="ir.ui.view" >
+        <field name="name">view.prep.master.data.report</field>
+        <field name="model">prep.master.report.data</field>
+        <field name="arch" type="xml">
+          <list create="false" edit="false" delete="false">
+                  <field name="job_order_id" optional="show"/>
+                  <field name="sale_order_id" optional="show"/>
+                  <field name="production_id" optional="hide"/>
+                  <field name="sale_order_line" optional="hide"/>
+                  <field name="mrp_bom_id" optional="hide"/>
+                  <field name="mrp_bom_line_id" optional="hide"/>
+                  <field name="detail_no" optional="show"/>
+                  <field name="prep_sequence" optional="show"/>
+                  <field name="mrp_operation_name" optional="show"/>
+                  <field name="product_id" optional="show"/>
+                  <field name="bom_length" optional="show"/>
+                  <field name="bom_width" optional="show"/>
+                  <field name="eng_release_qty" optional="show" sum="Total"/>
+                  <field name="unit_qty" optional="show"/>
+                  <field name="required_qty" optional="show" sum="Total"/>
+                  <field name="built_qty" optional="show" sum="Total"/>
+                  <button name="action_prep_master_built_line" title="Built Qty" type="object" class="fa fa-external-link btn btn-secondary" />
+                  <field name="remaining_qty" optional="show" sum="Total"/>
+                  <field name="progress" widget="progressbar" optional="show"/>
+                  
+          </list>
+        </field>
+      </record>
+
+
+      <!-- Prep Master Report Search view -->
+
+
+      <record id="view_prep_master_report_search" model="ir.ui.view">
+              <field name="name">view.search.by.prep.master.report.menu</field>
+              <field name="model">prep.master.report.data</field>
+              <field name="arch" type="xml">
+              <search>
+                  <field name="job_order_id"/>
+                  <field name="release_order_id"/>
+                  <field name="production_id"/>
+                  <field name="product_id"/>
+                  <field name="mrp_operation_name"/>
+                  <field name="detail_no"/>
+                  <field name="mrp_bom_id"/>
+                  
+                   <group expand="0" string="Group By">
+                        <filter string="Job Order" name="groupby_job" domain="[]" context="{'group_by': 'job_order_id'}"/>
+                        <filter string="BOM" name="groupby_bom" domain="[]" context="{'group_by': 'mrp_bom_id'}"/>
+                        <filter string="Detail No" name="groupby_detail" domain="[]" context="{'group_by': 'detail_no'}"/>
+                        <filter string="Prep Operation" name="groupby_prep_operation" domain="[]" context="{'group_by': 'mrp_operation_name'}"/>
+                    </group>
+                 
+      
+              </search>
+                   
+              </field>
+          </record>
+
+       
+<!-- Prep Master Report action window -->
+      <record model="ir.actions.act_window" id="action_prep_master_data_report">
+        <field name="name">Prep Master</field>
+        <field name="res_model">prep.master.report.data</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="prep_master_report_data_tree_view"/>
+        <field name="search_view_id" ref="view_prep_master_report_search"/>
+
+        <field name="help" type="html">
+                      <p class="o_view_nocontent_smiling_face">
+                          No Labour Hours Found.
+                    </p>
+                  </field>
+      </record>
+
+      
+  
+
+      <!-- Prep Master Report Menu -->
+  <menuitem id="menu_job_prep_master_detail_report" 
+              name="Prep Master"
+              parent="menu_edp_jobs_reports"
+              action="action_prep_master_data_report"
+              sequence="3"/>
+
+    </data>
+
+</odoo>
+
+

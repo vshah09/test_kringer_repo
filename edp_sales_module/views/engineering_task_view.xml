@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="engineering_task_form_view" model="ir.ui.view">
+        <field name="name">engineering.task.form.view</field>
+        <field name="model">engineering.task</field>
+        <field name="arch" type="xml">
+            <form string="Engineering Tasks">
+                <sheet>
+                    <group name="Engineering Tasks">
+                        <field name="name"/>  
+                        <field name="hour"/>  
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    
+    <record id="engineering_task_tree_view" model="ir.ui.view">
+        <field name="name">engineering.task.list.view</field>
+        <field name="model">engineering.task</field>
+        <field name="arch" type="xml">
+            <list string="Engineering Tasks" multi_edit="1">
+                <field name="name"/>
+                <field name="hour"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="engineering_task_type_action" model="ir.actions.act_window">
+        <field name="name">Engineering Tasks</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">engineering.task</field>
+        <field name="view_mode">list,form</field>
+        
+    </record>
+
+    <!-- Adding a support task menu in sales configuration -->
+    <menuitem id="support_task_in_sale_config" name="Support Tasks" parent="sale.menu_sale_config" sequence="99"/>
+
+    <!-- Adding Engineering task under sales configuration menu support task -->
+    <menuitem   id="menu_engineering_task_action"
+                name="Engineering Tasks"
+                parent="edp_sales_module.support_task_in_sale_config"
+                action="engineering_task_type_action" 
+                sequence="99"
+    />
+
+</odoo>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record model="ir.ui.view" id="mrp_production_form_view_inherited">
+        <field name="name">mrp.production.form.inherit</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp_account.mrp_production_form_view_inherited"/>
+        <field name="arch" type="xml">
+            <field name="show_valuation" position="after">
+                <field name="edp_project_id"/>
+            </field>
+           
+        </field>
+    </record>
+
+</odoo>

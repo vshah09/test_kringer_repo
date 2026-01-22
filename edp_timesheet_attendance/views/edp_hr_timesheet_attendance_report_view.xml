@@ -1,0 +1,849 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+        <record id="edp_hr_timesheet_attendance_report_search_mine" model="ir.ui.view">
+            <field name="name">edp.hr.timesheet.attendance.report.mine.search</field>
+            <field name="model">edp.hr.timesheet.attendance.report</field>
+            <field name="arch" type="xml">
+                <search string="Search Entry....">
+                    <!-- search filter when user wants to search  -->
+                    <field name="week_number" string="Week" filter_domain="[('week_number', '=', self)]"/>
+                    <filter name="today" string="Today" domain="[('record_date', '=', today)]"/>
+                    
+                    <separator/>
+                    <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                    <filter name="supervisor_approval" string="Supervisor Approval" domain="[('state', '=', 'supervisor_approval')]"/>
+                    <filter name="hr_approval" string="Hr Approval" domain="[('state', '=', 'hr_approval')]"/>
+                    <filter name="payroll_approval" string="Payroll Approval" domain="[('state', '=', 'payroll_approval')]"/>
+                    <filter name="confirmed" string="PayRoll Confirmed" domain="[('state', '=', 'confirmed')]"/>
+                    
+                    <!-- shift wise filter -->
+                    <!-- <separator/>
+                    <filter name="morning_shift" string="Morning Shift" domain="[('shift_selection', '=', 'morning')]" /> 
+                    <filter name="mid_shift" string="Mid Shift" domain="[('shift_selection', '=', 'mid')]" />
+                    <filter name="night_shift" string="Night Shift" domain="[('shift_selection', '=', 'night')]"/> -->
+            
+                    <separator/>
+                    <filter name="notes" string="Contain Notes?" domain="[('notes', '!=', '')]"/>
+                    <filter name="record_date" string="Date" context="{'group_by': 'record_date'}"/>
+                    <filter name="State" string="State" context="{'group_by': 'state'}"/>
+
+                    <searchpanel class="o_documents_search_panel">
+                        <field name="state" string="State" enable_counters="1"/>
+                        <!-- <field name="shift_selection" string="Shift" icon="fa fa-briefcase" select="multi" enable_counters="1"/> -->
+                        <field name="day_of_week" string="Day" icon="fa fa-calendar" select="multi" enable_counters="1"/>
+                        <field name="week_number" string="Week" select="multi" icon="fa fa-list-ol" enable_counters="1"/>
+                        <!-- <field name="name" select="multi" string="Name" icon="fa-file-text" color="#338FFC" enable_counters="1"/> -->
+                    </searchpanel>
+                </search>
+            
+            </field>
+        </record>
+
+        <record id="edp_hr_timesheet_attendance_report_search" model="ir.ui.view">
+            <field name="name">edp.hr.timesheet.attendance.report.search</field>
+            <field name="model">edp.hr.timesheet.attendance.report</field>
+            <field name="arch" type="xml">
+                <search string="Search Entry....">
+                    <!-- search filter when user wants to search  -->
+                    <field name="emp_id" string="Employee ID" filter_domain="[('emp_id', 'ilike', self)]"/>
+                    <field name="employee_id" string="Employee" filter_domain="[('employee_id', 'ilike', self)]"/>
+                    
+                    <field name="week_number" string="Week" filter_domain="[('week_number', '=', self)]"/>
+
+                    <filter name="today" string="Today" domain="[('record_date', '=', today)]"/>
+                    
+                    <!-- Based on selected user who is having an access to approve the entries -->
+                    <separator/>
+                    <filter name="my_employee" string="My Employees" domain="[('timesheet_approver_ids', 'in', uid)]"/>
+                    <!-- state wise filters -->
+                    <separator/>
+                    <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                    <filter name="supervisor_approval" string="Supervisor Approval" domain="[('state', '=', 'supervisor_approval')]"/>
+                    <filter name="hr_approval" string="Hr Approval" domain="[('state', '=', 'hr_approval')]"/>
+                    <filter name="payroll_approval" string="Payroll Approval" domain="[('state', '=', 'payroll_approval')]"/>
+                    <filter name="confirmed" string="PayRoll Confirmed" domain="[('state', '=', 'confirmed')]"/>
+                    
+                    <!-- shift wise filter -->
+                    <separator/>
+                    <filter name="morning_shift" string="Morning Shift" domain="[('shift_selection', '=', 'morning')]"/> 
+                    <filter name="mid_shift" string="Mid Shift" domain="[('shift_selection', '=', 'mid')]"/>
+                    <filter name="night_shift" string="Night Shift" domain="[('shift_selection', '=', 'night')]"/>
+                    
+                    <separator/>
+                    <filter name="system_punched_out" string="System Punched Out" domain="[('system_punched_out', '!=', False)]"/>
+                    <separator/>
+                    <filter name="notes" string="Contain Notes?" domain="[('notes', '!=', '')]"/>
+                    <separator/>
+                    <filter name="early_start" string="Early Start" domain="[('start_status', '=', 'early')]"/>
+                    <separator/>
+                    <filter name="late_start" string="Late Start" domain="[('start_status', '=', 'late')]"/>
+                    <separator/>
+                    <filter name="early_finish" string="Early Finish" domain="[('end_status', '=', 'early')]"/> 
+                    <separator/>
+                    <filter name="late_finish" string="Late Finish" domain="[('end_status', '=', 'late')]"/> 
+                    <separator/>
+                    <filter name="needs_to_be_checked" string="Zero Attendance or Timesheet Entry" domain="[('needs_to_be_checked', '!=', False)]"/>
+                    <separator/>
+                    <filter name="no_attendance" string="Zero Attendance Entries" domain="[('no_attendance', '!=', False)]"/>
+                    <separator/>
+                    <filter name="no_timesheet" string="Zero Timesheet Entries" domain="[('no_timesheet', '!=', False)]"/>
+                    <separator/>
+                    <filter name="conflicting" string="Conflicting" domain="[('hours_difference', '&gt;', 0.1)]"/>
+                    <separator/>
+                    <filter name="with_planning" string="With Planning" domain="[('planning_slot_id', '!=', False)]"/>
+                    <filter name="without_planning" string="Without Planning" domain="[('planning_slot_id', '=', False)]"/>
+
+                    <filter name="emp_id_group" string="Employee ID" context="{'group_by': 'emp_id'}"/>
+                    
+                    
+                    <filter name="employee_id_group" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="record_date" string="Date" context="{'group_by': 'record_date'}"/>
+                    <filter name="State" string="State" context="{'group_by': 'state'}"/>
+                    <filter name="Year" string="year" context="{'group_by': 'year'}"/>
+
+                    <searchpanel class="o_documents_search_panel">
+                        <field name="state" string="State" enable_counters="1"/>
+                        <field name="shift_selection" string="Shift" icon="fa fa-briefcase" select="multi" enable_counters="1"/>
+                        <field name="start_status" string="Shift Start Status" icon="fa fa-sign-out" select="multi" enable_counters="1"/>
+                        <field name="end_status" string="Shift Finish Status" icon="fa fa-sign-out" select="multi" enable_counters="1"/>
+                        <field name="day_of_week" string="Day" icon="fa fa-calendar" select="multi" enable_counters="1"/>
+                        <field name="employee_id" string="Employee" icon="fa fa-users" select="multi" enable_counters="1"/>
+                        <field name="week_number" string="Week" select="multi" icon="fa fa-list-ol" enable_counters="1"/>
+                        
+                        <!-- <field name="name" select="multi" string="Name" icon="fa-file-text" color="#338FFC" enable_counters="1"/> -->
+                    </searchpanel>
+                </search>
+            
+            </field>
+        </record>
+        
+        <record id="view_edp_hr_timesheet_attendance_report_tree" model="ir.ui.view">
+            <field name="name">edp.hr.timesheet.attendance.report.tree</field>
+            <field name="model">edp.hr.timesheet.attendance.report</field>
+            <field name="arch" type="xml">
+                <list string="Employee List" create="0" delete="0">
+                    <field name="emp_id"/>
+                    <field name="employee_id" widget="many2one_avatar_employee"/>
+                    <field name="timesheet_approver_ids" column_invisible="True"/>
+                    <field name="record_date" string="Date" readonly="1"/>
+                    <field name="shift_selection" widget="badge"/>
+                    <field name="start_status" widget="badge" optional="show" column_invisible="True"/>
+                    <field name="end_status" widget="badge" optional="show" column_invisible="True"/>
+                    <field name="got_late_early_start_flag_approval" column_invisible="True"/>
+                    <field name="got_late_early_end_flag_approval" column_invisible="True"/>
+                    <field name="date_start_hh_mm" string="Actual Start" readonly="1" optional="show" decoration-bf="start_status != 'on_time' " decoration-warning="start_status=='early' and got_late_early_start_flag_approval == False" decoration-danger="start_status=='late' and got_late_early_start_flag_approval == False" decoration-success="start_status != 'on_time' and state not in ('draft','supervisor_approval')" widget="AttendanceTime"/>
+                    <button name="action_early_start_approval" string="Early Start Approval" type="object" class="oe_highlight" column_invisible="True"/>
+                    <button name="action_late_start_approval" string="Late Start Approval" type="object" class="oe_highlight" column_invisible="True"/>                
+                    <field name="date_end_hh_mm" string="Actual End" readonly="1" optional="show" decoration-bf="end_status == 'late' " decoration-warning="end_status=='late' and got_late_early_end_flag_approval == False" decoration-success="end_status == 'late' and state not in ('draft','supervisor_approval')" widget="AttendanceTime"/>
+                    <button name="action_late_finish_approval" string="Late Finish Approval" type="object" class="oe_highlight" column_invisible="True"/>
+                 
+                    <field name="date_start" string="Check In" readonly="1" optional="hide"/>
+                    <field name="date_stop" string="Check Out" readonly="1" optional="hide"/>
+                    <field name="planned_date_start_time_hh_mm" string="Shift Start" readonly="1" optional="show"/>
+                    <field name="planned_date_end_time_hh_mm" string="Shift End" readonly="1" optional="show"/>
+                    <field name="planned_date_start_time" string="Planned Start" readonly="1" optional="hide"/>
+                    <field name="planned_date_end_time" string="Planned End" readonly="1" optional="hide"/>
+                    <field name="day_of_week" optional="hide"/>
+                    <field name="week_number" optional="hide"/>
+                    <field name="year" optional="hide"/>
+                    <field name="notes" optional="hide"/>
+                    <field name="state" column_invisible="True"/>
+                    <!-- <field name ="late_start" invisible="1"/> -->
+                    <field name="planning_slot_id" column_invisible="True"/>
+                    <field name="needs_to_be_checked" optional="hide" column_invisible="True"/>
+                    <field name="no_attendance" optional="hide"/>
+                    <field name="no_timesheet" optional="hide"/>
+                    <field name="attendance_hours" widget="float_time" sum="total"/>
+                    <field name="regular_hours" widget="float_time" sum="total"/>
+                    <field name="overtime_hours" widget="float_time" sum="total"/>
+                    <field name="confirmed_regular_hours" widget="float_time" sum="total" readonly="1" optional="hide"/>
+                    <field name="confirmed_overtime_hours" widget="float_time" sum="total" readonly="1" optional="hide"/>
+                    <field name="timesheet_hours" widget="float_time" sum="total" column_invisible="True"/>
+                    <field name="hours_difference" widget="float_time" decoration-danger="(hours_difference &gt; 0)" column_invisible="True"/>
+                    <!-- <field name="efficiency" widget="progressbar"/> -->
+                    <button name="action_supervisor_approval" string="Supervisor Approval" type="object" class="oe_highlight" invisible="state != 'draft'" groups="edp_timesheet_attendance.group_hr_attendance_supervisor,edp_timesheet_attendance.group_hr_hr_access"/>
+                    <button name="action_hr_approval" string="HR Approval" type="object" class="oe_highlight" invisible="state != 'supervisor_approval'" groups="edp_timesheet_attendance.group_hr_attendance_supervisor,edp_timesheet_attendance.group_hr_hr_access"/>
+                    <button name="action_payroll_approval" string="PayRoll Approval" type="object" class="oe_highlight" invisible="state != 'hr_approval'" groups="edp_timesheet_attendance.group_hr_hr_access"/>
+                    <button name="action_confirm" string="Confirm" type="object" class="oe_highlight" invisible="state != 'payroll_approval'" groups="edp_timesheet_attendance.group_hr_accounting_access"/>
+                    <!-- <button name="action_confirm" string="Toggle Confirmed" type="object" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'confirmed')]}" /> -->
+                    <button name="action_back" type="object" string="Previous" invisible="state == 'draft'" groups="edp_timesheet_attendance.group_hr_plant_supervisor,edp_timesheet_attendance.group_hr_attendance_supervisor,edp_timesheet_attendance.group_hr_hr_access,edp_timesheet_attendance.group_hr_accounting_access"/>
+                    <!-- Add the label for the state field -->
+                    <!-- <field name="state" widget="statusbar"/> -->
+                    <!-- <button name="notes_warning" string="" type="object" class="fa fa-exclamation-triangle" attrs="{'invisible' : [('late_start','=',False)]}"/> -->
+                    <field name="json_dumps_notes" nolabel="1" widget="stock_rescheduling_popover" invisible="not json_dumps_notes"/>
+                    <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'confirmed'" decoration-bf="state =='payroll_approval' or state == 'hr_approval' or state =='supervisor_approval'"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_edp_hr_timesheet_attendance_report_form" model="ir.ui.view">
+            <field name="name">edp.hr.timesheet.attendance.report.form</field>
+            <field name="model">edp.hr.timesheet.attendance.report</field>
+            <field name="arch" type="xml">
+                <form string="Attendance and Timesheet">
+                    <header>
+                        <button name="action_supervisor_approval" string="Supervisor Approval" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                        <button name="action_hr_approval" string="HR Approval" type="object" class="oe_highlight" invisible="state != 'supervisor_approval'" groups="edp_timesheet_attendance.group_hr_attendance_supervisor,edp_timesheet_attendance.group_hr_hr_access"/>
+                        <button name="action_payroll_approval" string="PayRoll Approval" type="object" class="oe_highlight" invisible="state != 'hr_approval'" groups="edp_timesheet_attendance.group_hr_hr_access"/>
+                        <button name="action_confirm" string="Confirm" type="object" class="oe_highlight" invisible="state != 'payroll_approval'" groups="edp_timesheet_attendance.group_hr_accounting_access"/>
+                        <!-- <button name="action_confirm" string="Toggle Confirmed" type="object" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'confirmed')]}" /> -->
+                        <button name="action_back" type="object" string="Cancel" invisible="state == 'draft'" groups="edp_timesheet_attendance.group_hr_attendance_supervisor,edp_timesheet_attendance.group_hr_hr_access,edp_timesheet_attendance.group_hr_accounting_access"/>
+                        <!-- <button name="test_button" type="object" string="Test"/> -->
+                        <!-- <button name="test_action_2" type="object" string="Test2"/> -->
+                        <!-- Add the label for the state field -->
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button type="object" name="action_view_attendance" class="oe_stat_button" icon="fa-clock-o" invisible="attendance_count == 0">
+                                <field name="attendance_count" widget="statinfo" string="Attendance"/>
+                            </button>
+                            <button type="object" name="action_view_timesheet" class="oe_stat_button" icon="fa-clock-o" invisible="timesheet_count == 0">
+                                <field name="timesheet_count" widget="statinfo" string="Timesheet"/>
+                            </button>
+                            <button string="Planning" class="oe_stat_button" icon="fa-tasks" name="action_view_planning" type="object" invisible="not planning_slot_id"/>
+                            <!-- <button string="Punch Out" class="oe_stat_button" icon="fa-tasks" name="punch_out_timesheet_record" type="object"/> -->
+                        </div>
+                        <widget name="web_ribbon" bg_color="bg-danger" title="Locked" invisible="state != 'confirmed'"/>
+                        <group>
+                            <group>
+                                <div class="oe_title" style="width:320px !important;">
+                                    <label for="employee_id" string="Employee"/>
+                                    <h1 style="width:320px !important;">
+                                        <field name="employee_id" readonly="1"/>
+                                    </h1>
+                                </div>
+                            </group>
+                            <group>
+                                <div class="oe_title">
+                                    <label for="record_date" string="Date"/>
+                                    <h1>
+                                        <field name="record_date" readonly="1"/>
+                                    </h1>
+                                </div>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Summary">
+                                <label for="attendance_hours" string="Attendance Hours"/>
+                                <div class="o_row">
+                                    <field name="attendance_hours" widget="float_time"/>
+                                    <button name="action_recalculate_attendance" class="o_list_record_remove text-center fa fa-calculator" type="object" string="Recalculate Hours" invisible="state == 'confirmed'"/>
+                                </div>
+                                <field name="timesheet_hours" widget="float_time"/>
+                                <field name="workorder_hours" widget="float_time"/>
+                                <field name="hours_difference" widget="float_time"/>
+                                <field name="efficiency" widget="progressbar"/>
+                                <field name="planning_slot_id" invisible="1"/>
+                            </group>
+                            <group string="Hours Information">
+                                <field name="regular_hours" widget="float_time"/>
+                                <field name="overtime_hours" widget="float_time"/>
+                                <field name="confirmed_regular_hours" readonly="1" invisible="state != 'confirmed'" widget="float_time"/>
+                                <field name="confirmed_overtime_hours" readonly="1" invisible="state != 'confirmed'" widget="float_time"/>
+                            </group>
+                        </group>
+                        <group col="2">
+                            <group>
+                                <separator string="Punching Information"/>
+                                <field name="record_date" string="Date" readonly="1"/>
+                                <field name="date_start" string="Check In" readonly="1"/>
+                                <field name="date_stop" string="Check Out" readonly="1"/>
+                                <field name="day_of_week" string="Day"/>
+                                <field name="week_number" invisible="1"/>
+                                <field name="year" invisible="1"/>
+                            </group>
+                            <group>
+                                <separator string="Planning Information" invisible="not planning_slot_id"/>
+                                <separator string="Unplanned Information" invisible="planning_slot_id"/>
+                                <field name="shift_selection" widget="selection_badge" options="{'horizontal': true}" readonly="state == 'confirmed'"/>
+                                <!-- <field name="late_start" attrs="{'invisible': [('late_start', '=', False)]}" invisible="1"/> -->
+                                <label for="lunch_start_time_hh_mm" string="Lunch Time"/>
+                                <div class="o_row">
+                                    <field name="lunch_start_time_hh_mm" nolabel="1"/>
+                                    <i class="fa fa-long-arrow-right mx-1" aria-label="Arrow icon" title="Arrow"/>
+                                    <field name="lunch_end_time_hh_mm" nolabel="1"/>
+                                    <button name="action_view_planning" class="o_list_record_remove text-center fa fa-pencil" type="object" invisible="state == 'confirmed'"/>
+                                </div>
+                                <label for="planned_date_start_time" string="Shift Timing"/>
+                                <div class="o_row">
+                                    <field name="planned_date_start_time" nolabel="1"/>
+                                    <i class="fa fa-long-arrow-right mx-1" aria-label="Arrow icon" title="Arrow"/>
+                                    <field name="planned_date_end_time" nolabel="1"/>
+                                    <button name="action_view_planning" class="o_list_record_remove text-center fa fa-pencil" type="object" invisible="state == 'confirmed'"/>
+                                </div>
+                                <field name="got_late_early_start_flag_approval" invisible="1"/>
+                                <field name="start_status" widget="badge" invisible="1"/>
+                                <field name="end_status" widget="badge" invisible="1"/>
+                                <field name="got_late_early_end_flag_approval" invisible="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="attendance" string="Attendance">
+                                <field name="hr_attendance_ids" readonly="state == 'confirmed'">
+                                    <list create="1" editable="bottom" delete="1">
+                                        <field name="employee_id" domain="[('id','=',parent.employee_id)]" readonly="1" default="edp_hr_timesheet_attendance_report_id.employee_id" widget="many2one_avatar_employee"/>
+                                        <field name="record_date"/>
+                                        <field name="check_in" readonly="0"/>
+                                        <field name="check_out" readonly="0"/>
+                                        <field name="state" readonly="0"/>
+                                        <field name="edp_hr_timesheet_attendance_report_id" optional="hide"/>
+                                        <field name="worked_hours" string="Work Hours" widget="float_time"/>
+                                    </list>
+                                </field>
+                                <group>
+                                    <group class="oe_subtotal_footer oe_right" name="attendance_hours">
+                                        <span class="o_td_label float-start">
+                                            <label class="fw-bold" for="attendance_hours" string="Hours Spent"/>
+                                        </span>
+                                        <field name="attendance_hours" widget="timesheet_uom" nolabel="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page name="timesheet" string="Timesheet">
+                                <field name="timesheet_ids" readonly="state == 'confirmed'">
+                                    <list create="1" delete="1">
+                                        <field name="employee_id" domain="[('id','=',parent.employee_id)]" readonly="0" default="edp_hr_timesheet_attendance_report_id.employee_id" widget="many2one_avatar_employee"/>
+                                        <field name="date"/>
+                                        <field name="name" readonly="0"/>
+                                        <field name="project_id"/>
+                                        <field name="task_id" readonly="0"/>
+                                        <field name="unit_amount" string="Work Hours" widget="float_time"/>
+                                        <field name="company_id" column_invisible="True"/>
+                                        <field name="started_work_time" optional="hide"/>
+                                        <control>
+                                            <create name="add_line" string="Add a line"/> 
+                                        </control>
+                                    </list>
+                                    <form>
+                                        <sheet>
+                                            <div class="oe_title">
+                                                <label for="name" string="Description"/>
+                                                <h1>
+                                                    <field name="name" readonly="0" placeholder="Enter description..."/>
+                                                </h1>
+                                            </div>
+                                            <group>
+                                                <group name="employee_date" string="Basic Information">
+                                                    <field name="company_id" invisible="1"/>
+                                                    <field name="employee_id" create="0" domain="[('id','=',parent.employee_id)]" readonly="0" default="edp_hr_timesheet_attendance_report_id.employee_id" widget="many2one_avatar_employee" invisible="1"/>
+                                                    <field name="date"/>    
+                                                    <field name="unit_amount" string="Work Hours" widget="float_time"/>
+                                                </group>
+                                                <group ame="project_task_info" string="Project &amp; Task Information">
+                                                    <field name="project_id" create="0"/>
+                                                    <field name="task_id" readonly="0" create="0"/>
+                                                    <!-- <field name="job_order_id" invisible="0"/>
+                                                    <field name="temp_product_id" invisible="0"/>
+                                                    <field name="release_order_id" create="0"/> -->
+                                                </group>
+                                            </group>
+                                        </sheet>
+                                    </form>
+                                </field>
+                                <group>
+                                    <group class="oe_subtotal_footer oe_right" name="timesheet_hours">
+                                        <span class="o_td_label float-start">
+                                            <label class="fw-bold" for="timesheet_hours" string="Hours Spent"/>
+                                        </span>
+                                        <field name="timesheet_hours" widget="timesheet_uom" nolabel="1"/>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page name="work_order" string="Work Order">
+                                <field name="hr_workorder_ids" readonly="state == 'confirmed'">
+                                    <list create="0" delete="0">
+                                        <field name="user_id" string="Employee"/>
+                                        <field name="job_oder_id"/>
+                                        <field name="detail_no"/>
+                                        <field name="workorder_id" column_invisible="True"/>
+                                        <field name="name"/>
+                                        <field name="workcenter_id"/>
+                                        <field name="date_start"/>
+                                        <field name="date_end"/>
+                                        <field name="duration" string="Duration(Min)" widget="float_time" sum="Total duration"/>
+                                        <field name="company_id" column_invisible="True"/>
+                                        <!-- <control>
+                                            <create name="add_line" string="Add a line"/> 
+                                        </control> -->
+                                    </list>
+                                
+                                </field>
+                                <group>
+                                    <group class="oe_subtotal_footer oe_right" name="workorder_hours">
+                                        <span class="o_td_label float-start">
+                                            <label class="fw-bold" for="workorder_hours" string="Total Hours Spent"/>
+                                        </span>
+                                        <field name="workorder_hours" widget="timesheet_uom" nolabel="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page name="notes" string="Notes">
+                                <field name="note_ids" readonly="state == 'confirmed'">
+                                    <list editable="bottom">
+                                        <field name="edp_hr_timesheet_attendance_report_id" column_invisible="True"/>
+                                        <field name="reason_note"/>
+                                        <field name="requested_hours"/>
+                                        <field name="approved" string="Acknowledged"/>
+                                    </list>
+                                </field>
+                                <field name="notes" placeholder="Enter your notes here..."/>
+                            </page>
+                            <page name="logs" string="Logs">
+                                <field name="transition_ids">
+                                    <list create="0" delete="0" editable="bottom">
+                                        <field name="employee_id" readonly="1" widget="many2one_avatar_employee"/>
+                                        <field name="source_state" readonly="1"/>
+                                        <field name="dest_state" readonly="1"/>
+                                        <field name="timestamp" readonly="1"/>
+                                    </list>
+                                </field>    
+                            </page>
+                        </notebook>
+                    </sheet>
+                   
+                    <chatter reload_on_attachment="True" open_attachments="True"/>
+                    <!-- <div class="oe_chatter">
+                        <field name="message_follower_ids" groups="base.group_user"/>
+                        <field name="message_ids"/>
+                    </div> -->
+                </form>
+            </field>
+        </record>
+
+        <record id="view_edp_hr_timesheet_attendance_report_kanban" model="ir.ui.view">
+            <field name="name">edp.hr.timesheet.attendance.report.kanban</field>
+            <field name="model">edp.hr.timesheet.attendance.report</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_mobile" create="0">
+                    <field name="employee_id"/>
+                    <field name="date_start"/>
+                    <field name="date_stop"/>
+                    <field name="record_date"/>
+                    <field name="state"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="oe_kanban_global_click ">
+                                <div>
+                                    <img t-att-src="kanban_image('hr.employee', 'avatar_128', record.employee_id.raw_value)" t-att-title="record.employee_id.value" t-att-alt="record.employee_id.value" class="oe_kanban_avatar o_image_24_cover mr4"/>
+                                    <span class="o_kanban_record_title">
+                                        <strong><t t-esc="record.employee_id.value"/></strong>
+                                    </span>
+                                </div>
+                                
+                                
+                                <hr class="mt4 mb8"/>
+                                <div>
+                                    <i class="fa fa-calendar" aria-label="Period" role="img" title="Period" style="padding-right:3px;"/>
+                                    <t t-esc="record.record_date.value"/>
+                                    <!-- <t t-esc="record.state.raw_value"/> -->
+
+                                    <!-- <span t-att-class="'o_status_bubble mx-0 float-end mt-1 o_color_bubble_' + (record.state.raw_value ? 10 : 0)" class="o_timesheet_status_bubble" t-att-title="record.state.raw_value ? 'Validated': 'Draft'"/> -->
+                                    <!-- <span t-att-class="'o_status_bubble mx-0 float-end mt-1 o_color_bubble_' + (record.state.raw_value == 'draft' ? 0 : (record.state.raw_value == 'supervisor_approval' ? 1 : (record.state.raw_value == 'hr_approval' ? 2 : (record.state.raw_value == 'payroll_approval' ? 3 : 10)))" class="o_timesheet_status_bubble" t-att-title="record.state.raw_value ? 'Validated' : 'Draft'"/> -->
+                                    
+                                </div>
+                                <div class="o_kanban_record_subtitle">
+                                    <i class="fa fa-clock-o" aria-label="Period" role="img" title="Period"/>
+                                    <t t-esc="record.date_start.value"/>
+                                    - <t t-esc="record.date_stop.value"/>
+                                    <span t-att-class="'o_status_bubble mx-0 float-end mt-1 o_color_bubble_' + (record.state.raw_value=='confirmed' ? 10 : (record.state.raw_value=='payroll_approval' ? 8: (record.state.raw_value=='hr_approval' ? 6: (record.state.raw_value=='supervisor_approval' ? 4: (record.state.raw_value=='draft' ? 0: 2)))))" class="o_timesheet_status_bubble" t-att-title="record.state.raw_value"/>
+                                    
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="view_edp_hr_timesheet_attendance_report_gantt" model="ir.ui.view">
+            <field name="name">edp.hr.timesheet.attendance.report.gantt</field>
+            <field name="model">edp.hr.timesheet.attendance.report</field>
+            <field name="arch" type="xml">
+                <gantt string="Timesheet and Attendance" date_start="date_start" date_stop="date_stop" default_group_by="employee_id" decoration-secondary="state == 'confirmed'" decoration-warning="state == 'conflict'" scales="day,week,month" precision="{'day': 'hour:quarter', 'week': 'day:half', 'month': 'day:half'}" plan="0" sample="1">
+                    <templates>
+                        <div t-name="gantt-popover">
+                            <div><t t-esc="userTimezoneStartDate.format('l LT ')"/><i class="fa fa-long-arrow-right" title="Arrow"/><t t-esc="userTimezoneStopDate.format(' l LT')"/></div>
+                        </div>
+                    </templates>
+                    <!-- <field name="color" invisible="1"/> -->
+                    <field name="state"/>
+                    <field name="employee_id"/>
+                    <field name="name"/>
+                </gantt>
+            </field>
+        </record>
+
+        <record id="edp_hr_attendance_timesheet_action" model="ir.actions.act_window">
+            <field name="name">Attendance and Timesheet Overview</field>
+            <field name="res_model">edp.hr.timesheet.attendance.report</field>
+            <field name="view_mode">list,form,gantt,kanban</field>
+            <field name="search_view_id" ref="edp_hr_timesheet_attendance_report_search"/>
+            <field name="context">{'search_default_today':1,'search_default_my_employee':1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_empty_folder">
+                    No overview to show
+                </p><p>
+                    Your attendance and timesheet records will be displayed here.
+                </p>
+            </field>
+        </record>
+
+        <record id="edp_hr_attendance_timesheet_action_view_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">list</field>
+            <field name="view_id" ref="view_edp_hr_timesheet_attendance_report_tree"/>
+            <field name="act_window_id" ref="edp_hr_attendance_timesheet_action"/>
+        </record>
+
+        <record id="edp_hr_attendance_timesheet_action_view_gantt" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">gantt</field>
+            <field name="view_id" ref="view_edp_hr_timesheet_attendance_report_gantt"/>
+            <field name="act_window_id" ref="edp_hr_attendance_timesheet_action"/>
+        </record>
+
+        <record id="edp_hr_attendance_timesheet_action_view_kanban" model="ir.actions.act_window.view">
+            <field name="sequence" eval="3"/>
+            <field name="view_mode">kanban</field>
+            <field name="view_id" ref="view_edp_hr_timesheet_attendance_report_kanban"/>
+            <field name="act_window_id" ref="edp_hr_attendance_timesheet_action"/>
+        </record>
+
+        <record id="edp_hr_attendance_timesheet_action_view_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="4"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_edp_hr_timesheet_attendance_report_form"/>
+            <field name="act_window_id" ref="edp_hr_attendance_timesheet_action"/>
+        </record>
+
+        <record id="edp_hr_attendance_timesheet_action_mine_view_tree" model="ir.ui.view">
+            <field name="name">edp.hr.timesheet.attendance.report.mine.tree</field>
+            <field name="model">edp.hr.timesheet.attendance.report</field>
+            <field name="arch" type="xml">
+                <list string="My Overview" create="0" delete="0">
+                    <field name="employee_id" widget="many2one_avatar_employee"/>
+                    <field name="timesheet_approver_ids" column_invisible="True"/>
+                    <field name="record_date" string="Date" readonly="1"/>
+                    <field name="shift_selection" widget="badge" column_invisible="True"/>
+                    <field name="start_status" widget="badge" column_invisible="True"/>
+                    <field name="end_status" widget="badge" column_invisible="True"/>
+                    <field name="date_start_hh_mm" string="Actual Start" readonly="1" optional="show" column_invisible="True"/>
+                    <field name="date_end_hh_mm" string="Actual End" readonly="1" optional="show" column_invisible="True"/>
+                    <field name="date_start" string="Check In" readonly="1" optional="hide" column_invisible="True"/>
+                    <field name="date_stop" string="Check Out" readonly="1" optional="hide" column_invisible="True"/>
+                    <field name="planned_date_start_time_hh_mm" string="Shift Start" readonly="1" optional="show" column_invisible="True"/>
+                    <field name="planned_date_end_time_hh_mm" string="Shift End" readonly="1" optional="show" column_invisible="True"/>
+                    <field name="planned_date_start_time" string="Planned Start" readonly="1" optional="hide" column_invisible="True"/>
+                    <field name="planned_date_end_time" string="Planned End" readonly="1" optional="hide" column_invisible="True"/>
+                    <field name="day_of_week" string="Day" optional="show" invisible="0"/>
+                    <field name="week_number" optional="hide" column_invisible="True"/>
+                    <field name="year" optional="hide" column_invisible="True"/>
+                    <field name="notes" optional="hide" column_invisible="False"/>
+                    <field name="planning_slot_id" column_invisible="True"/>
+                    <field name="needs_to_be_checked" optional="hide" column_invisible="True"/>
+                    <field name="no_attendance" optional="hide" column_invisible="True"/>
+                    <field name="no_timesheet" optional="hide" column_invisible="True"/>
+                    <field name="attendance_hours" widget="float_time" sum="total"/>
+                    <field name="regular_hours" widget="float_time" sum="total" column_invisible="True"/>
+                    <field name="overtime_hours" widget="float_time" sum="total" column_invisible="True"/>
+                    <field name="confirmed_regular_hours" widget="float_time" sum="total" readonly="1" optional="hide" column_invisible="True"/>
+                    <field name="confirmed_overtime_hours" widget="float_time" sum="total" readonly="1" optional="hide" column_invisible="True"/>
+                    <field name="timesheet_hours" widget="float_time" sum="total" column_invisible="True"/>
+                    <field name="hours_difference" widget="float_time" decoration-danger="(hours_difference &gt; 0)" column_invisible="True"/>
+                    <field name="efficiency" widget="progressbar" column_invisible="True"/>
+                    <button name="action_supervisor_approval" string="Submit Attendance" type="object" class="oe_highlight" invisible="state != 'draft'" groups="edp_timesheet_attendance.group_hr_attendance_supervisor,edp_timesheet_attendance.group_hr_hr_access"/>
+                    <!-- <button name="action_hr_approval" string="HR Approval" type="object" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'supervisor_approval')]}" /> -->
+                    <!-- <button name="action_payroll_approval" string="PayRoll Approval" type="object" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'hr_approval')]}" /> -->
+                    <!-- <button name="action_confirm" string="Confirm" type="object" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'payroll_approval')]}" /> -->
+                    <!-- <button name="action_confirm" string="Toggle Confirmed" type="object" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'confirmed')]}" /> -->
+                    <!-- <button name="action_back" type="object" string="Previous" attrs="{'invisible': [('state', '=', 'draft')]}"/> -->
+                    <!-- Add the label for the state field -->
+                    <!-- <field name="state" widget="statusbar"/> -->
+                    <!-- <button name="notes_warning" string="" type="object" class="fa fa-exclamation-triangle" attrs="{'invisible' : [('late_start','=',False)]}"/> -->
+                    <!-- <field name="json_dumps_notes" nolabel="1" widget="stock_rescheduling_popover" attrs="{'invisible' : [('json_dumps_notes','=',False)]}"/> -->
+                    <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'confirmed'" decoration-bf="state =='payroll_approval' or state == 'hr_approval' or state =='supervisor_approval'" invisible="0"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_edp_hr_timesheet_attendance_report_mine_form" model="ir.ui.view">
+            <field name="name">edp.hr.timesheet.attendance.report.form</field>
+            <field name="model">edp.hr.timesheet.attendance.report</field>
+            <field name="arch" type="xml">
+                <form string="Attendance and Timesheet" delete="0" create="0" duplicate="0">
+                    <header>
+                        <button name="action_supervisor_approval" string="Submit Attendance" type="object" class="oe_highlight" invisible="state != 'draft'" groups="edp_timesheet_attendance.group_hr_attendance_supervisor,edp_timesheet_attendance.group_hr_hr_access"/>
+                        <!-- Add the label for the state field -->
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <div class="oe_title" style="width:320px !important;">
+                                    <label for="employee_id" string="Employee"/>
+                                    <h1 style="width:320px !important;">
+                                        <field name="employee_id" readonly="1" options="{'no_open': True}"/>
+                                    </h1>
+                                </div>
+                            </group>
+                            <group>
+                                <div class="oe_title">
+                                    <label for="record_date" string="Date"/>
+                                    <h1>
+                                        <field name="record_date" readonly="1"/>
+                                    </h1>
+                                </div>
+                            </group>
+                            
+                        </group>
+                        <group>
+                            
+                            <group string="Summary">
+                                <field name="date_start" string="Check In" readonly="1"/>
+                                <field name="date_stop" string="Check Out" readonly="1"/>
+                                <field name="timesheet_hours" widget="float_time" invisible="1"/>
+                                <field name="hours_difference" widget="float_time" invisible="1"/>
+                                <field name="efficiency" widget="progressbar" invisible="1"/>
+                                <field name="planning_slot_id" invisible="1"/>
+                            </group>
+                            <group string="Hours Information">
+                                <div class="oe_title">
+                                    <label for="attendance_hours" string="Total Hours"/>
+                                    <h1 style="width:320px !important;">
+                                        <field name="attendance_hours" readonly="1" widget="float_time"/>
+                                    </h1>
+                                </div>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="attendance" string="Attendance">
+                                <field name="hr_attendance_ids" readonly="1">
+                                    <list create="0" editable="bottom" delete="0" no_open="1" readonly="1" context="{'default_employee_id' : parent.employee_id}">
+                                        <field name="employee_id" domain="[('id','=',parent.employee_id)]" readonly="1"  widget="many2one_avatar_employee" invisible="1"/>
+                                        <field name="record_date" invisible="0"/>
+                                        <field name="check_in" readonly="1" invisible="0"/>
+                                        <field name="check_out" readonly="1" invisible="0"/>
+                                        <field name="state" readonly="1" invisible="0"/>
+                                        <field name="edp_hr_timesheet_attendance_report_id" optional="hide" column_invisible="True"/>
+                                        <field name="worked_hours" string="Work Hours" widget="float_time" readonly="1" column_invisible="True"/>
+                                    </list>
+                                </field>
+                                <group>
+                                    <group class="oe_subtotal_footer oe_right" name="attendance_hours">
+                                        <span class="o_td_label float-start">
+                                            <label class="fw-bold" for="attendance_hours" string="Hours Spent"/>
+                                        </span>
+                                        <field name="attendance_hours" widget="timesheet_uom" nolabel="1"/>
+                                    </group>
+                                </group>
+                            </page>
+ 
+                            <page name="timesheet" string="Timesheet" groups="base_user_role.group_hr,base_user_role.group_plan_supervisor">
+
+                                <field name="timesheet_ids">
+                                    <list create="1" delete="1">
+                                        <field name="employee_id" domain="[('id','=',parent.employee_id)]" readonly="0" default="edp_hr_timesheet_attendance_report_id.employee_id" widget="many2one_avatar_employee"/>
+                                        <field name="date"/>
+                                        <field name="project_id"/>
+                                        <field name="task_id" readonly="0"/>
+                                        <field name="unit_amount" string="Work Hours" widget="float_time"/>
+                                        <field name="company_id" column_invisible="True"/>
+                                        <field name="started_work_time" optional="hide"/>
+                                        <control>
+                                            <create name="add_line" string="Add a line"/> 
+                                        </control>
+                                    </list>
+                                    <form>
+                                        <sheet>
+                                            <div class="oe_title">
+                                                <label for="name" string="Description"/>
+                                                <h1>
+                                                    <field name="name" readonly="0" placeholder="Enter description..."/>
+                                                </h1>
+                                            </div>
+                                            <group>
+                                                <group name="employee_date" string="Basic Information">
+                                                    <field name="company_id" invisible="1"/>
+                                                    <field name="employee_id" create="0" domain="[('id','=',parent.employee_id)]" readonly="0" default="edp_hr_timesheet_attendance_report_id.employee_id" widget="many2one_avatar_employee" />
+                                                    <field name="date"/>    
+                                                    <field name="unit_amount" string="Work Hours" widget="float_time"/>
+                                                </group>
+                                                <group ame="project_task_info" string="Project &amp; Task Information">
+                                                    <field name="project_id" create="0"/>
+                                                    <field name="task_id" readonly="0" create="0"/>
+                                                    <!-- <field name="job_order_id" invisible="0"/>
+                                                    <field name="temp_product_id" invisible="0"/>
+                                                    <field name="release_order_id" create="0"/> -->
+                                                </group>
+                                            </group>
+                                        </sheet>
+                                    </form>
+                                </field>
+                                <group>
+                                    <group class="oe_subtotal_footer oe_right" name="timesheet_hours">
+                                        <span class="o_td_label float-start">
+                                            <label class="fw-bold" for="timesheet_hours" string="Hours Spent"/>
+                                        </span>
+                                        <field name="timesheet_hours" widget="timesheet_uom" nolabel="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page name="notes" string="Notes">
+                                <field name="note_ids" readonly="1" create="0" delete="0">
+                                    <list editable="bottom">
+                                        <field name="edp_hr_timesheet_attendance_report_id" column_invisible="True"/>
+                                        <field name="reason_note"/>
+                                        <field name="requested_hours"/>
+                                        <field name="approved" column_invisible="True"/>
+                                    </list>
+                                </field>
+                                <field name="notes" placeholder="Enter your notes here..." readonly="1"/>
+                            </page>
+                            <!-- <page name="logs" string="Logs">
+                                <field name="transition_ids">
+                                    <list create="0" delete="0">
+                                        <field name="employee_id" readonly="1" widget="many2one_avatar_employee"/>
+                                        <field name="source_state" readonly="1"/>
+                                        <field name="dest_state" readonly="1"/>
+                                        <field name="timestamp" readonly="1"/>
+                                    </list>
+                                </field>    
+                            </page> -->
+                        </notebook>
+                    </sheet>
+ 
+                    <!-- <div class="oe_chatter" >
+                        <field name="message_follower_ids" groups="base.group_user"/>
+                        <field name="message_ids"/>
+                    </div> -->
+                    <chatter reload_on_attachment="True" open_attachments="True"/>
+                </form>
+            </field>
+        </record>
+
+        <record id="edp_hr_attendance_timesheet_action_mine" model="ir.actions.act_window">
+            <field name="name">My Attendances Overview</field>
+            <field name="res_model">edp.hr.timesheet.attendance.report</field>
+            <field name="search_view_id" ref="edp_hr_timesheet_attendance_report_search_mine"/>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[('employee_id.user_id', '=', uid)]</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_empty_folder">
+                    No overview to show
+                </p><p>
+                    Your attendance and timesheet records will be displayed here.
+                </p>
+            </field>
+        </record>
+
+        <record id="edp_hr_attendance_timesheet_action_view_mine_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">list</field>
+            <field name="view_id" ref="edp_hr_attendance_timesheet_action_mine_view_tree"/>
+            <field name="act_window_id" ref="edp_hr_attendance_timesheet_action_mine"/>
+        </record>
+        
+        <record id="edp_hr_attendance_timesheet_action_view_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_edp_hr_timesheet_attendance_report_mine_form"/>
+            <field name="act_window_id" ref="edp_hr_attendance_timesheet_action_mine"/>
+        </record>
+
+
+       
+
+ 
+        
+        <menuitem id="edp_hr_attendance_timesheet" name="Overview" groups="base_user_role.group_hr,base_user_role.group_plan_supervisor" parent="hr_attendance.menu_hr_attendance_root" sequence="5" action="edp_hr_attendance_timesheet_action"/>
+
+        
+        <menuitem id="menu_hr_attendance_attendances_overview_all_attendance" name="All Attendance" groups="base_user_role.group_hr,base_user_role.group_plan_supervisor" parent="edp_timesheet_attendance.menu_hr_attendance_view_attendances" sequence="1" action="hr_attendance.hr_attendance_action"/>
+        <menuitem id="menu_hr_attendance_attendances_overview_my_attendance_overview" name="My Overview" parent="edp_timesheet_attendance.menu_hr_attendance_view_attendances" sequence="2" action="edp_timesheet_attendance.edp_hr_attendance_timesheet_action_mine"/>
+
+        <!-- This would be added as an aciton in list view when approval is required -->
+        <record id="attendance_timesheet_supervisor_approval_wizard" model="ir.actions.act_window">
+            <field name="name">Suppervisor Approval</field>
+            <field name="res_model">attendance.timesheet.approval.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="context">{
+                'default_res_ids': active_ids,
+                'default_state': 'draft',
+                'default_new_state':'supervisor_approval'
+            }</field> 
+            <field name="groups_id" eval="[Command.set([ref('base_user_role.group_hr'), ref('base_user_role.group_plan_supervisor')])]"/>
+            <field name="binding_model_id" ref="model_edp_hr_timesheet_attendance_report"/>
+            <field name="binding_view_types">list</field>
+        </record>
+
+        <record id="attendance_timesheet_hr_approval_wizard" model="ir.actions.act_window">
+            <field name="name">Hr Approval</field>
+            <field name="res_model">attendance.timesheet.approval.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="context">{
+                'default_res_ids': active_ids,
+                'default_state': 'supervisor_approval',
+                'default_new_state':'hr_approval'
+            }</field> 
+            <field name="groups_id" eval="[Command.set([ref('base_user_role.group_hr'), ref('base_user_role.group_plan_supervisor')])]"/>
+            <field name="binding_model_id" ref="model_edp_hr_timesheet_attendance_report"/>
+            <field name="binding_view_types">list</field>
+        </record>
+
+        <record id="attendance_timesheet_payroll_approval_wizard" model="ir.actions.act_window">
+            <field name="name">Payroll Approval</field>
+            <field name="res_model">attendance.timesheet.approval.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="context">{
+                'default_res_ids': active_ids,
+                'default_state': 'hr_approval',
+                'default_new_state':'payroll_approval'
+            }</field> 
+            <field name="groups_id" eval="[Command.set([ref('base_user_role.group_hr'), ref('base_user_role.group_plan_supervisor')])]"/>
+            <field name="binding_model_id" ref="model_edp_hr_timesheet_attendance_report"/>
+            <field name="binding_view_types">list</field>
+        </record>
+
+        <record id="attendance_timesheet_payroll_confirmed_approval_wizard" model="ir.actions.act_window">
+            <field name="name">PayRoll Confirmed</field>
+            <field name="res_model">attendance.timesheet.approval.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="context">{
+                'default_res_ids': active_ids,
+                'default_state': 'payroll_approval',
+                'default_new_state':'confirmed'
+            }</field> 
+            <field name="groups_id" eval="[Command.set([ref('base_user_role.group_hr'), ref('base_user_role.group_plan_supervisor')])]"/>
+            <field name="binding_model_id" ref="model_edp_hr_timesheet_attendance_report"/>
+            <field name="binding_view_types">list</field>
+        </record>
+
+        <!-- Print option in list view when user selects timesheets from the list  -->
+        <record id="edp_hr_timesheet_attendance" model="ir.actions.report"> 
+            <field name="name">Attendance</field>
+            <field name="model">edp.hr.timesheet.attendance.report</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">edp_timesheet_attendance.report_edp_timesheet_attendance</field>
+            <field name="report_file">report_edp_timesheet_attendance</field> 
+            <field name="groups_id" eval="[Command.set([ref('base_user_role.group_hr'), ref('base_user_role.group_plan_supervisor')])]"/>
+            <field name="binding_model_id" ref="model_edp_hr_timesheet_attendance_report"/>
+            <field name="binding_view_types">list</field>
+        </record>
+
+        <record id="edp_hr_timesheet_attendance_payroll_confirmed" model="ir.actions.report"> 
+            <field name="name">Payroll Confirmed</field>
+            <field name="model">edp.hr.timesheet.attendance.report</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">edp_timesheet_attendance.report_edp_timesheet_attendance_payroll_confirmed</field>
+            <field name="report_file">report_edp_timesheet_attendance_payroll_confirmed</field> 
+            <field name="groups_id" eval="[Command.set([ref('base_user_role.group_hr'), ref('base_user_role.group_plan_supervisor')])]"/>
+            <field name="binding_model_id" ref="model_edp_hr_timesheet_attendance_report"/>
+            <field name="binding_view_types">list</field>
+        </record>
+</odoo>

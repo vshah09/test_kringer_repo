@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="mrp_bom_form_view_add_existing_components" model="ir.ui.view">
+            <field name="name">mrp.bom.form</field>
+            <field name="model">mrp.bom</field>
+            <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+            <field name="arch" type="xml">
+                
+                <xpath expr="//field[@name='bom_line_ids']//list" position="inside">
+                    <control>
+                        <button name="copy_existing_components" string="Copy Existing Components" class="btn-link" type="object"/>
+                    </control>
+                </xpath>
+                <xpath expr="//field[@name='bom_line_ids']" position="attributes">
+                    <control>
+                        <button name="copy_existing_components" string="Copy Existing Components" class="btn-link" type="object"/>
+                    </control>
+                </xpath>
+              
+            </field>
+        </record>
+       
+    </data>
+</odoo>

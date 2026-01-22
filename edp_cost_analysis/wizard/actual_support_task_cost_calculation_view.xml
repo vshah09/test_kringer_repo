@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Actual Material Cost Calculation Form View -->
+        <record id="view_actual_support_task_cost_calculation_form" model="ir.ui.view">
+            <field name="name">actual.support.task.cost.calculation.form</field>
+            <field name="model">actual.support.task.cost.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Support Task Cost Breakdown" >
+                    <group string="Basic Information">
+                        <group>
+                            <field name="support_task_costing_id" invisible="1"/>
+                            <field name="project_task_id" invisible="1"/>
+                            <field name="name"/>
+                            <field name="job_order_id" readonly="1"/>
+                            <field name="release_order_id"/>
+                        </group>
+                        <group>
+                            <field name="product_id" readonly="1"/>
+                            <field name="planned_hours" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Hours Breakdown">
+                            <field name="actual_support_task_cost_line_ids">
+                                <list  create="0" delete="0">
+                                    <field name="account_analytic_line_id" column_invisible="True"/>
+                                    <field name="employee_id" widget="many2one_avatar_employee"/>
+                                    <field name="currency_id" column_invisible="True"/> 
+                                    <field name="hourly_cost" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                                    <field name="worked_hours" sum="Total" readonly="1"/>
+                                    <field name="total_cost" widget="monetary" options="{'currency_field': 'currency_id'}" sum="Total" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <footer>
+                        <button string="Exit" class="btn-primary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

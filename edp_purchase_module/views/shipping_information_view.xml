@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="shipping_information_form_view" model="ir.ui.view">
+        <field name="name">shipping.information.form.view</field>
+        <field name="model">shipping.information</field>
+        <field name="arch" type="xml">
+            <form string="Shipping Methods">
+                <sheet>
+                    <group name="Shipping Methods">
+                        <field name="name"/>    
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    
+    <record id="shipping_information_tree_view" model="ir.ui.view">
+        <field name="name">shipping.information.tree.view</field>
+        <field name="model">shipping.information</field>
+        <field name="arch" type="xml">
+            <list string="Shipping Methods" multi_edit="1">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="shipping_information_type_action" model="ir.actions.act_window">
+        <field name="name">Shipping Methods</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">shipping.information</field>
+        <field name="view_mode">list,form</field>
+        
+    </record>
+
+    <!-- Adding the Billing & Shipping menu under configuration menu of the purchase module -->
+    <menuitem
+            id="menu_billing_shipping_in_config_purchase" name="Billing &amp; Shipping"
+            parent="purchase.menu_purchase_config" sequence="30"/>
+
+    <!-- Adding shipping methods submenu under Billing & Shipping menu -->
+    <menuitem   id="menu_shipping_info_action"
+                name="Shipping Methods"
+                parent="menu_billing_shipping_in_config_purchase"
+                action="shipping_information_type_action" 
+                sequence="99"
+    />
+    
+
+</odoo>

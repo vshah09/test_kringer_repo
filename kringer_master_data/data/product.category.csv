@@ -1,0 +1,11 @@
+id,is_default,name,parent_id/id,type
+kringer_master_data.product_category_5,TRUE,Finished Product,,fg
+kringer_master_data.product_category_1,TRUE,Raw Material,,rm
+kringer_master_data.product_category_6,,Dunnage,kringer_master_data.product_category_1,rm
+kringer_master_data.product_category_10,,GMD,kringer_master_data.product_category_1,rm
+kringer_master_data.product_category_9,,Paint,kringer_master_data.product_category_1,rm
+kringer_master_data.product_category_12,,Roll,kringer_master_data.product_category_1,rm
+kringer_master_data.product_category_11,,Sheet,kringer_master_data.product_category_1,rm
+kringer_master_data.product_category_8,,Steel,kringer_master_data.product_category_1,rm
+kringer_master_data.product_category_7,,Tubing,kringer_master_data.product_category_1,rm
+kringer_master_data.product_category_3,TRUE,Semi-Finished Product,,sg

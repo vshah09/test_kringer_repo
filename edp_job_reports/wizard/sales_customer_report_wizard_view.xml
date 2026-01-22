@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sales_customer_report_wizard_view_form" model="ir.ui.view">
+        <field name="name">sales.customer.report.wizard.form</field>
+        <field name="model">sales.customer.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generate Customer Report">
+                This will generate a XLS report file which contain quotes and converted information for each customer.
+                <footer>
+                    <button string="Download" type="object" name="action_generate" class="btn fa fa-download text-suceess" data-hotkey="q"/>
+                    <button string="Cancel" special="cancel" data-hotkey="z" class="btn fa fa-times-circle text-danger"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_customer_report_act_window" model="ir.actions.act_window">
+        <field name="name">Download Customer Report</field>
+        <field name="res_model">sales.customer.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

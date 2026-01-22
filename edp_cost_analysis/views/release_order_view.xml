@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>  
+    <data>
+        <record id="kringer_release_order_form_view_inherit_material_purchase_guide" model="ir.ui.view">
+            <field name="name">release.order.form.inherited2</field>
+            <field name="model">release.order</field>
+            <field name="inherit_id" ref="verts_v16_kringer_order.kringer_release_order_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet/div[@name='button_box']/button[@name='manufacturing_order_view']" position="after">
+                    <button type="object" name="action_view_material_purchase" icon="fa-info" string="Material Purchase Guide"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="kringer_release_order_form2_view_inherit_material_purchase_guide" model="ir.ui.view">
+            <field name="name">job.order.form.inherited2</field>
+            <field name="model">job.order</field>
+            <field name="inherit_id" ref="verts_v16_kringer_order.kringer_job_order_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet/div[@name='button_box']/button[@name='manufacturing_order_view']" position="after">
+                    <button type="object" name="action_view_material_purchase" icon="fa-info" string="Material Purchase Guide"/>
+                    <!-- <button type="object" name="create_stock_picking" icon="fa-info" string="Test Stock picking"/> -->
+                    <button type="object" name="action_view_show_reserved_products" icon="fa-info" string="View Reserved"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

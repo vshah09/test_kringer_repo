@@ -1,0 +1,116 @@
+<odoo>
+  <data>
+      <!-- Define a form view for EmployeeWorkScreen -->
+      <record id="view_employee_work_screen_form" model="ir.ui.view">
+          <field name="name">employee.work.screen.form</field>
+          <field name="model">employee.work.screen</field>
+          <field name="arch" type="xml">
+            <form string="Employee Work Screen" class="punch_clock_form" create="0" delete="0" duplicate="0">
+                <field name="id" invisible="1"/>
+                <div class="custom_workscreen_main">
+                    <group col="4">
+                        <div class="custom_ws_main w-50 m-auto">
+                            <div class="custom_ws_profile">
+                                <group>
+                                    <group>
+                                        <div class="oe_title" style="max-width: 100%;">
+                                            <h1 class="d-flex align-items-center gap-3">
+                                                <field name="image_1920" widget="image" class="oe_avatar m-0" style="width: 150px; "/>
+                                                <field name="employee_id" on_change="1" readonly="1" options="{'no_open': True}"/>
+                                            </h1>
+                                        </div>
+                                    </group>
+                                    <group>
+                                        <div class="oe_title" style="max-width: 100%;">
+                                            <h1 class="d-flex flex-column gap-3" style="text-align: right;">
+                                                <field name="midnight_time" widget="datetime" options="{'format': 'yyyy-MM-dd'}" string="Date" readonly="1" style="text-align: right;" invisible="1"/>
+                                                <field name="current_date" string="Date" readonly="1" style="text-align: right;"/>
+                                                <field name="timer_start" widget="timer_start_field"/>
+                                            </h1>
+                                        </div>
+                                    </group>
+                                </group>
+                                <group class="m-0">
+                                    <group class="w-100 gap-0 p-0">
+                                        <field name="user_id" invisible="1"/>
+                                        <field name="is_checked_in" invisible="1"/>
+                                        <field name="has_timer_today" invisible="1"></field>
+                                        <field name="is_review_hours" invisible="1"/>
+                                        <field name="check_in_button_visible" invisible="1"/>
+                                        <!-- <field name="is_hard_check_out" invisible="1"/> -->
+                                        <div class="w-100" invisible="not employee_id">
+                                            <!-- <button class="btn btn-success align-self-center px-5 py-3 mt-3 mb-2 w-100" type="object" name="action_check_in" invisible="not has_timer_today or is_review_hours or is_checked_in " style="border-radius: 10px;">
+                                                <span class="align-middle fs-2 me-3 text-white">Check In</span>
+                                                <i class="fa fa-4x fa-sign-in align-middle"/>
+                                            </button> -->
+                                             <button class="btn btn-success align-self-center px-5 py-3 mt-3 mb-2 w-100" type="object" name="action_check_in" invisible="not check_in_button_visible" style="border-radius: 10px;">
+                                                <span class="align-middle fs-2 me-3 text-white">Check In</span>
+                                                <i class="fa fa-4x fa-sign-in align-middle"/>
+                                            </button>
+                                            <!-- <button class="btn btn-success align-self-center px-5 py-3 mt-3 mb-2 w-100"
+                                                type="object"
+                                                name="action_check_in"
+                                                invisible="['|', ('show_checkin_button','=',False)]"
+                                                style="border-radius: 10px;">
+                                            <span class="align-middle fs-2 me-3 text-white">Check In</span>
+                                            <i class="fa fa-4x fa-sign-in align-middle"/>
+                                        </button> -->
+                                            
+                                            <button class="btn btn-warning align-self-center px-5 py-3 mt-3 mb-2 w-100" type="object" name="action_check_out" invisible="not is_checked_in" style="border-radius: 10px;">
+                                                <i class="fa fa-4x fa-sign-out align-middle"/>
+                                                <span class="align-middle fs-2 me-3 text-black">Check Out</span>
+                                            </button>
+                                            <button class="btn btn-primary align-self-center px-5 py-3 mt-3 mb-2 w-100" name="action_review_hours" type="object" invisible="not is_review_hours" style="border-radius: 10px;">
+                                                <i t-attf-class="fa fa-2x fa-check-square-o align-middle"/>
+                                                <span class="fs-2">REVIEW HOURS</span>
+                                            </button>
+                                        </div>
+                                        <div class="d-flex align-items-center" invisible="employee_id">
+                                            <div class="alert alert-warning">
+                                                <h2>
+                                                    <b>Warning</b> : Your user should be linked to an employee to use attendance. Please contact your administrator.
+                                                              
+                                                </h2>
+                                            </div>
+                                        </div>
+                                    </group>
+                                </group>
+                                <group class="w-100 m-0">
+                                    <!-- <group class="w-100 p-0 gap-0 m-0" invisible="not is_checked_in"> -->
+                                    <group class="w-100 p-0 gap-0 m-0" >
+                                        <div class="d-flex align-items-center">
+                                            <div class="gap-3 d-flex justify-content-center w-100">
+                                                <field name="is_general_employee" invisible="1"/>
+                                                <button name="action_select_station" class="oe_highlight align-self-center px-5 py-3 mt-2 mb-2 fs-2 w-100" type="object" string="SELECT STATION" invisible="not is_general_employee"/>
+                                                <button name="action_select_task" type="object" invisible="not is_checked_in" string="MY TASK" class="oe_highlight align-self-center px-5 py-3 mt-2 mb-2 fs-2 w-100"/>
+                                                <!-- <button name="action_legacy_task" type="object" string="LEGACY TASK" class="oe_highlight align-self-center px-5 py-3 mt-4 mb-2 fs-2"/> -->
+                                                <!-- <button name="get_master_mrp_workorder_ids" type="object" string=""><i class="fa fa-retweet" aria-hidden="true"/></button> -->
+                                                <!-- <field name="is_review_hours" invisible="1"/> -->
+                                            </div>
+                                        </div>
+                                    </group>
+                                </group>
+                            </div>
+                            <div class="custom_ws_calendar mt-3">
+                                <field name="description" readonly="1"/>
+                            </div>
+                        </div>
+                    </group>
+                </div>
+            </form>
+          </field>
+      </record>
+      <record id="action_employee_work_screen_form" model="ir.actions.act_window">
+          <field name="name">Employee Work Screen</field>
+          <field name="res_model">employee.work.screen</field>
+          <field name="view_mode">form</field>
+          <field name="view_id" ref="view_employee_work_screen_form"/>
+          <field name="context">{}</field>
+      </record>
+      <menuitem id="menu_hr_attendance_my_attendances_new" 
+        name="Check In / Check Out" 
+        parent="hr_attendance.menu_hr_attendance_root" 
+        sequence="0" 
+        action="action_employee_work_screen_form"/>
+  </data>
+</odoo>

@@ -1,0 +1,203 @@
+id,name,type,city,company_type,country_id/id,email,phone,mobile,state_id/id,street,street2,zip,website,comment,customer_rank,supplier_rank
+res_partner_908,10 TECH INDUSTRIAL INC.,Contact,Wheatley,Company,base.ca,john@10TECHIND.COM,5193264141,519-796-4455,base.state_ca_on,696 Talbot Road,,N0P2P0,,,1,
+res_partner_920,360 MANUFACTURING ,Contact,MAIDSTONE,Company,base.ca,bill@360mfg.ca,5191919393,,base.state_ca_on,4150 DEL DUCA,,N0R 1A0,,,1,
+res_partner_788,ABC GROUP,Contact,TORONTO,Company,base.ca,,,,base.state_ca_on,2 NORELCO DRIVE,,M9L 2X6,,,1,
+res_partner_549,ADVANTA INDUSTRIES INC,Contact,PETERSBURG,Company,base.us,,,,base.state_us_35,15777 IDA WEST ROAD,,49270,,,1,
+res_partner_13398,AIS Technologies Group,Contact,Windsor,Company,base.ca,mike.kinny@aistechgroup.com,519-737-1012,,base.state_ca_on,5215 Walker Road,,N9G 0C6,,,1,
+res_partner_18349,APSIMEX GLOBAL SERVICES,Contact,Ejidal,Company,base.mx,,,,,Blvd. Jesús Valdez Sánchez 505,,25350,,,1,
+res_partner_8046,ARISTO INDUSTRIES,Contact,Fraser,Company,base.us,BRIANM@ARISTOIND.COM,586-447-9049,2316290463,base.state_us_35,32100 Groesbeck Highway,,48026,HTTP://ARISTOCOTE.COM/,DAVE TANTON PLANT/FLOOR MANAGER,1,
+res_partner_13320,BENCHMARK TOOL,Contact,PELHAM,Company,base.us,,931-467-3050,,base.state_us_43,2685 Tennessee 50,,37366,https://www.benchmarktool.net,,1,
+res_partner_13515,BMW CONCEPT DESIGN,Contact,Spartanburg,Company,,wandas@concept-pkg.com,864-431-8821,864-237-0657,base.state_us_41,60 Fairview Church Road,,29303,,,1,
+res_partner_516,"BMW MANUFACTURING CO., LLC",Contact,GREER,Company,base.us,,,,base.state_us_41,1400 HIGHWAY 101 SOUTH,,29651,,,1,
+res_partner_647,BRADFORD INNOPAK,Contact,LONDON,Company,base.ca,,,,base.state_ca_on,1921 HURON ST.,,N5V 5A5,,,1,
+res_partner_8363,CENTRAL OHIO FABRICATORS,Contact,Mt Vernon,Company,base.us,nicole@centralohiofab.com,7403932029,,base.state_us_30,105 Progress Drive,,43050,http://www.eset.com,,1,
+res_partner_18234,Ckdpack de México,Contact,San Lorenzo,Company,base.mx,,,,,Galeana 395,,72710,http://www.ckdpack.com,,1,
+res_partner_13649,Contec Services,Contact,MILFORD,Company,base.us,,,,base.state_us_35,408 Stone Wood Ct,,48380,,,1,
+res_partner_18454,DBQ Steel Products/Clemen Welding,Contact,Dubuque,Company,,,563-583-7363,,base.state_us_16,1500 Radford Road,,52002,,,1,
+res_partner_863,DETROIT MANUFACTURING SYSTEMS,Contact,DETROIT,Company,base.us,,313-400-7058,,base.state_us_35,"BUILDING A, 12701 SOUTHFIELD RD.",,48223,,,1,
+res_partner_13402,"Diversified Coating Systems, Inc.",Contact,Greenville,Company,base.us,,864-277-7891,,base.state_us_41,309 Echelon Road,,29605,,,1,
+res_partner_14187,DYNAMIC 77 GROUP,Contact,Leamington,Company,,,5199683565,,,38 Erie St. North,,N8H 2Z3,http://www.dynamic77.com,,1,
+res_partner_504,FLEX-N-GATE BATTLECREEK LLC.,Contact,Battle Creek,Company,base.us,,,,base.state_us_35,10250 F Drive North,,49014,,,1,
+res_partner_521,FORD MOTOR COMPANY,Contact,DEARBORN,Company,base.us,,,,base.state_us_35,PO Box 6202,R,48121,,,1,
+res_partner_720,FRANKENMUTH INDUSTRIAL SERVICES,Contact,FRANKENMUTH,Company,base.us,jason@frankenmuthindustrial.com,,,base.state_us_35,310 LIST STREET,,48734,,,1,
+res_partner_18503,Gacea S.A De C.V,Contact,Cuautla,Company,base.mx,,,,,"Morelos 21, 5 de Febrero",,62743,,,1,
+res_partner_18527,"GEM EQUIPMENT AND MANUFACTURING [Roanoke, Illinois]",Contact,,Company,,,,,,,,,,,1,
+res_partner_505,GENERAL MOTORS CORPORATION,Contact,EL PASO,Company,base.us,,,,base.state_us_44,P.O. BOX 982268,,79998-2268,,,1,
+res_partner_13699,GENERAL MOTORS LLC,Contact,DETROIT,Company,base.us,jaison.francis@gm.com,5199974484,,,300 RENAISSANCE CENTER,,48265-3000,,,1,
+res_partner_18278,General Motors North America,Contact,LANSING,Company,,,,,base.state_us_35,,,,,,1,
+res_partner_14242,General Motors (Warren),Contact,WARREN,Company,base.us,,,,base.state_us_35,"30001 Van Dyke, P.O. Box 9020",,48090,,,1,
+res_partner_18193,Genesis Welding and Design Solutions S.A de C.V,Contact,,Company,,,81-83-79-83-01,81-83-94-86-23,,,,,,,1,
+res_partner_14202,GM ARLINGTON & FORT WAYNE ASSEMBLY,Contact,,Company,base.us,,,,base.state_us_44,ARLINGTON & FORT WAYNE,,,,,1,
+res_partner_13969,GM - Global Purchasing & Supply Chain,Contact,,Company,,,,,,,,,,,1,
+res_partner_18488,GM Wentzville ,Contact,Wentzville,Company,base.us,,,,base.state_us_38,1500 E. Route A,,63385,,,1,
+res_partner_7366,GREGORY DESIGN AND MANUFACTURING,Contact,FT. MADISON,Company,base.us,jkerr@gregorydm.comDONOTSEND,3194637700,,base.state_us_16,2512 Henry Ladyn Dr.,,52627,http://www.gregorydm.com/,,1,
+res_partner_819,GRUPO ANTOLIN- SILAO,Contact,SILAO,Company,base.mx,,,,,PARQUE INDUSTRIAL FIPASI APDO 238,AVDA. INGENIEROS NO 51,63101,,,1,
+res_partner_18199,Heliogen,Contact,California,Company,base.us,msinger@heliogen.com,626-720-4530,,base.state_us_5,"130 W Union Street Pasadena,",,91103,,,1,
+res_partner_12321,HELSA AUTOMOTIVE PACKING SOLUTIONS,Contact,Puebla,Company,base.mx,marketing@hel-sa.com,'+52 222 236 2996,,base.state_mx_pue,"Ex Camino a Manzanilla No. 45 A, Col. Joaquín Colombres",,72310,,,1,
+res_partner_7397,HOOVER ENTERPRISES,Contact,TILLSONBURG,Company,,,,,base.state_ca_on,81 LINCOLN ST,,N4G 5Y4,,"APRIL 16TH., 1993
+
+HOOVER IS ONE OF TRI-FABS TOOL MAKERS & PRODUCTION RUN SOURCES
+RATES SEEM TO BE VERY GOOD
+
+APRIL 30TH., 1993
+PO # 0127 FOR 5430 SPRING LOADED PLUNGERS @ 3.35 EACH. HE QUOTED 8
+3.50 AND LOWERED TO 3.35 AS WE HAD TO DROP OUR PRICE TO FLEETWOOD",1,
+res_partner_18216,Innov8 Manufacturing LLC ,Contact,Westland,Company,,,231-660-3395,,base.state_us_35,38353 Abruzzi Dr. ,,48185,http://www.innov8mfg.com,,1,
+res_partner_18375,Integrity,Contact,Oldcastle,Company,base.ca,,,226-252-0048 ,base.state_ca_on,5015 O'Neil Drive,,N0R 1L0,,,1,
+res_partner_18397,Iron Works Inc.,Contact,Fort Loramie,Company,base.us,,,,base.state_us_30,"62 Elm St., Suite A",,45845,,,1,
+res_partner_13453,IZA DESIGN AND MANUFACTURING,Contact,KINGSVILLE,Company,,,,931 231 5896,base.state_ca_on,1960 Road 3 East,,N9Y 2J9,,,1,
+res_partner_14033,JIDA INDUSTRIAL SOLUTIONS ,Contact,Tillsonburg,Company,,,937-234-4004 EXT. 122,,,1720 North Talbot,,N9A 6J,,,1,
+res_partner_18394,JOHN DEERE KERNERSVILLE,Contact,KERNERSVILLE,Company,,,,,base.state_us_28,1000 JOHN DEERE ROAD,,27284,,,1,
+res_partner_18252,KENOWA INDUSTRIES,Contact,Holland,Company,base.us,,616.796.0127 ,,base.state_us_35,11405 E. Lakewood Blvd. ,,49424,http://www.kenowa.com,,1,
+res_partner_18493,KOAM LLC.,Contact,Opelika,Company,base.us,,,,base.state_us_1,2401 Industrial Blvd,,36801,,,1,
+res_partner_6670,KRINGER BAGS,Contact,TECUMSEH,Company,base.ca,,5199974484,5198194189,base.state_ca_on,1720 NORTH TALBOT ROAD,,N8M3G6,,,1,
+res_partner_822,KRINGER INDUSTRIAL,Contact,OLDCASTLE,Company,base.ca,,5199974484,5198194189,base.state_ca_on,1720 NORTH TALBOT ROAD,,N9G0C1,http://www.kringerind.com,,1,
+res_partner_14005,LAVAL INTERNATIONAL,Contact,Tecumseh,Company,,, (519) 737-1323,,,4965 Concession Rd 8,,N0R 1K0,https://www.lavaltool.net/,,1,
+res_partner_7511,"LIVONIA TOOL, INC.",Contact,LITCHFIELD,Company,,,5175422901,,,936 ANDERSON ROAD,,49252-9600,,"NOV. 8TH., 1993
+
+QUOTED ZE-101-M PIN FOOT (MODIFIED ZE-101-B FORD FOOT)
+ALL FOB: LITCHFIELD, MI.
+
+4000	$.67 EACH
+8000	$.64 EACH
+16000	$.58 EACH
+24000	$.54 EACH
+40000	$.54 EACH
+64000	$.53 EACH",1,
+res_partner_13932,LKQ Corporation,Contact,Greenville,Company,base.ai,,616-754-1018,,base.state_us_35,5835 vining Road,,48838,,,1,
+res_partner_14049,Lucid Motors,Contact,Casa Grande,Company,base.us,Packaging@lucidmotors.com,,,base.state_us_3,317 S Thorton Road,,85193,,,1,
+res_partner_8545,MATERIAL HANDLING TECHNOLOGY,Contact,Ira Township,Company,,DAVEVAVRO@MHTRACKS.NET,5867255546,,base.state_us_35,9023 Marine City Hwy B,,48023,,,1,
+res_partner_13987,Medequip,Contact,Aliso Viejo,Company,,,1-949-487-4704,,base.state_us_5,27 Brookline,,92656,http://www.medequiportho.com,,1,
+res_partner_18308,"Mercedes-Benz U.S. International, Inc.",Contact,Vance,Company,base.us,,,,base.state_us_1,1 Mercedes Drive,,35490,,,1,
+res_partner_18207,Moeller Aerospace,Contact,Michigan,Company,base.us,balaucaa@moeller.com,,,base.state_us_35,8725 Moeller Dr,Harbor Springs,49740,http://moeller-aerospace.com,,1,
+res_partner_13468,MORRISON INDUSTRIES,Contact,MORRISON,Company,,,931 668 7909 EXT 132,,base.state_us_43,211 PROGRESS BLVD,,37357,,,1,
+res_partner_58,MOTORCITY RACKS (GAFFNEY),Contact,GAFFNEY,Company,base.us,,,,base.state_us_41,EWS (GAFFNEY),597 FORD ROAD,29340,,,1,
+res_partner_904,"NAVISTAR, INC.",Contact,LISLE,Company,base.us,,,,base.state_us_14,2701 NAVISTAR DR.,,60532,,,1,
+res_partner_6382,NEUDORF STAMPING CORP,Contact,KINGSVILLE,Company,base.ca,JAKE-NSC@BELLNET.CA,519-733-8405,,base.state_ca_on,200 LAKEVIEW DRIVE,,N9Y1K9,http://WWW.NEUDORFSTAMPING.COM,,1,
+res_partner_13709,Northstar Aerospace,Contact,Tecumseh,Company,base.ca,,,,base.state_ca_on,204 East Pike Creek Road   ,,N8N 2L9,,,1,
+res_partner_18399,PACCAR INC.,Contact,Bellevue,Company,base.us,,425.468.7400,,base.state_us_48,777 106th Avenue N.E.,,98004,,,1,
+res_partner_8418,PACK IQ,Contact,ANDERSON,Company,,AGOWER@PACKIQ.COM,8642318908,,base.state_us_41,1 AMERICAN WAY,,29621,http://WWW.PACKIQ.COM,,1,
+res_partner_641,PACK IQ - MI,Contact,Waterford,Company,base.us,,  ,,base.state_us_35,4425 Motorway Dr,,48328,,,1,
+res_partner_8366,PAKFAB ENGINEERED SOLUTIONS,Contact,Cambridge,Company,,AKnowles@pakfab.com,5196221839,2263386347,base.state_ca_on,"395 Dobbie Drive, Unit 2",,N1T 1S8,,,1,
+res_partner_13471,Panther Manufacturing Inc.,Contact,Tilbury,Company,base.ca,,,,base.state_ca_on,37 Mill Street,,N0P 2L0,,,1,
+res_partner_13882,"Parsons Company, Inc",Contact,Roanoke,Company,base.us,joshae@parsonscompany.com,309-467-9113,,base.state_us_14,1386 State Route 117,,61561,http://www.parsonscompany.com/,,1,
+res_partner_556,PHIL MAUER & ASSOCIATES INC.,Contact,EDEN,Company,base.ca,,,,base.state_ca_on,56954 EDEN LINE,,N0J 1H0,,,1,
+res_partner_18196,Racks Unlimited,Contact,COLDWATER,Company,,info@racksunlimited.ca,519-925-9600,,base.state_ca_on,1551 UPPER BIG CHUTE RD,,L0K 1E0,,,1,
+res_partner_7703,Renosol Corporation,Contact,Bay City,Company,,,9898940300,9898940300,base.state_us_35,691 River Road,,48708,,,1,
+res_partner_584,RICHFIELD INDUSTRIES,Contact,FLINT,Company,base.us,,,,base.state_us_35,3020 AIRPARK DRIVE. SOUTH,,48507,,,1,
+res_partner_799,RIM CUSTOM RACKS,Contact,DETROIT ,Company,base.us,,,,base.state_us_35,6501 E. MCNICHOLS,,48212,,,1,
+res_partner_18262,Rivian,Contact,Normal,Company,,,,,base.state_us_14,100 N. Rivian Motorway,,61761,,,1,
+res_partner_13893,R & W Metal Fabricating and Design Inc,Contact,Paris,Company,base.ca,,,,base.state_ca_on,31 Folsetter Drive,,N3L 0E2,,,1,
+res_partner_13913,Smith Induspac (Mississauga),Contact,Mississauga,Company,base.ca,,,,,930A Britannia Road East,,L4W5M7,,,1,
+res_partner_13859,SMITH-INDUSPAC (OTTAWA) ,Contact,MISSISSAUGA,Company,base.ca,,,,base.state_ca_on,930A BRITANNIA RD EAST,,L4W 5M7,,,1,
+res_partner_18497,Solid Steel Manufacturing,Contact,,Company,,,,,,,,,,,1,
+res_partner_18464,Stellantis MLM,Contact,,Company,,,,,,,,,,,1,
+res_partner_18220,Stephen Gould,Contact,Huntsville,Company,base.us,jdboyett@stephengould.com,,'+12568371700,base.state_us_1,"6767 Old Madison Pike, ",,35806,http://stephengould.com,,1,
+res_partner_18230,STS,Contact,Apodaca,Company,,,,,base.state_mx_nl,Carlos Rousseau No. 500,Parque Industrial El Milagro - Milimex,,,,1,
+res_partner_13962,"Superior Wire & Metal Specialties, Inc.",Contact,Perrysburg,Company,,,5673310544,,base.state_us_30,348 5th Street,,43551,,,1,
+res_partner_13572,Tesla Motors,Contact,Fremont,Company,base.us,,,,base.state_us_5,45500 Fremont Blvd,,94538,,,1,
+res_partner_18367,Top Metal Solutions,Contact,Apodaca,Company,base.mx,mauricio.puente@topmetal.com.mx,83851450,,base.state_mx_nl,"Parque Industrial LAMAR Interior C-3, Col",Guillermo Fraustro C.P. 66615,66615,,,1,
+res_partner_13687,"Unified Design and Manufacturing, Inc",Contact,Windsor ,Company,base.ca,,,,base.state_ca_on,3280 Devon Dr,,N8X 4L4,,,1,
+res_partner_13555,"VCI Inc., a Basin Material Handling (BMH) Company",Contact,Sturgis,Company,base.us,Joeby.Wisman@basinmaterialhandling.com,269-659-3676 Ext. 60,,base.state_us_35,1500 Progress Street,,49091,,,1,
+res_partner_553,"VENTRA EVART, LLC",Contact,EVART,Company,base.us,,,,base.state_us_35,601 W. SEVENTH ST,,49631,,,1,
+res_partner_602,"Ventra-Fowlerville, LLC",Contact,Fowlerville,Company,base.us,,,,base.state_us_35,8887 W. GRAND RIVER AVE.,,48836,,,1,
+res_partner_18359,Ventra Plastics MSPD,Contact,Mississauga,Company,base.ca,psyal@flexngate.com,416-553-6171,,base.state_ca_on,2333 North Sheridan Way,,L5K1A7,,,1,
+res_partner_957,WINDSOR MOLD INC.,Contact,WINDSOR,Company,base.ca,,,,base.state_ca_on,310 ELLIS ST E,,N8X 2H2,,,1,
+res_partner_781,XCEL Fabrication & Design Ltd.,Contact,TILLSONBURG,Company,base.ca,info@xcelfab.com,519-688-3193,,base.state_ca_on,24 CLEARVIEW DRIVE,,N4G4G8,,,1,
+res_partner_6998,3M CANADA INC.,Contact,NORTH YORK,Company,,,,,,155 LESMILL ROAD,PO BOX 1500,M3B 2T8,http://3m canada.ca,,0,1
+res_partner_7036,ALRO PLASTICS,Contact,JACKSON,Company,,TORUMLER@ALRO.COM,5177875500,,,2218 ENTERPRISE DRIVE,,49204,http://WWW.ALRO.COM,,0,1
+res_partner_7037,ALRO STEEL CORPORATION,Contact,DETROIT,Company,,,3133668000,,,18695 SHERWOOD AVE,,48234-2813,HTTP://WWW.ALRO.COM,,0,1
+res_partner_14094,Anderson Development Company,Contact,Adrian,Company,,dawn.black@anddev.com,,,base.state_us_35,1415E Michigan Street,,49221,,,0,1
+res_partner_7056,ARC RUBBER INC.,Contact,GENEVA,Company,,,4404664555,,,100 WATER STREET,,44041,http://WWW.ARCRUBBER.COM ,"10-06-95
+FASTENAL PT NO. 63428; L11500C 11"" BLACK TY
+5000 PC'S @ $4.18/C",0,1
+res_partner_7065,ASA ALLOYS,Contact,SARNIA,Company,,,5193361936,,,1195 MICHENER ROAD,UNITS 6-10,N7S 4W3,HTTP://WWW.ASAALLOYS.COM/,,0,1
+res_partner_78,CANADIAN IPG,Contact,Oldcastle,Company,base.ca,,519-916-1106 ,,base.state_ca_on,1895 BLACKACRE DR,,N0R 1L0,,,0,1
+res_partner_13383,"Carpenter Americas, Inc",Contact,Rochester Hills,Company,base.us,Fenton.Elise@recticel.com,248-243-3120,,base.state_us_35,2923 Technology Drive,,48309,,,0,1
+res_partner_8341,CHEMLINE INC.,Contact,SAINT LOUIS,Company,,Sandie.Miller@chemline.netdonotsend,3146642230,,,5151 NATURAL BRIDGE,,63115,,,0,1
+res_partner_13714,Chromaflo Technologies,Contact,ASHTABULA,Company,base.us,,,,base.state_us_30,2600 MICHIGAN AVE,P.O. BOX 816,44004,,,0,1
+res_partner_18321,Clark Foam ProductsCorp,Contact,Bolingbrook,Company,base.us,brian.clark@clarkfoam.net,630-226-5900,,base.state_us_14,655 Remington Blvd,,60440,,,0,1
+res_partner_8717,CON PEARL NORTH AMERICA INC,Contact,GREENVILLE,Company,,WILLIAM.MANN@CONPEARL.COM,8643650737,8649916548,,6400 AUGUSTA ROAD SUITE 101,,29605-3752,,ALL ORDERS UNDER 250 SHEETS SUBJECT TO $150 PROCESSING FEE,0,1
+res_partner_13576,COOLSEAL U.S.A,Contact,PERRYSBURG,Company,,WKIBBEE@COOLSEALUSA.COM,419-666-1111,,base.state_us_30,232 J STREET,AMPOINT INDUSTRIAL PARK,43551,,,0,1
+res_partner_18495,Crawford Metal (London),Contact,London,Company,base.ca,,519-659-2080,,base.state_ca_on,3101 Gore Road,,N5V 5C8,,,0,1
+res_partner_8450,E-DATA Plus.,Contact,Leamington,Company,base.ca,,,,base.state_ca_on,38 Erie St. N. ,,N9G 0C1,,,0,1
+res_partner_7285,E.M. PLASTIC & ELECTRIC PRODUCTS LTD.,Contact,London,Company,,customerservice_ON@emplastic.com,5197370707,,base.state_ca_on,546 Admiral Drive,,N5V 4L4,http://www.emplastic.com/,"OLD ADDRESS: 1485 LAUZON ROAD, WINDSOR, ON., N8S 3N2
+OLD TEL: 1-519-944-9800 / FAX: 1-519-944-3245",0,1
+res_partner_5224,ENNSTEXTILE,Contact,,Company,,le@ennstex.com,519773-8990,,,,,,,,0,1
+res_partner_8582,ENNS TEXTILE PACKAGING SOLUTIONS,Contact,AYLMER,Company,base.ca,INFO@ENNSTEX.COM,5197738990,,base.state_ca_on,516 JOHN ST N,UNIT 2-1T,N5H 0A6,,RFQ MUST GO TO SIGMAPAC,0,1
+res_partner_7312,ESSEX METALS,Contact,Oldcastle,Company,,pmolle@essexmetals.com,5197371110,,,1905 Blackacre Drive,,N0R 1L0,http://www.essexmetals.com/,,0,1
+res_partner_7311,ESSEX WELD SOLUTIONS LTD. 3,Contact,ESSEX,Company,,PURCHASING@ESSEXWELD.COMdonotsend,5197769153,,,340 ALLEN AVE,,N8M3G6,,,0,1
+res_partner_6451,EWS LEAMINGTON,Contact,LEAMINGTON,Company,base.ca,purchasing_group@essexweld.com,,,base.state_ca_on,50 VICTORIA AVE NORTH,,N8H2W1,,,0,1
+res_partner_13771,FLUID CHILLERS INC.,Contact,LANSING,Company,,,517-484-9190,,base.state_us_35,2730 ALPHA ACCESS DRIVE,,48910,,,0,1
+res_partner_18248,FullScale Electric,Contact,Leamington,Company,base.ca,,519-965-0053,,base.state_ca_on,5 Fischer Cr,,N8H 4S6,,,0,1
+res_partner_5063,GASKA TAPE ,Contact,ELKHART,Company,,,8004275214,,,1810 W. LUSHER AVE,,46514,,,0,1
+res_partner_7360,GREAT LAKES SAFETY PRODUCTS INC.,Contact,WINDSOR,Company,,tomglspi@primus.ca,5199726605,,,3356 WALKER ROAD,,N8W 3S1,http://www.greatlakessafetyproducts.com/,"PRICING PER PO,S TO DATE:
+
+MAY 21ST., 1993
+FITTERS GLOVES..............$17.90 DOZ
+GL-1004 SAFETY LENSES.......$31.80 DOZ. PAIR
+
+MAY 31ST., 1993
+FITTERS GLOVES..............$15.65 DOZ
+WELDERS GLOVES..............$ 2.85 PAIR
+
+JUNE 7TH., 1993
+DISPOSABLE EAR PLUGS........$29.00 BOX
+WELDERS EYE EASE............$4.55 BOTTLE
+
+JUNE 8TH., 1993
+#1532-R REPLACEMENT LENSES..$ 2.35 PAIR
+#1532 SAFETY GLASSES........$ 3.45 PAIR
+
+JUNE 28TH., 1993
+FITTERS GLOVES..............$15.65 DOZ.
+WELDERS EYE EASE............$ 4.55 BOTTLE
+PAINT MASK FILTERS..........$28.00 BOX (6 UNITS)
+DUST MASK...................$16.45 BOX (20 UNITS)
+
+",0,1
+res_partner_8445,GREEN PROCESSING COMPANY INC,Contact,WINDSOR,Company,,JEREMY@GREEN-PROCESSING.COM,5192551600,,,2249 SOUTH CAMERON,,N9B 3P6,,,0,1
+res_partner_13739,Heigl Adhesives,Contact,Edina,Company,,jimk@heigltech.com,,,base.state_us_36,7667 Cahill RD ,Suite 100,55439,,,0,1
+res_partner_13753,HENNECKE INC.,Contact,BRIDGEVILLE,Company,base.us,chase.hubbell@us.hennecke.com,1-724-271-3062,,base.state_us_39,1000 ENERGY DRIVE,,15017,http://www.henneckeinc.com,,0,1
+res_partner_13975,HMFT Inc- Pickering,Contact,Pickering,Company,base.ca,mike.roberts@hmft.com,800-628-5823,,base.state_ca_on,902 Dillingham Road,,L1W 1Z6,,,0,1
+res_partner_8070,"ICS LASER TECHNOLOGIES, INC.",Contact,OLDCASTLE,Company,,ORDER@ICSLASER.NET,5197378888,5197960741,,5325 BRENDAN LANE ,,N0R1L0,http://WWW.ICSLASER.NET,MARK THOMAS,0,1
+res_partner_7422,INDUSTRIAL TOOL & SUPPLIES,Contact,WINDSOR,Company,base.ca,,5199699260,,base.state_ca_on,3300 WALKER ROAD,,N8W 3S1,,,0,1
+res_partner_195,INSIGHT,Contact,Mississauga,Company,base.ca,Angelo.Pagliuca@insight.com,800.467.4448,,base.state_ca_on,2425 Matheson Blvd E #743,,L4W 5K4,,,0,1
+res_partner_18339,InstaCote,Contact,Erie,Company,,rick.reinbolt@instacote.com,734-847-5260,,base.state_us_35,160 C Lavoy Road,,48133,,,0,1
+res_partner_8562,JIREH TOOLS,Contact,RUTHVEN,Company,,INFO@JIREHTOOLS.CA,5193251212,5197948427,,1548 COUNTRY RD 34,,N0P 2G0,,,0,1
+res_partner_8469,KBC TOOLS & MACHINERY,Contact,OLDCASTLE,Company,base.ca,kbcoc@kbctools.com,5197377000,,base.state_ca_on,5080 O'NEIL,,N9A 6J3,,,0,1
+res_partner_7461,KERRY INDUSTRIES LIMITED,Contact,TORONTO,Company,,,4162917106,,,"5250 FINCH AVENUE EAST, UNIT 8 & 9",,M1S 5A4,,,0,1
+res_partner_18195,Laird Plastics,Contact,Brampton,Company,base.ca,jpeterson@lairdplastics.com,,,base.state_ca_on,"155 Orenda Road, Unit 4",,L6W1W3,,,0,1
+res_partner_8572,LAMATEK,Contact,WEST DEPTFORD,Company,,NADIYA@LAMATEK.COM,,,,1226 FOREST PARKWAY,,08066,http://WWW.LAMATEK.COM,,0,1
+res_partner_7504,LIBBY MANUFACTURING COMPANY LIMITED,Contact,BLENHEIM,Company,,pfenton@libbymfg.com ,5197359421,,,19376 GORE ROAD,,N0P 1A0,,,0,1
+res_partner_384,LIFTSAFE ENGINEERING,Contact,Ayr,Company,base.ca,psmith@liftsafeinspections.com,519-896-2430 ext. 110,,base.state_ca_on,306 Darrell Drive,,N0B 1E0,,,0,1
+res_partner_7554,MCMASTER-CARR SUPPLY COMPANY,Contact,CHICAGO,Company,,cle.sales@mcmaster.com,3309955500,,,,PO BOX 4355,60680,,,0,1
+res_partner_14218,Phoenix CNC Machining,Contact,Leamington,Company,base.ca,hvogt@phoenixcncmachining.com,,,base.state_ca_on,912 Mersea Road 6,,N8H3V8,,,0,1
+res_partner_8496,PIEDMONT PLASTICS,Contact, KITCHENER,Company,,BBROADERS@PIEDMONTPLASTICS.COM,5197256111,,,550 TRILLIUM DR UNIT 8,,N2R 1K3,http://WWW.PIEDMONTPLASTICS.COM,,0,1
+res_partner_18214,Plas-Tech,Contact,Woodbridge,Company,,,416-736-0004,,base.state_ca_on,350 Vaughan Valley Blvd,,L4H 3C3,,,0,1
+res_partner_12323,PROTE SA DE CV,Contact,Gral. Escobedo,Company,base.mx,,528182390212,,base.state_mx_nl,Raul Caballero Escamilla #407,Col. Union Agropecuaria Lazaro Cardenas,66053,,,0,1
+res_partner_7743,RUSSEL METALS INC,Contact,London,Company,,,519-451-1140,,base.state_ca_on,685 Hale Street,,N5W1J1,,,0,1
+res_partner_7756,SAMUEL SON & COMPANY LIMITED (HAMILTON),Contact,HAMILTON,Company,,,9055471931,,,1835 BURLINGTON STREET EAST,,L8H 3L5,,,0,1
+res_partner_18213,"Samuel, Son & Co",Contact,Hamilton,Company,,Brandon.Rigg@samuel.com,905-573-9100,905-301-2075,base.state_ca_on,410 Nash Road North,,L8H 7R9,,,0,1
+res_partner_13601,SCULPTURE SUPPLY CANADA,Contact,TORONTO,Company,,order@sculpturesupply.com,,,base.state_ca_on,345 MUNSTER AVE,,M8Z 3C6,,,0,1
+res_partner_7773,SEAGATE PLASTICS,Contact,WATERVILLE,Company,,orders@seagateplastics.com,4198785010,,,1110 DISHER DRIVE,,43566,,,0,1
+res_partner_8615,SHEFFIELD CUTTING EQUIPMENT,Contact,EL CAJON,Company,,INFO@SHEFFIELDCUTTINGEQUIP.COM,6192800278,,,460 CYPRESS LANE,,92020,http://SHEFFIELDCUTTINGEQUIP.COM,VELCRO/RUBBER CUTTING MACHINE,0,1
+res_partner_8095,SHUTTLEWORTHS UPHOLSTERY,Contact,COMBER,Company,,dlrgshuttleworth@gosfieldtel.com#http://dlrgshuttleworth@gosfieldtel.com#shuttleworthupholstery@teksavvy.com,5199804474,5199804474,,6335 TAYLOR AVE,,,,,0,1
+res_partner_13866,SIKA CORPORATION ,Contact,MADISON HEIGHTS,Company,base.us,advanced.resins@us.sika.com,,,base.state_us_35,30800 STEPHENSON HIGHWAY,,48071,,,0,1
+res_partner_18185,Silver Fern Chemical,Contact,Pasadena,Company,base.us,daniel@silverfernchemical.com,,,base.state_us_44,13103 Bay Park Road,Suite B,77507,,,0,1
+res_partner_18242,SIRCO MACHINERY,Contact,Toronto,Company,base.ca,azelau@sircomachinery.com,416-255-1321,,base.state_ca_on,40 Jutland Road,,M8Z 2G9,,,0,1
+res_partner_108,SKY INDUSTRIAL,Contact,Windsor,Company,base.ca,,519-737-7004 ,,base.state_ca_on,1560 Moro Drive,,N9A 6J3,,,0,1
+res_partner_13552,Spark,Contact,Boisbriand,Company,base.ca,commande@spark-co.com,,,base.state_ca_qc,4900 Ambroise-Lafortune,Unit 9 ,J7H 1S6,,,0,1
+res_partner_13501,SRD,Contact,LONDON,Company,,Design@srdltd.ca,519 451 1232 EXT 103,,base.state_ca_on,105 Bessemer Road,Unit #5,N6E 1P9,,,0,1
+res_partner_14055,Sterling Fuels,Contact,Windsor,Company,base.ca,apageau@sterlingfuels.ca,5192534694,,base.state_ca_on,3665 Russell Street,,N9C 1E9,,,0,1
+res_partner_8009,STOCK,Contact,TECUMSEH,Company,,,,,,,,N9A 6J3,,,0,1
+res_partner_343,Sunbelt Rentals-,Contact,Oldcastle,Company,,bgross@liftservices.ca,519-737-9848,,base.state_ca_on,2000 North Talbot Rd,,N9G 0C1,,,0,1
+res_partner_18238,Telesonic Ultrasonics,Contact,Windsor,Company,base.ca,info.ca@telsonic.com,5199159900,,base.state_ca_on,3215 Jefferson Blvd,Suite 301,N8T 2W7,,,0,1
+res_partner_7870,TILBURY STEEL SERVICE CENTRE INC.,Contact,TILBURY,Company,,,5196820000,,,37 MILL STREET WEST,,N0P 2L0,,,0,1
+res_partner_8379,TIMBERWOLF FOREST PRODUCTS,Contact,MCGREGOR,Company,,SALES@TIMBERWOLFGROUP.COM,5197269653,,,7781 HOWARD AVE.,,N0R1J0,,OUR FREIGHT,0,1
+res_partner_13938,Top Line Material Handling,Contact,Louisville,Company,base.us,info@toplinemh.com,502-297-8686 ,,base.state_us_18,2600 Holloway Road,,40299 ,,,0,1
+res_partner_18355,TopSun,Contact,Changzhou,Company,base.cn,louise@topsunfoam.com,008618915897870,,base.state_cn_JS,No2-907# Dianya Plaza,Xinbei District,213022,,,0,1
+res_partner_7930,VANTAGE PLASTICS,Contact,STANDISH,Company,,megan.osier@vantageplastics.comDONOTSEND,9898461029,,,1415 WEST CEDAR,,48658,,,0,1
+res_partner_7931,VELCRO CANADA LIMITED,Contact,BRAMPTON,Company,,,9057911630,,,114 EAST DRIVE,,L6T 1C1,,,0,1
+res_partner_7962,WINDSOR FACTORY SUPPLY LIMITED,Contact,WINDSOR,Company,,MGOSSELIN@WFSLTD.COM,5193265767,,,730 E.C. ROW EAST,,N8Y 3J3,,,0,1
+res_partner_8415,WORLD WIDE FOAM LTD. ,Contact,ELKHART,Company,base.us,,5749688268,,base.state_us_15,1806 Conant Street,,46516,HTTP://WWW.WORLDWIDEFOAM.COM/,,0,1

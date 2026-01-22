@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="jobs_production_scheule_wizard_view_form" model="ir.ui.view">
+        <field name="name">jobs.production.schedule.wizard.form</field>
+        <field name="model">jobs.production.schedule.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Job Production Schedule">
+                This will export a XLS file for Production schedule of selected active jobs.
+                <!-- <group>
+                    <field name="copy_line_ids" nolabel="1" readonly="1" colspan="2">
+                        <tree>
+                            <field name="operation" string="OPERATION"/>
+                            <field name="customer" string="CUSTOMER" />
+                            <field name="pm" string="PM/SALES"/>
+                            <field name="part" string="PART"/>
+                            <field name="job_order_id" string="JOB#"/>
+                            <field name="hours" string="HRS"/>
+                            <field name="due_date" string="DUE DATE"/>
+                        </tree>
+                    </field>
+                </group> -->
+                <footer>
+                    <button string="Download" type="object" name="action_generate" class="btn fa fa-download text-suceess" data-hotkey="q"/>
+                    <button string="Cancel" special="cancel" data-hotkey="z" class="btn fa fa-times-circle text-danger"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_jobs_production_schedule_act_window" model="ir.actions.act_window">
+        <field name="name">Download Production Schedule</field>
+        <field name="res_model">jobs.production.schedule.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

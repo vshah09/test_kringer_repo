@@ -1,0 +1,5 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_job_costing,access_job_costing,model_job_costing,base.group_erp_manager,1,1,1,1
+access_job_cost_lines,access_job_cost_lines,model_job_cost_lines,base.group_erp_manager,1,1,1,1
+access_job_costing_simulator_wizard,access_job_costing_simulator_wizard,model_job_costing_simulator_wizard,base.group_erp_manager,1,1,1,1
+access_job_costing_simulator_releaselines_wizard,access_job_costing_simulator_releaselines_wizard,model_job_costing_simulator_releaselines_wizard,base.group_erp_manager,1,1,1,1

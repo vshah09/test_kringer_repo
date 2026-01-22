@@ -1,0 +1,27 @@
+<odoo>
+    <record id="stock_account.stock_valuation_layer_action" model="ir.actions.act_window">
+        <field name="domain">[('product_id.type', '=', 'product'), ('product_id.active', '=', True),('product_id.categ_id.name', '=', 'Raw Material')]</field>
+        <field name="context">{"group_by": "product_id" }</field>
+    </record>
+
+    <record id="stock_valuation_layer_tree" model="ir.ui.view">
+            <field name="name">stock.valuation.layer.tree</field>
+            <field name="model">stock.valuation.layer</field>
+            <field name="inherit_id" ref="stock_account.stock_valuation_layer_tree"/>
+            <field name="arch" type="xml">
+              
+                 <xpath expr="//field[@name='quantity']" position="after">
+                        <field name="unit_cost_kr" string="Unit Cost" optional="show" widget='monetary'/>
+                        <field name="total_cost_kr"  optional="show" widget='monetary' options="{'currency_field': 'company_currency_id'}" sum="Total"/>
+                    </xpath>
+                    
+                 <xpath expr="//field[@name='value']" position="attributes">
+                  <attribute name="optional">hide</attribute>
+                     
+                    
+                    </xpath>
+                
+            </field>
+        </record>
+   
+</odoo>

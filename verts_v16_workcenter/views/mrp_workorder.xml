@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="mrp_production_workorder_tree_view_ip" model="ir.ui.view">
+        <field name="name">mrp.production.workorder.tree.view</field>
+        <field name="model">mrp.workorder</field>
+        <field name="inherit_id" ref="mrp.mrp_production_workorder_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="employee_hours" optional="hide"/>
+                <field name="planned_hours" optional="hide"/>
+                <field name="total_hours" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

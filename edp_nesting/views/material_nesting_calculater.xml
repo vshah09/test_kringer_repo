@@ -1,0 +1,231 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+
+
+
+    <record id="view_form_material_nesting_result" model="ir.ui.view">
+        <field name="name">material.nesting.result.form</field>
+        <field name="model">material.nesting.result</field>
+        <field name="arch" type="xml">
+            <form string="Nesting Result Details">
+                <sheet>
+
+                    <div class="row">
+                        <div class="col-4">
+                            <div>
+                                <label for="bar_number" class="o_field_label">Total Bar</label>
+                                <field name="bar_number" string="Total Bar :"/>
+                            </div>
+                        </div>
+                        <div class="col-3 text-right">
+                            <div>
+                                <label for="total_scrap" class="o_field_label"> Scrap/bar (Inches)</label>
+                                <field name="total_scrap" string="Scrap/bar (Inches) :"/>
+                            </div>
+                        </div>
+
+                        <div class="col-3 text-right">
+                            <div>
+                                <label for="whole_scrap" class="o_field_label">Total Scrap (Inches)</label>
+                                <field name="whole_scrap" string="Total Scrap (Inches) :"/>
+                            </div>
+                        </div>
+                    </div>
+
+                   
+                    <div>
+                        <field name="cut_ids" readonly="1">
+                            <list editable="bottom">
+                                <field name="cut_name" string="Detail Name"/>
+                                <field name="cut_length" string="Length (inches)" sum="Total Length: "/>
+                                <field name="quantity" string="Quantity"/>
+                            </list>
+                        </field>
+                    </div>
+                    <div>
+                        <field name="bar_visualization" widget="html" readonly="1"/>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!-- Form View for Material Nesting Calculator -->
+    <record id="view_form_material_nesting_calculator" model="ir.ui.view">
+        <field name="name">material.nesting.calculator.form</field>
+        <field name="model">material.nesting.calculator</field>
+        <field name="arch" type="xml">
+            <form string="Material Nesting Calculator">
+                <sheet>
+                    <group>
+                        
+                            <group col="2">
+                                <field name="name"/>
+                                <field name="stock_length"/>
+                                <field name="result_ids" invisible="1"/>
+                            </group>
+                            <group col="2">
+                                <field name="total_quantity"/>
+                                <field name="scrap_allowance"/>
+                            </group>
+                            <group col="4">
+                            <group>
+                                <button name="action_calculate_nesting_2" type="object" string="Calculate (ESSEX)" class="btn-primary btn-block"/>
+                            </group>
+                            <group>
+                                <button name="action_calculate_nesting" type="object" string="Calculate (ADVANCED)" class="btn-primary btn-block"/>
+                             </group> 
+
+                            <group>
+                                <button name="action_calculate_grouped_nesting" type="object" string="Calculate (Length Nesting)" class="btn-primary btn-block"/>
+                            </group>                          
+                             <group>
+                                <button name="generate_sectioned_excel" type="object" string="Export to Excel" class="btn-primary btn-block" invisible="not result_ids or not result_ids"/>
+                                 </group>
+                        </group>
+
+                       
+                        <notebook>
+
+                        <page string="Results" invisible="not result_ids or not result_ids">
+                        
+                                  <div style="text-align: center; margin: 10px 0; font-weight: bold; background-color: #D3D3D3; padding: 2px; border-radius: 5px; border: 1px solid #ccc;">
+                    <field name="result_string" readonly="1" nolabel="1"/>
+                </div>
+                               
+                           
+
+                            <group>
+                            
+
+                            <group>
+                                <field name="total_bar_quantity" string="  Total Bar Quantity" readonly="1"/>
+                               
+                            </group>
+
+                            <group>
+
+                             <field name="total_scrap_quantity" string="Total Scrap(Inches)" readonly="1"/>
+                                
+                            </group>
+
+                             
+                              </group>
+
+                              <field name="result_ids" class="custom_result_ids" readonly="1">
+                               <kanban>
+                                <templates>
+                                    <t t-name="kanban-box">
+                                        <div class="oe_kanban_global_click" style="width: 100%; display: block;">
+                                            
+                                            <!-- Parent container for the top-left and top-right content -->
+                                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0;">
+                                                
+                                                <!-- Top-left corner content -->
+                                                <div style="display: flex; align-items: center; font-size: 22px; color: #555;">
+                                                    <i class="fa fa-list" style="color: #875A7B; font-size: 22px; margin-right: 5px;"/>
+                                                    <span style="font-weight: bold; font-size: 22px;">
+                                                        <field name="bar_number"/>
+                                                    </span>
+                                                </div>
+
+                                                <div style="display: flex; flex-direction: column; font-size: 13px; color:rgb(218, 20, 20); text-align: right;">
+                                                    <div>
+                                                        <strong>Scrap/bar: </strong>
+                                                        <span><field name="total_scrap"/></span>
+                                                    </div>
+                                                    <div>
+                                                        <strong>Total Scrap: </strong>
+                                                        <span><field name="whole_scrap"/></span>
+                                                    </div>
+                                                </div>
+                                                
+                                            </div>
+
+                                            <!-- Cut List and Visualization -->
+                                            <div class="row mb4">
+                                                <field name="cut_list_2" widget="html"/>
+                                                <field name="bar_visualization" widget="html" readonly="1" style="margin-top: 15px;"/>
+                                            </div>
+
+                                        </div>
+                                    </t>
+                                </templates>
+                            </kanban>
+
+                        </field>
+<!-- 
+                              <field name="result_ids" readonly="1" />
+                              <kanban widget="kanban"/> -->
+
+
+                                <!-- <field name="result_ids"  style="text-align:left;" >
+
+                                
+                                    <list nolabel="1" >
+                                        <field name="bar_number" string="Bar Quantity"   width="150" style="text-align:left;"/>
+                                        <field name="cut_list" string="Detail List" widget="html"  width="300"/>
+                                        <field name="total_scrap" string="Total Scrap (inches)"/>
+                                    </list>
+                                </field> -->
+
+                               
+
+
+                                
+                            </page>
+                            <!-- Section to input required cut lengths -->
+                            <page string="Required Lengths">
+                                <field name="cut_length_ids">
+                                    <list editable="bottom">
+                                        <field name="detail_name" string="Detail" width="200"/>
+                                        <field name="length" string="BOM Length" width="150"/>
+                                        <field name="unit_quantity" string="Unit Quantity" width="150" sum="1"/>
+                                        <field name="total_quantity" string="Total Quantity" width="150" sum="1"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <!-- Section to display output -->
+                            <!-- <page string="Result2">
+                                <field name="result_dhara"/>
+                            </page> -->
+                        </notebook>
+                    </group>
+                </sheet>
+                <footer>
+                   
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View for Material Nesting Calculator -->
+    <record id="view_tree_material_nesting_calculator" model="ir.ui.view">
+        <field name="name">material.nesting.calculator.tree</field>
+        <field name="model">material.nesting.calculator</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="stock_length"/>
+                <field name="total_quantity"/>
+                <field name="scrap_allowance"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Action for Material Nesting Calculator -->
+    <record id="action_material_nesting_calculator" model="ir.actions.act_window">
+        <field name="name">Material Nesting Calculator</field>
+        <field name="res_model">material.nesting.calculator</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p>
+                Use this tool to optimize the cutting of materials and minimize scrap.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu Items -->
+    <menuitem id="menu_material_nesting_root" name="Material Nesting" sequence="1" web_icon="edp_nesting,static/description/icon.png"/>
+    <menuitem id="menu_material_nesting_calculator" name="Nesting Calculator" parent="menu_material_nesting_root" action="action_material_nesting_calculator"/>
+</odoo>

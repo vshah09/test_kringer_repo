@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_mrp_sub_assembly" model="ir.cron">
+        <field name="name">Sub Assembly Delete</field>
+        <field name="model_id" ref="essex_weld_bom.model_mrp_sub_assembly"/>
+        <field name="state">code</field>
+        <field name="code">model.delete_extra_sub_assemblies()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="numbercall">-1</field>
+    </record>
+</odoo>

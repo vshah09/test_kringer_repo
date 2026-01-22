@@ -1,0 +1,33 @@
+id,name,hit_time,no_hits,no_men,setup_time,short_name,hit_time_unit,run_time_unit,setup_time_unit,mrp_workcenter_id/id
+prep_operation_1,ASSEMBLY,1,1,1,10,AS,Minutes,Minutes,Minutes,kringer_master_data.mrp_workcenter_16
+prep_operation_2,BREAK PRESS,0.5,1,1,30,BP,Minutes,Minutes,Minutes,kringer_master_data.mrp_workcenter_3
+prep_operation_3,CHOP SAW CUT,0.4,1,1,10,CSC,Minutes,Minutes,Minutes,kringer_master_data.mrp_workcenter_13
+prep_operation_4,CLINCHING,0.25,1,1,20,C,Minutes,Minutes,Minutes,kringer_master_data.mrp_workcenter_9
+prep_operation_5,"DADO OVER 48""",2.3,1,1,10,DO,Minutes,Minutes,Minutes,kringer_master_data.mrp_workcenter_13
+prep_operation_6,"DADO UNDER 48""",1.15,1,1,10,DU,Minutes,Minutes,Minutes,kringer_master_data.mrp_workcenter_13
+prep_operation_7,DEBURR,1,1,1,10,DB,Minutes,Minutes,Minutes,verts_v16_kringer_order.workcenetr_prep_operation
+prep_operation_8,DRILL,0.4,1,1,10,D,Minutes,Minutes,Minutes,kringer_master_data.mrp_workcenter_15
+prep_operation_9,Die Cutter,2,1,1,15,DC,Minutes,Minutes,Minutes,kringer_master_data.mrp_workcenter_10
+prep_operation_10,EMPLOYEE TRAINING,0,1,1,0,ET,Minutes,Minutes,Minutes,verts_v16_kringer_order.workcenetr_prep_operation
+prep_operation_11,FOAM CUTTER,1,1,1,30,FC,Minutes,Minutes,Minutes,verts_v16_kringer_order.workcenetr_prep_operation
+prep_operation_12,FOAM SECONDARY OPS,1,1,1,30,FS,Minutes,Minutes,Minutes,verts_v16_kringer_order.workcenetr_prep_operation
+prep_operation_13,GASKA TAPE,0.5,1,1,10,GT,Minutes,Minutes,Minutes,verts_v16_kringer_order.workcenetr_prep_operation
+prep_operation_14,GLUEING,1,1,1,10,G,Minutes,Minutes,Minutes,verts_v16_kringer_order.workcenetr_prep_operation
+prep_operation_15,GRINDER,1,1,1,30,GR,Minutes,Minutes,Minutes,verts_v16_kringer_order.workcenetr_prep_operation
+prep_operation_16,MOLD BUILD,240,1,1,20,MB,Minutes,Minutes,Minutes,verts_v16_kringer_order.workcenetr_prep_operation
+prep_operation_17,NC BEND,0.1,1,1,30,BC,Minutes,Minutes,Minutes,kringer_master_data.mrp_workcenter_8
+prep_operation_18,NC CLINCH,0.1,1,1,30,NCC,Minutes,Minutes,Minutes,kringer_master_data.mrp_workcenter_8
+prep_operation_19," OTHER",0.1,1,1,30,O,Minutes,Minutes,Minutes,verts_v16_kringer_order.workcenetr_prep_operation
+prep_operation_20,POLY SPRAY,0,1,1,90,PS,Minutes,Minutes,Minutes,kringer_master_data.mrp_workcenter_6
+prep_operation_21,PRESS,1,1,1,30,P,Minutes,Minutes,Minutes,verts_v16_kringer_order.workcenetr_prep_operation
+prep_operation_22,"QUANTUM TAPE CUT UNDER 60""",0.5,1,1,10,QTCU60,Minutes,Minutes,Minutes,verts_v16_kringer_order.workcenetr_prep_operation
+prep_operation_23,"QUANTUM TAPE CUT OVER 60""",2,1,1,10,QTCO60,Minutes,Minutes,Minutes,verts_v16_kringer_order.workcenetr_prep_operation
+prep_operation_24,Research and Design,1,1,1,0,RD,Minutes,Minutes,Minutes,verts_v16_kringer_order.workcenetr_prep_operation
+prep_operation_25,SAW CUT,1.25,1,1,10,SC,Minutes,Minutes,Minutes,kringer_master_data.mrp_workcenter_13
+prep_operation_26,"T-SLOT UNDER 48""",1.15,1,1,10,TU,Minutes,Minutes,Minutes,kringer_master_data.mrp_workcenter_13
+prep_operation_27,"T-SLOT OVER 48""",2.3,1,1,10,TO,Minutes,Minutes,Minutes,kringer_master_data.mrp_workcenter_13
+prep_operation_28,ULTRASONIC WELD,0.4,1,1,20,USW,Minutes,Minutes,Minutes,verts_v16_kringer_order.workcenetr_prep_operation
+prep_operation_29,URETHANE,0.04,1,1,60,UR,Minutes,Minutes,Minutes,kringer_master_data.mrp_workcenter_4
+prep_operation_30,VELCRO CUT (OVER 100 PCS),0.4,1,1,10,VO,Minutes,Minutes,Minutes,kringer_master_data.mrp_workcenter_2
+prep_operation_31,VELCRO CUT (UNDER 100 PCS),0.58,1,1,10,VU,Minutes,Minutes,Minutes,kringer_master_data.mrp_workcenter_2
+prep_operation_32,WATER JET,1,1,1,20,WJ,Minutes,Minutes,Minutes,kringer_master_data.mrp_workcenter_1

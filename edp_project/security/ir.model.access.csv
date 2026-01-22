@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_all_task_assignee_wizard,All Task Assignee Wizard Access,edp_project.model_all_task_assignee_wizard,base.group_user,1,1,1,1
+access_all_task_assignee_wizard_lines,All Task Assignee Wizard Access,edp_project.model_all_task_assignee_wizard_lines,base.group_user,1,1,1,1

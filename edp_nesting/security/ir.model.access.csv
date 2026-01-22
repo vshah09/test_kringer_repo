@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_material_nesting_calculator,Material Nesting Calculator,model_material_nesting_calculator,,1,1,1,1
+access_material_nesting_line,Cut Length Line,model_material_nesting_line,,1,1,1,1
+access_material_nesting_result,Nesting Results,model_material_nesting_result,,1,1,1,1
+access_material_nesting_bar_result,Nesting Results bar,model_material_nesting_bar_result,,1,1,1,1
+

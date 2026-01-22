@@ -1,0 +1,164 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+
+        <!-- <record id="purchase_order_form_inheritd2" model="ir.ui.view">
+            <field name="name">purchase.order.form.inherit2</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+                <field name="job_order_id" position="after">
+                    <field name="job_order_ids" widget="many2many_tags" readonly="1" attrs="{'invisible': [('state', '!=', 'purchase')]}"/>
+                </field>
+                <xpath expr="//field[@name='job_order_id']" position="attributes">
+                    <attribute name="attrs">{'invisible': '1'}</attribute>
+                </xpath>
+            </field>
+        </record> -->
+        <record id="purchase_order_form_inherit_quantity_allocation" model="ir.ui.view">
+            <field name="name">purchase.order.line.tree.quantity.allocation</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+                <field name="job_order_id" position="after">
+                    <field name="job_order_ids" widget="many2many_tags" readonly="1"/>
+                </field>
+                <xpath expr="//field[@name='job_order_id']" position="attributes">
+                    <!--TODO: Result from 'attrs' -> 'invisible' conversion without also overriding 'states' attribute
+                         Check if this field tag contained a states attribute in any of the parent views, in which case it should be combined into this 'invisible' attribute
+                         (If any states attributes existed in parent views, they'll also be marked with a TODO)-->
+                    <attribute name="invisible">1</attribute>
+                    <!--TODO: Result from converting 'attrs' attribute override without options for ['required', 'readonly', 'column_invisible'] to separate attributes
+                         Remove redundant empty tags below for any of those attributes that are not present in the field tag in any of the parent views
+                         If someone later adds one of these attributes in the parent views, they would likely be unaware it's still overridden in this view, resulting in unexpected behaviour, which should be avoided-->
+                    <attribute name="required"/>
+                    <attribute name="readonly"/>
+                    <attribute name="column_invisible"/>
+                </xpath>
+                <xpath expr="//field[@name='order_line']" position="attributes">
+                    <attribute name="widget">one2many</attribute>
+                </xpath>
+                
+                <!-- This adds a button in existing tree to add import details -->
+                <!-- <xpath expr="//control" position="inside">
+                    <button name="action_add_import_details" class="btn-link" type="object" string="Add Import Details" context="{'active_id': parent.id}"/>
+                </xpath> -->
+                <xpath expr="//notebook//page[position()=1]//list//field[@name='price_unit']" position="before">
+                    <button name="open_quantity_allocation" title="Open Job Quantity Allocation Wizard" type="object" class="fa fa-external-link btn btn-secondary"/> attrs="{'invisible': [('state', 'in', ('draft','sent'))]}"/&gt;
+                </xpath>
+                <!-- <xpath expr="//field[@name='order_line']" position="attributes">
+                    <attribute name="attrs">{'readonly': [('state', 'in', ['purchase','done','cancel'])]}</attribute>
+                </xpath> -->
+                <xpath expr="//notebook//page[position()=1]//list//field[@name='qty_invoiced']" position="after">
+                    <field name="state" column_invisible="True"/>
+                    <field name="detail_no" optional="hide"/>
+                    <field name="copied_from_bom" optional="hide"/>
+                    <field name="product_length" optional="hide"/>
+                    <field name="product_width" optional="hide"/> 
+                    <field name="not_allocated_qtys" optinal="hide"/>
+                </xpath>
+                <xpath expr="//notebook//page[position()=1]//list//field[@name='taxes_id']" position="attributes">
+                    <attribute name="optional">hide</attribute>
+                </xpath>
+                <xpath expr="//notebook//page[position()=1]//list//field[@name='price_unit']" position="after">
+                    <field name="warning_msg" nolabel="1" widget="stock_rescheduling_popover" invisible="not warning_msg"/>
+                    <!-- <button string="" name="update_price_list" type="object" class="oe_highlight" icon="fa-money"
+                        confirm="Are you sure you want to update the pricelist ?"/> -->
+                </xpath>
+                <!-- <xpath expr="//notebook//page[position()=1]//tree//field[@name='price_subtotal']" position="after">
+                    <button string="" name="open_revision_form" type="object" icon="fa-wrench" 
+                        context="{'original_price':price_unit,'original_qty':product_qty}"
+                        attrs="{'invisible': [ ('state', 'not in', ['purchase','done','cancel'])]}"
+                    />
+                </xpath> -->
+                <xpath expr="//form[1]/sheet[1]/notebook[1]" position="inside">
+                    <page string="Revision Log" name="revision_log" invisible="state not in ['purchase', 'done', 'cancel']">
+                        <field name="purchase_revision_ids">
+                            <list string="Revision Log" edit="0" create="0" delete="0" readonly="1">
+                                <field name="revision_description"/>
+                                <field name="purchase_order_id" column_invisible="True"/>
+                                <field name="purchase_order_line_id" column_invisible="True"/>
+                                <field name="product_id"/>
+                                <field name="date"/>
+                                <field name="user_id" widget="many2one_avatar_user"/>
+                            </list>
+                            <form string="Revision Log" edit="0" create="0">
+                                <sheet>
+                                    <group name="info" string="Revision Information">
+                                        <field name="revision_description" readonly="1"/>
+                                        <field name="purchase_order_id" invisible="1"/>
+                                        <field name="purchase_order_line_id" invisible="1"/>
+                                        <field name="product_id"/>
+                                    </group>
+                                    <group name="date_and_user" string="Date &amp; User">
+                                        <field name="date" readonly="1"/>
+                                        <field name="user_id" readonly="1" widget="many2one_avatar_user"/>
+                                    </group>
+                                </sheet>
+                            </form>
+                        </field>
+                    </page>
+                    
+                    
+                </xpath>
+            </field>
+        </record>
+
+    <record id="purchase_order_line_form3" model="ir.ui.view">
+            <field name="name">purchase.order.line.form3</field>
+            <field name="model">purchase.order.line</field>
+            <field name="arch" type="xml">
+                <form string="Purchase Order Line Quantity Allocation">
+                    <sheet>
+                        <separator string="Product Information"/>
+                        <group name="Product Information">
+                            <field name="product_id" context="{'default_product_id': product_id}" readonly="1"/>
+                            <field name="product_qty" default="product_qty" readonly="1"/>
+                            <field name="price_unit"/>
+                        </group>
+                        <separator string="Quantity Allocation"/>
+                        <field name="purchase_quantity_allocation_ids">
+                            <list editable="bottom">
+                                <field name="job_order_id" options="{'no_create': True}"/>
+                                <field name="release_order_id" options="{'no_create': True}" domain="[('job_order_id', '=', job_order_id), ('state', 'not in', ['draft', 'engineering'])]"/>
+                                <field name="purchase_order_line_id" column_invisible="True" context="{'purchase_order_line_id':purchase_order_line_id}"/>
+                                <field name="release_qty"/>
+                                <field name="work_order_report_id" domain="[('release_order_id', '=', release_order_id)]" string="Detail No" options="{'no_create': True}"/>
+                                <!-- <field name="detail_no"/> -->
+                                <field name="total_qty"/> 
+                                <field name="purchase_qty" sum="Total Purchase Qty" decoration-danger="(purchase_qty &gt; total_qty)"/>
+                                <field name="unit_cost" column_invisible="True" context="{'unit_cost':unit_cost}"/>
+                                <field name="total_cost" sum="Cost"/>
+                                <control>
+                                    <create string="Add a line"/>
+                                        <button name="action_add_import_details" class="btn-link" type="object" string="Add import details" context="{'active_id': parent.id}"/>
+                                    </control>
+                            </list>
+                            <!-- <form>
+                                <field name="purchase_qty" readonly="1" widget="float_time" placeholder="Total Purchase Qty" class="oe_bold"/>
+                            </form> -->
+                        </field>
+                    </sheet>
+                </form>
+            </field>
+    </record>
+    <record id="purchase_order_line_form_revision" model="ir.ui.view">
+        <field name="name">purchase.order.line.revision</field>
+        <field name="model">purchase.order.line</field>
+        <field name="arch" type="xml">
+            <form string="Purchase Order Line Revision">
+                <sheet>
+                    <group name="product" string="Product">
+                        <field name="product_id" context="{'default_product_id': product_id}" readonly="1"/>
+                        <field name="product_qty"/>
+                        <field name="price_unit"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Apply Revision" class="btn btn-primary" type="object" name="action_revision_log"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    
+</odoo>

@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="view_all_task_assignee_wizard_form" model="ir.ui.view">
+        <field name="name">all.task.assignee.wizard.form</field>
+        <field name="model">all.task.assignee.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Assignee Names">
+                <header>
+                        <field name="state" invisible="1"/>
+                        <button name="open_task" string="Re-Open Task" type="object" class="btn-secondary" invisible="state == 'open'" groups="base_user_role.group_hr,base_user_role.group_plan_supervisor" icon="fa-folder-open"/>
+                        <button name="close_task" string="Close Task" type="object" class="btn-danger" invisible="state == 'closed'" icon="fa-times-circle-o"/>         
+                        <field name="state" widget="statusbar"/>
+                </header>
+                
+                <sheet>
+                    <widget name="web_ribbon" bg_color="bg-success" title="Completed" invisible="state != 'closed'"/>
+                    <div class="oe_title pe-0">
+                        <h1 class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <!-- <field name="priority" widget="priority" class="me-3"/> -->
+                                <!-- <field name="name"/> -->
+                                <field name="task_id" class="o_task_name text-truncate w-200 w-md-150 pe-2" readonly="1"/>
+                            </div>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="project_id" readonly="1"/>
+                    </group>
+                    <separator string="Assigned Employees"/>
+                    <field name="copy_line_ids">
+                        <list editable="bottom" create="0" edit="1" delete="false">
+ 
+                            <field name="user_id" widget="many2one_avatar_employee"/>
+                            <field name="state" column_invisible="True"/>
+                            <field name="timer_id" column_invisible="True"/>    
+                            <field name="parent_state" column_invisible="True"/>    
+                            
+                            <button class="btn-secondary" name="action_timer_start" type="object" string="Start" data-hotkey="z" title="Start timer" invisible="parent_state == 'closed' or state != 'stopped'" icon="fa-clock-o"/>
+                            
+                            <button class="btn-primary" name="action_timer_stop" type="object" string="Stop" data-hotkey="z" title="Stop timer" invisible="state not in ['started', 'paused']" icon="fa-clock-o"/>
+                            
+                            <button class="btn-secondary" name="action_timer_resume" type="object" string="Resume" data-hotkey="w" title="Resume timer" invisible="state != 'paused'"/>
+                            
+                                <button class="btn-secondary" name="action_timer_pause" type="object" string="Pause" data-hotkey="z" title="Pause timer" invisible="state in ['paused', 'stopped']"/>
+
+                            <field name="timer_pause" column_invisible="True"/>
+                            <field name="timer_start" string="Timer" widget="timer_start_field" class="text-secondary d-flex align-items-center me-auto h2 ms-2 ms-sm-0 fw-bold" invisible="state == 'stopped'"/>
+                        
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

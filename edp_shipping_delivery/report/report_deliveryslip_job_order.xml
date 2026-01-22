@@ -1,0 +1,402 @@
+<odoo>
+    <template id="report_delivery_document_job_order" inherit_id="stock.report_delivery_document">
+        <!-- Override the <td> blocks with <span> elements -->
+            <xpath expr="//div[@class='page']" position="before">
+                <t t-set="colclass" t-value="('col-sm-5' if report_type == 'html' else 'col-7') + ' ms-auto'"/>
+                <t t-set="shipper_block" >
+                    <div class="col-6" >
+                        <div t-att-class="colclass" class="mt-10">
+                            <h2>
+                                <strong t-if="o.picking_type_code == 'outgoing'">Shipper #:</strong>
+                                <span t-if="o.picking_type_code == 'outgoing'" t-esc="o.shipping_sequence"/>
+                                <!-- <span t-if="o.picking_type_code != 'outgoing'" t-field="o.name"/> -->
+                            </h2>
+                        </div>
+                        
+                    </div>    
+                </t>
+            </xpath>
+        <xpath expr="//t[@t-call='web.external_layout']" position="attributes">
+            <attribute name="t-call">edp_shipping_delivery.external_layout_inherited</attribute>
+        </xpath>
+        <xpath expr="//div[@name='vendor_address']" position="replace">
+            <t t-set="partner" t-value="o.partner_id or o.purchase_id.partner_id"/>
+            <div name="vendor_address" t-if="o.picking_type_id.code == 'incoming' and partner">
+                <strong>Vendor Address</strong>
+                <address>
+                    <t t-if="partner.name"><div><t t-esc="partner.name"/></div></t>
+                    <t t-if="partner.street"><div><t t-esc="partner.street"/></div></t>
+                    <t t-if="partner.street2"><div><t t-esc="partner.street2"/></div></t>
+                    <t t-if="partner.city or partner.state_id or partner.zip">
+                        <div>
+                            <t t-esc="partner.city"/>
+                            <t t-if="partner.city and partner.state_id">, </t>
+                            <t t-esc="partner.state_id.name"/>
+                            <t t-if="(partner.city or partner.state_id) and partner.zip"> </t>
+                            <t t-esc="partner.zip"/>
+                        </div>
+                    </t>
+                    <t t-if="partner.country_id"><div><t t-esc="partner.country_id.name"/></div></t>
+                    <t t-if="partner.phone"><div> <t t-esc="partner.phone"/></div></t>
+                    <t t-if="partner.email"><div><t t-esc="partner.email"/></div></t>
+                </address>
+            </div>
+    </xpath>
+        <xpath expr="//div[@class='page']//h2" position="replace">
+            <h2>
+                <!-- <strong t-if="o.picking_type_code == 'outgoing'">Shipper #:</strong>
+                <span t-if="o.picking_type_code == 'outgoing'" t-esc="o.name.split('/')[2]"/> -->
+                <span t-if="o.picking_type_code != 'outgoing'" t-field="o.name"/>
+            </h2>
+        </xpath>
+        <!-- Added condition to hide the sale order information -->
+        <xpath expr="//div[@name='div_origin']" position="attributes">
+            <attribute name="t-if">o.origin and o.picking_type_id.code != 'outgoing'</attribute>
+        </xpath>
+        <xpath expr="//div[@name='div_sched_date']" position="attributes">
+            <attribute name="t-if">0</attribute>
+        </xpath>
+        <xpath expr="//div[@name='partner_header']" position="replace">
+            <!-- <div t-if="o.bill_to" name="partner_header">
+                <div t-field="o.bill_to"
+                     t-options='{"widget": "contact", "fields": ["address", "name", "phone", "vat"], "no_marker": True, "phone_icons": True}'/>
+            </div> -->
+            <t t-if="o.picking_type_id.code=='outgoing'">
+                <div t-if="o.bill_to" name="partner_header">
+                    <div t-field="o.bill_to"
+                         t-options='{"widget": "contact", "fields": ["address", "name", "phone", "vat"], "no_marker": True, "phone_icons": True}'/>
+                </div>
+            </t>
+            <!-- (MIG18) need to fix for Kringer migration to 18 -->
+            <!-- <t t-else="">
+                <div t-if="partner" name="partner_header">
+                    <div t-field="partner.commercial_partner_id"
+                         t-options='{"widget": "contact", "fields": ["address", "name", "phone", "vat"], "no_marker": True, "phone_icons": True}'/>
+                </div>
+            </t> -->
+        </xpath>
+
+        <xpath expr="//div[@t-field='o.date_done']" position="attributes">
+            <attribute name="t-options">{'format': 'long', 'date_only': 'true'}</attribute>
+        </xpath>
+        <xpath expr="//div[@t-field='o.scheduled_date']" position="attributes">
+            <attribute name="t-options">{'format': 'long', 'date_only': 'true'}</attribute>
+        </xpath>
+
+        <!-- <xpath expr="//div[@name='div_origin']" position="after">
+            <div t-if="o.picking_type_code == 'outgoing'" class="col-auto" name="div_sale_id">
+                <strong>Job:</strong> 
+                <p t-field="o.sale_id.job_order_id"/>
+            </div>
+            <div t-if="o.picking_type_code == 'outgoing'" class="col-auto" name="div_engineer_id">
+                <strong>Engineer:</strong> 
+                <p t-field="o.sale_id.engineer_id.name"/>
+            </div>
+            <div t-if="o.picking_type_code == 'outgoing'" class="col-auto" name="div_rack_code">
+                <strong>Rack Code:</strong> 
+                <p t-field="o.sale_id.rack_code"/>
+            </div>
+        </xpath> -->
+
+
+
+        <xpath expr="//div[@id='informations']" position="inside">
+            <t t-if="o.picking_type_code == 'outgoing'">
+                <table class="table table-sm mt-3 text-center" 
+                    style="width:100%; border:1px solid black; border-collapse: collapse;">
+                    <thead style="background-color:#f0f0f0; font-weight:bold; border-bottom:1px solid black;">
+                        <tr style = 'background-color: lightgray;'>
+                            <th class="text-center" style="border:1px solid black;">Job</th>
+                            <th class="text-center" style="border:1px solid black;">Engineer</th>
+                            <th class="text-center" style="border:1px solid black;">Rack Code</th>
+                            <th class="text-center" style="border:1px solid black;">Shipping Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="border:1px solid black;"><span t-field="o.sale_id.job_order_id"/></td>
+                            <td style="border:1px solid black;"><span t-field="o.sale_id.engineer_id.name"/></td>
+                            <td style="border:1px solid black;"><span t-field="o.sale_id.rack_code"/></td>
+                            <td style="border:1px solid black;">
+                                <span t-if="o.state == 'done'" t-field="o.date_done"/>
+                                <span t-else="" t-field="o.scheduled_date"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </t>
+        </xpath>
+
+
+
+
+
+        <!-- <xpath expr="//div[@class='page']//div[1]" position="after">
+            <div t-if="o.picking_type_code == 'outgoing'" class="col-auto" name="div_rack_description">
+                <strong>Rack Description:</strong> 
+                <p t-field="o.sale_id.rack_description"/>
+            </div>
+        </xpath> -->
+        <!-- <xpath expr="//th[@name='th_sm_ordered']" position="before">
+            <th t-if="o.picking_type_code == 'outgoing'" name="th_release_order"><strong>Release</strong></th>
+        </xpath>
+
+        <xpath expr="//tbody//tr//td[1]" position="after">
+            <td t-if="o.picking_type_code == 'outgoing'">
+                <span t-esc="move.get_release_order_allocation_ids()"/>
+                <span> Release 1 </span>
+            </td>
+        </xpath> -->
+        <xpath expr="//table[@name='stock_move_table']" position="attributes">
+            <!-- Rewriting the same code with condition  -->
+            <attribute name="t-if">o.state!='done' and o.picking_type_id.code != 'outgoing'</attribute>
+        </xpath>
+        <xpath expr="//table[@name='stock_move_line_table']" position="attributes">
+            <!-- Rewriting the same code with condition  -->
+            <attribute name="t-if">o.move_line_ids and o.state=='done' and o.picking_type_id.code != 'outgoing'</attribute>
+        </xpath>
+ 
+        <xpath expr="//div[@t-if='not (o.backorder_ids and backorders)']" position="attributes">
+            <attribute name="t-if">o.backorder_ids and backorders and o.picking_type_id.code != 'outgoing'</attribute>
+        </xpath>
+        <xpath expr="//table[@name='stock_move_table']" position="after">
+            <table class="table table-sm" t-if=" o.picking_type_code == 'outgoing' and o.picking_type_id.id != env.ref('edp_shipping_delivery.non_billable_shipping').id " name="stock_move_table_2">
+                <thead>
+                    <tr style = 'background-color: lightgray;'>
+                        <th style = 'border: black 1px solid;padding: 3px' name="th_sm_release_order"><strong>Release Order</strong></th>
+                        <!-- <th style = 'border: black 1px solid;padding: 3px' name="th_sm_product"><strong>Product</strong></th> -->
+                        <th style = 'border: black 1px solid;padding: 3px' name="th_sm_ordered"><strong>Qty</strong></th>
+                        <th style = 'border: black 1px solid;padding: 3px' name="th_sm_balance"><strong>Bal</strong></th>
+                        <th style = 'border: black 1px solid;padding: 3px' name="th_sm_buyer_number"><strong>Buyer Number</strong></th>
+                        <th style = 'border: black 1px solid;padding: 3px' name="th_sm_po"><strong>PO#</strong></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- <t t-set="lines" t-value="o.move_ids.filtered(lambda x: x.quantity > 0)"/>  -->
+                    <t t-set="lines" t-value="o.move_ids.filtered(lambda x: x.quantity >0)"/> 
+                        <tr t-foreach="lines" t-as="move">
+                            <tr t-foreach="move.release_order_allocation_ids" t-as="move_line">
+                              <t t-if="move_line.delivered_qty > 0">
+                                <td style = 'border: black 1px solid;padding: 3px'>
+                                    <span t-field="move_line.release_order_id.display_name"/>
+                                </td>
+                                <!-- <td style = 'border: black 1px solid;padding: 3px'>
+                                    <span t-field="move.product_id"/>
+                                    <p t-if="move.description_picking != move.product_id.name and move.description_picking != move.product_id.display_name">
+                                        <span t-field="move.description_picking"/>
+                                    </p>
+                                </td> -->
+                                <td style = 'border: black 1px solid;padding: 3px'>
+                                    <span t-field="move_line.delivered_qty"/>
+                                </td>
+                                <td style = 'border: black 1px solid;padding: 3px'>
+                                     <span t-esc="move_line.undelivered_qty - move_line.delivered_qty"/>
+                                </td>
+                                <td style = 'border: black 1px solid;padding: 3px'>
+                                    <span t-field="move_line.release_order_id.buyers_no"/>
+                                </td>
+                                <td style = 'border: black 1px solid;padding: 3px'>
+                                    <span t-field="move_line.release_order_id.po_customer_id.po_id"/>
+                                </td>
+                             </t>
+                            </tr>
+                        </tr>
+                </tbody>
+            </table>
+
+            <table class="table table-sm" t-if=" o.picking_type_code == 'outgoing' and o.picking_type_id.id == env.ref('edp_shipping_delivery.non_billable_shipping').id " name="stock_move_table_non_billable_shippping">
+                <thead>
+                    <tr style = 'background-color: lightgray;'>
+                        <th style = 'border: black 1px solid;padding: 3px' name="th_sm_product"><strong>DETAIL TYPE DESCRIPTION</strong></th>
+                        <th style = 'border: black 1px solid;padding: 3px' name="th_sm_ordered"><strong>QTY</strong></th>
+                        <!-- <th style = 'border: black 1px solid;padding: 3px' name="th_sm_product"><strong>Product</strong></th> -->
+                        
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- <t t-set="lines" t-value="o.move_ids.filtered(lambda x: x.quantity > 0)"/>  -->
+                    <t t-set="lines" t-value="o.move_ids.filtered(lambda x: x.quantity >0)"/> 
+                        <tr t-foreach="lines" t-as="move">
+                         <td style = 'border: black 1px solid;padding: 3px'>
+                                    <span t-field="move.description_picking"/>
+                         </td>
+                                  
+                         <td style = 'border: black 1px solid;padding: 3px'>
+                                    <span t-field="move.quantity"/>
+                             </td>
+
+                            
+
+                            <!-- <tr t-foreach="move.release_order_allocation_ids" t-as="move_line">
+                                <td style = 'border: black 1px solid;padding: 3px'>
+                                    <span t-field="move_line.release_order_id.display_name"/>
+                                </td>
+                                <td style = 'border: black 1px solid;padding: 3px'>
+                                    <span t-field="move_line.delivered_qty"/>
+                                </td>
+                                <td style = 'border: black 1px solid;padding: 3px'>
+                                    <span t-esc="move_line.undelivered_qty - move_line.delivered_qty"/>
+                                </td>
+                                <td style = 'border: black 1px solid;padding: 3px'>
+                                    <span t-field="move_line.release_order_id.buyers_no"/>
+                                </td>
+                                <td style = 'border: black 1px solid;padding: 3px'>
+                                    <span t-field="move_line.release_order_id.po_customer_id.po_id"/>
+                                </td>
+                            </tr> -->
+                        </tr>
+                </tbody>
+            </table>
+            <div id="total" class="row justify-content-end">
+                <div class="col-2">
+                    <strong>Total ATC QTY:</strong>
+                    <span t-esc="sum(o.move_ids.mapped('quantity'))"/>
+                </div>
+                
+            </div>
+            <div t-if="o.picking_type_code == 'outgoing'" class="col-auto" style="margin:0; padding:0;" name="div_rack_description">
+                <strong>Rack Description:</strong> 
+                <p t-field="o.sale_id.rack_description"/>
+            </div>
+            <div  t-if=" o.picking_type_code == 'outgoing'" style="margin:0; padding:0;" >
+                <strong>Shipping Instructions: </strong>
+                <p t-field="o.note"/>
+            </div>
+        </xpath>
+        <xpath expr="//span[text()='Remaining quantities not yet delivered:']/ancestor::div[1]" position="replace"/>
+
+        <!-- <xpath expr="//table[@name='stock_move_table'//tbody" position="replace">
+            <tbody>
+                <t t-set="lines" t-value="o.move_ids.filtered(lambda x: x.product_uom_qty)"/> 
+                <tr t-foreach="lines" t-as="move">
+                    <td>
+                        <span t-field="move.product_id"/>
+                        <p t-if="move.description_picking != move.product_id.name and move.description_picking != move.product_id.display_name">
+                            <span t-field="move.description_picking"/>
+                        </p>
+                    </td>
+                    <td>
+                        <span t-field="move.product_uom_qty"/>
+                        <span t-field="move.product_uom"/>
+                        <span> ttt </span>
+                    </td>
+                    <td>
+                        <span t-field="move.quantity"/>
+                        <span t-field="move.product_uom"/>
+                    </td>
+                </tr>
+            </tbody>
+        </xpath> -->
+
+        <xpath expr="//div[@name='signature']" position="before">
+            <div style="margin:0; padding:0;" t-if="o.picking_type_code == 'outgoing'">
+                <!-- <div style="float:left  width: 25%" class="mt-2 mb-4">
+                    <strong>Note:</strong> Goods Received in Good Order - Shortages must be reported within 48 hours
+                </div> -->
+                <div id="Information" style="float:right; margin:0; padding:0;" >
+                    
+                    <table style="border: 1px solid black; color: black;">
+                        <tr>
+                            <td style="width: 30%; border: 1px solid black; padding: 3px 60px 3px 3px;">
+                                Truck Driver Signature:
+                            </td>
+                            <td style="width: 70%; border: 1px solid black; padding: 3px 60px 3px 3px;">
+                            
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%; border: 1px solid black; padding: 3px 60px 3px 3px;">
+                                Truck Driver Name:
+                            </td>
+                            <td style="width: 70%; border: 1px solid black; padding: 3px 60px 3px 3px;">
+                            
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%; border: 1px solid black; padding: 3px 60px 3px 3px;">
+                                Carrier Name:
+                            </td>
+                            <td style="width: 70%; border: 1px solid black; padding: 3px 60px 3px 3px;">
+                            
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%; border: 1px solid black; padding: 3px 60px 3px 3px;">
+                                Trailer Number:
+                            </td>
+                            <td style="width: 70%; border: 1px solid black; padding: 3px 60px 3px 3px;">
+                            
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%; border: 1px solid black; padding: 3px 60px 3px 3px;">
+                                Pick Up # Provided
+                            </td>
+                            <td style="width: 70%; border: 1px solid black; padding: 3px 60px 3px 3px;">
+                            
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%; border: 1px solid black; padding: 3px 60px 3px 3px;">
+                                Loaded By
+                            </td>
+                            <td style="width: 70%; border: 1px solid black; padding: 3px 60px 3px 3px;">
+                            
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%; border: 1px solid black; padding: 3px 60px 3px 3px;">
+                                Date
+                            </td>
+                            <td style="width: 70%; border: 1px solid black; padding: 3px 60px 3px 3px;">
+                            
+                            </td>
+                        </tr>
+                        <td style="width: 100%; border: 1px solid black; padding: 3px 60px 3px 3px; " colspan="2">
+                            <strong>Note:</strong> Goods Received in Good Order - Shortages must be reported within 48 hours
+                        </td>
+                       
+                    </table>
+                    <p class="mt-2 mb-4">Dunnage must be stored inside.</p>
+                </div>
+            </div>
+        </xpath>
+         <xpath expr="//div[@name='signature']/div[2]/img" position="replace">
+  <t t-if="o.signature and o.signature != True and o.signature != False">
+    <img t-att-src="image_data_uri(o.signature)" style="max-height: 4cm; max-width: 8cm;" />
+  </t>
+</xpath>
+        
+    </template>
+    <template id="external_layout_standard_inherited" name="external_layout_standard_inherited" inherit_id="web.external_layout_standard">
+        <xpath expr="//div[@name='company_address']" position="after">
+            <t t-if="shipper_block">
+                <t t-esc="shipper_block"/>
+            </t>
+        </xpath>
+    </template>
+    <!-- <template id="external_layout" name="template_name" inherit_id="module_name.external_layout">
+        <xpath expr="" position="inside">
+            
+        </xpath>
+    </template> -->
+    <template id="external_layout_inherited">
+        <t t-if="not o" t-set="o" t-value="doc"/>
+
+        <t t-if="not company">
+            <!-- Multicompany -->
+            <t t-if="company_id">
+                <t t-set="company" t-value="company_id"/>
+            </t>
+            <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                <t t-set="company" t-value="o.company_id.sudo()"/>
+            </t>
+            <t t-else="else">
+                <t t-set="company" t-value="res_company"/>
+            </t>
+        </t>
+
+        <t t-if="company.external_report_layout_id" t-call="{{company.external_report_layout_id.sudo().key}}"><t t-out="0"/></t>
+        <t t-else="else" t-call="edp_shipping_delivery.external_layout_standard_inherited"><t t-out="0"/></t>
+    </template>
+</odoo>

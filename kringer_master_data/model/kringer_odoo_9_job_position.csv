@@ -1,0 +1,18 @@
+id,department_id/id,name
+__export__.hr_job_164,,Administrative Assistant
+__export__.hr_job_57,,Assembly
+__export__.hr_job_305,__export__.hr_department_56,CNC Operator
+__export__.hr_job_165,,Design Engineer
+__export__.hr_job_200,,Engineer 
+__export__.hr_job_171,,Estimator
+__export__.hr_job_302,__export__.hr_department_51,General Labor
+__export__.hr_job_141,,General Labourer (Prep)
+__export__.hr_job_157,,Human Resource/ISO Manager
+__export__.hr_job_303,__export__.hr_department_55,Moldmaker
+__export__.hr_job_132,,Plant Manager
+__export__.hr_job_166,,Program Manager
+__export__.hr_job_39,,Sorting Leader
+__export__.hr_job_49,,Student General Labourer (Assembly) 
+__export__.hr_job_306,__export__.hr_department_56,Supervisor
+__export__.hr_job_304,__export__.hr_department_53,Waterjet Operator
+__export__.hr_job_307,__export__.hr_department_56,Forklift Operator

@@ -1,0 +1,243 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <record id="view_prep_labour_calculation" model="ir.ui.view">
+            <field name="name">prep.labour.calculation.wizard.form</field>
+            <field name="model">prep.labour.calculation.wizard</field>
+            <field name="arch" type="xml">
+                <form string="BOM Cost Calculations">
+                    <sheet>
+                        <separator string="BOM Information"/> 
+                        <field name="bom_id" invisible="1"/>
+                        <group col="2">
+                            <field name="product_qty" string="Product Quantity" readonly="1"/>
+                            <field name="labour_rate_cad" string="Labour Rate (CAD)" readonly="1"/>
+                       
+                        </group>
+
+                        <separator string=""/>
+                        <notebook>
+                        
+                            <page string="Prep Labour" name="prep_labour_calc">  
+                                <separator string="Cost Breakdown table"/>                 
+                                <field name="prep_labour_line_ids" widget="section_and_note_one2many" string="" css="my_custom_section_one2many">
+                                    <list  create="0" delete="false" decoration-bf="name=='Subtotal' or name=='Total'">
+                                        <field name="display_type" column_invisible="True"/>
+                                        <field name="name" string="Detail"/>
+                                        <field name="Unit_Qty" string="Qty" invisible="name in ['Subtotal', 'Total']"/>
+                                        <field name="run_time" string="Run(t)" invisible="name in ['Subtotal', 'Total']"/>
+                                        <field name="setup_time" string="Setup(t)"/>
+                                        <field name="effective_run_time" string="Effective RT"/>
+                                        <field name="setup_time_per_piece" string="Setup(t)/P"/>
+                                        <field name="qty_totals" string="Total(t)"/>
+                                        <field name="total_hours_per_piece" string="Total(h)/p"/>
+                                        <field name="total_hours" string="Total(h)"/>
+                                        <field name="cad_cost" string="Cost"/>
+                                    </list>
+                                </field>
+                            </page>
+                            
+                            <page string="Assembly Labour" name="assembly_labour_calc">
+                                <separator string="Cost Breakdown table"/> 
+                                <field name="assembly_labour_line_ids" widget="section_and_note_one2many" string="" css="my_custom_section_one2many">
+                                    <list  create="0" delete="false">
+                                        <field name="display_type" column_invisible="True"/>
+                                        <field name="name" string="Detail No"/>
+                                        <field name="Unit_Qty" string="Qty"/>
+                                        <field name="assembly_labour" string="Assembly"/>
+                                        <field name="effective_run_time" string="Run(t)" sum="Total"/>
+                                        <field name="support_time" string="support(t)" sum="Total"/>
+                                        <field name="setup_time_per_piece" string="Setup(t)/P" sum="Total"/>
+                                        <field name="qty_totals" string="Total(t)" sum="Total"/>
+                                        <field name="total_hours_per_piece" string="Total(h)/p" sum="Total"/>
+                                        <field name="total_hours" string="Total(h)" sum="Total"/>
+                                        <field name="cad_cost" string="Cost" sum="Total"/>
+                                    </list>
+                                </field>
+                            </page>
+                        
+                            <page string="Material Cost" name="material_cost_page">
+                                <separator string="Cost Breakdown table"/> 
+                                <field name="material_cost_line_ids" widget="section_and_note_one2many" string="" css="my_custom_section_one2many">
+                                    <list  create="0" delete="false">
+                                        <field name="name" string="Detail No"/>
+                                        <field name="total_cost" string="Total Cost"/>
+                                        <field name="exchange_buy_rate" string="Exchange Buy Rate"/>
+                                        <field name="total_cost_cad" string="Total Cost Cad/Detail" sum="Total"/>
+                                        <field name="cad_cost" string="Cost/Product" sum="Total"/>
+                                    </list>
+                                </field>
+                            </page>
+
+                            <page string="Material Markup Cost" name="material_markup_cost">
+                                <separator string="Markup cost details"/>
+                                <label for="material_markup" string="Material Markup Rate %"/>
+                                <field name="material_markup" string="Material Markup Rate %" readonly="1"/>
+                                <separator string="Cost Breakdown table"/> 
+                                <field name="material_markup_cost_line_ids" widget="section_and_note_one2many" string="" css="my_custom_section_one2many">
+                                    <list create="0" delete="false">
+                                        <field name="name" string="Detail No"/>
+                                        <field name="material_cost" string="Material Cost" sum="Total"/>
+                                        <field name="cad_cost" string="Cost" sum="Total"/>
+                                    </list>
+                                </field>
+                            </page>
+
+                             <page string="Labour Markup Cost" name="labour_markup_cost">
+                                <separator string="Labour Markup cost details"/>
+                                <label for="labour_markup" string="Labour Markup Rate %"/>
+                                <field name="labour_markup" string="Labour Markup Rate %" readonly="1"/>
+                                <separator string="Cost Breakdown table"/> 
+                                <field name="labour_markup_cost_line_ids" widget="section_and_note_one2many" string="" css="my_custom_section_one2many">
+                                    <list create="0" delete="false">
+                                        <field name="name" string="Detail No"/>
+                                        <field name="prep_labour_cost" string="Material Cost" sum="Total"/>
+                                        <field name="assembly_labour_cost" string="Material Cost" sum="Total"/>
+                                        <field name="cad_cost" string="Cost" sum="Total"/>
+                                    </list>
+                                </field>
+                            </page>
+
+
+                            
+
+                            <page string="Commission Cost" name="commission_cost_page">
+                                <separator string="Commision cost details"/>
+                                <label for="commission" string="Commission Rate %"/>
+                                <field name="commission" string="Commission Rate %" readonly="1"/>
+                                <separator string="Cost Breakdown table"/> 
+                                <field name="commission_cost_line_ids" widget="section_and_note_one2many" string="" css="my_custom_section_one2many">
+                                    <list  create="0" delete="false">
+                                        <field name="name" string="Detail No"/>
+                                        <field name="prep_labour_cost" string="Prep Labour Cost" sum="Total"/>
+                                        <field name="assembly_labour_cost" string="Assembly Labour Cost" sum="Total"/>
+                                        <field name="material_cost" string="Material Cost" sum="Total"/>
+                                        <field name="material_markup_cost" string="Material Mark up Cost" sum="Total"/>
+                                        <field name="cad_cost" string="Cost" sum="Total"/>
+                                    </list>
+                                </field>
+                            </page>
+
+
+
+                            <page string="Other Cost" name="other_cost_page">
+                                <group>
+                                
+                                    <group string="Freight Cost Details" class="ml-4 mr-4">
+                                        <field name="freight_rate_per_load" readonly="1"/>
+                                        <field name="material_markup" readonly="1"/>
+                                        <field name="actual_freight_cost" readonly="1"/>
+                                        <field name="total_truck_loads" readonly="1"/>
+
+                                        <field name="freight_cost" style="font-weight: bold;" readonly="1"/>
+                                    </group>
+                                    
+                                    <group string="Brokerage Cost Details" class="ml-4 mr-4">
+                                            <field name="total_truck_loads" readonly="1"/>
+                                            <field name="brokergae_cost_per_load" readonly="1"/>
+
+                                            <field name="brokerage_cost" style="font-weight: bold;" readonly="1"/>
+                                    </group>
+
+                                </group>
+
+                                <group class="d-flex">
+                                
+                                    <group string="Duty Cost Details" class="mr-4 ml-4 bom_summary">
+                                        <div>
+                                            
+                                                <div>
+                                                    <field name="duty_cost_line_ids" widget="section_and_note_one2many">
+                                                        <list  create="0" delete="false">
+                                                            <field name="operation" string="Operation"/>
+                                                            <field name="cost" string="Cost" sum="Total"/>
+                                                        </list>
+                                                    </field>
+                                                </div>
+                                                
+                                                <div style="display: flex; align-items: left;">
+                                                    <div style="margin-right: 30px;">
+                                                        <label for="duty_cost_per" string="Duty Cost %" style="font-weight: bold;"/>
+                                                    </div>
+                                                    <span>
+                                                        <field name="duty_cost_per" string="Duty Cost" readonly="1"/>
+                                                    </span>
+                                                </div>
+                                                <div style="display: flex; align-items: left;">
+                                                    <div style="margin-right: 30px;">
+                                                        <label for="duty_cost" string="Duty Cost" style="font-weight: bold;"/>
+                                                    </div>
+                                                    <span>
+                                                        <field name="duty_cost" string="Duty Cost" readonly="1"/>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <!-- <field name="prep_labour_cost_total"  readonly="1"/>
+                                            <field name="assembly_labour_cost_total"  readonly="1"/>
+                                            <field name="material_cost_total"  readonly="1"/>
+                                            <field name="mateiral_markup_cost_total"  readonly="1"/>
+                                            <field name="commission_cost_total"  readonly="1"/>
+                                            <field name="freight_cost"  readonly="1"/> -->
+                                            
+                                            <!-- <field name="duty_cost_line_ids" widget="section_and_note_one2many" string="" css="my_custom_section_one2many">
+                                                <tree  create="0" delete="false">
+                                                    <field name="operation" string="Operation" />
+                                                    <field name="cost" string="Cost" sum="Total"/>
+                                                </tree>
+                                            </field>
+                                            <field name="duty_cost_per"  readonly="1"/>
+                                            <label for="duty_cost" string="Label" style="font-weight: bold; !important" />
+                                            <field name="duty_cost"   readonly="1"/> -->
+                                    </group>
+                                    
+                                    <group string="Basic Selling Price Details" class="ml-4 bom_summary">
+                                            <!-- <field name="prep_labour_cost_total"  readonly="1"/>
+                                            <field name="assembly_labour_cost_total"  readonly="1"/>
+                                            <field name="material_cost_total"  readonly="1"/>
+                                            <field name="mateiral_markup_cost_total"  readonly="1"/>
+                                            <field name="commission_cost_total"  readonly="1"/>
+                                            <field name="freight_cost" readonly="1"/>
+                                            <field name="brokerage_cost" readonly="1"/> -->
+                                            <div>
+                                            
+                                                <div>
+                                                    <field name="basic_selling_price_line_ids" widget="section_and_note_one2many" string="">
+                                                        <list  create="0" delete="false">
+                                                            <field name="operation" string="Operation"/>
+                                                            <field name="cost" string="Cost" sum="Total"/>
+                                                        </list>
+                                                    </field>
+                                                </div>
+                                                <div style="display: flex; align-items: left;">
+                                                    <div style="margin-right: 30px;">
+                                                        <label for="basic_selling_price" string="Basic Selling Price" style="font-weight: bold;"/>
+                                                    </div>
+                                                    <span>
+                                                        <field name="basic_selling_price" string="Basic Selling Price" readonly="1"/>
+                                                    </span>
+                                                </div>
+                                                <!-- <div  style="display: flex; align-items: left;">
+                                                    <label for="basic_selling_price" string="Label" style="font-weight: bold;" />
+                                                    
+                                                    <label for="basic_selling_price" string="Basic Selling Price" style="font-weight: bold; margin-right: 10px;"/>
+                                                    <span>
+                                                        <field name="basic_selling_price" string="Basic Selling Price"  readonly="1"/>
+                                                    </span>
+                                                </div> -->
+                                            </div>
+                                    </group>
+
+                                </group>
+                            </page>
+
+
+                        </notebook>
+                        
+                        
+                    </sheet>
+                </form>
+                
+            </field>
+        </record>
+    </data>
+</odoo>

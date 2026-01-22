@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_expense_sheet_form_inherited" model="ir.ui.view">
+    <field name="name">hr.expense.sheet.form.inherited</field>
+    <field name="model">hr.expense.sheet</field>
+    <field name="inherit_id" ref="hr_expense.view_hr_expense_sheet_form"/>
+    <field name="arch" type="xml">
+ 
+        <xpath expr="//button[@name='action_approve_expense_sheets']" position="attributes">
+            <attribute name="groups">base.group_system</attribute>
+        </xpath>
+        <xpath expr="//button[@name='action_refuse_expense_sheets']" position="attributes">
+            <attribute name="groups">base.group_system</attribute>
+        </xpath>
+         <xpath expr="//button[@name='action_reset_expense_sheets']" position="attributes">
+            <attribute name="groups">base.group_system</attribute>
+        </xpath>
+        <xpath expr="//field[@name='user_id']" position="after">
+        <field name="email_cc_per" widget="many2one_avatar_user"></field>
+
+        
+            
+        </xpath>
+    </field>
+</record>
+
+ <record id="hr_expense.action_hr_expense_sheet_my_all" model="ir.actions.act_window">
+            <field name="domain">[('state', '!=', 'cancel'),('employee_id.user_id', '=', uid)]</field>
+        </record>
+
+         <record id="hr_expense.hr_expense_actions_my_all" model="ir.actions.act_window">
+         <field name="domain">[('employee_id.user_id', '=', uid)]</field>
+         </record>
+
+
+<record model="ir.ui.menu" id="hr_expense.menu_hr_expense_report">
+          <field name="groups_id" eval="[Command.set([ref('base.group_system')])]"/>
+      </record>
+<record model="ir.ui.menu" id="hr_expense.menu_hr_expense_reports">
+          <field name="groups_id" eval="[Command.set([ref('base.group_system')])]"/>
+      </record>
+
+<record model="ir.ui.menu" id="hr_expense.menu_hr_expense_configuration">
+          <field name="groups_id" eval="[Command.set([ref('base.group_system')])]"/>
+      </record>
+
+
+<!-- <record model="ir.ui.menu" id="hr_expense.menu_hr_expense_sheet_my_reports">
+          <field name="groups_id" eval="[Command.set([ref('base.group_system')])]"/>
+      </record> -->
+
+
+      <!-- <record id="hr_expense_extract_view_form" model="ir.ui.view">
+        <field name="name">hr.expense.extract.view.form</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_id']" position='before'>
+                <field name="tip_amount" string="Tip Amount"/>
+            </xpath>
+        </field>
+    </record> -->
+
+
+</odoo>

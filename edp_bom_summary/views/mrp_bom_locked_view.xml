@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <record id="mrp_bom_form_lock_summary" model="ir.ui.view">
+            <field name="name">mrp.bom.form.locked</field>
+            <field name="model">mrp.bom</field>
+            <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='total_rack_weight']" position="attributes">
+                    <attribute name="readonly">is_bom_locked</attribute>
+                    <attribute name="required"/>
+                </xpath>
+                <xpath expr="//field[@name='total_prep_labour']" position="attributes">
+                    <attribute name="readonly">is_bom_locked</attribute>
+                    <attribute name="required"/>
+                </xpath>
+                <xpath expr="//field[@name='total_setup_time']" position="attributes">
+                    <attribute name="readonly">is_bom_locked</attribute>
+                    <attribute name="required"/>
+                </xpath>
+                <xpath expr="//field[@name='total_engineering_task_hours']" position="attributes">
+                    <attribute name="readonly">is_bom_locked</attribute>
+                    
+                    <attribute name="required"/>
+                </xpath>
+                <xpath expr="//field[@name='total_shop_task_hours']" position="attributes">
+                    <attribute name="readonly">is_bom_locked</attribute>
+                  
+                </xpath>
+                <xpath expr="//field[@name='summary_cost_chart_ids']" position="attributes">
+                    <attribute name="readonly">is_bom_locked</attribute>
+                </xpath>
+                <xpath expr="//field[@name='currency_configuration_ids']" position="attributes">
+                    <attribute name="readonly">is_bom_locked</attribute>
+                </xpath>
+                <xpath expr="//field[@name='summary_detail_table_ids']" position="attributes">
+                    <attribute name="readonly">is_bom_locked</attribute>
+                </xpath>
+                <xpath expr="//field[@name='engineering_support_task_summary_ids']" position="attributes">
+                    <attribute name="readonly">is_bom_locked</attribute>
+                   
+                </xpath>
+                <xpath expr="//field[@name='shop_support_task_summary_ids']" position="attributes">
+                    <attribute name="readonly">is_bom_locked</attribute>
+                   
+                </xpath>
+                <xpath expr="//field[@name='project_task_ids']" position="attributes">
+                    <attribute name="readonly">is_bom_locked</attribute>
+                    
+                </xpath>
+                <xpath expr="//field[@name='currency_id']" position="attributes">
+                    <attribute name="readonly">is_bom_locked</attribute>
+                   
+                </xpath>
+            </field>
+        </record>
+        <record id="mrp_bom_form_import_mold" model="ir.ui.view">
+            <field name="name">mrp.bom.form.import.mold</field>
+            <field name="model">mrp.bom</field>
+            <field name="inherit_id" ref="verts_v16_kringer_order.mrp_bom_form_view_add_existing_components"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='bom_line_ids']//list//control" position="inside">
+                    <button name="import_mold_details" string="Import Mold Details" class="btn-link" type="object" context="{'default_parent_bom_id':parent.id}"/>
+                </xpath>
+                <xpath expr="//field[@name='bom_line_ids']" position="attributes">
+                    <attribute name="widget">custom_one2many</attribute>
+                </xpath>
+                <xpath expr="//list[@name='components']//field[@name='from_component_id']" position="after">
+                    <field name="total_pieces" optional="show"/>
+                    <field name="liquid_sub_categ" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

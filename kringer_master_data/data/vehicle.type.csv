@@ -1,0 +1,3 @@
+id,name,usable_length,usable_height,usable_width,max_weight,active
+vehicle_type_2,53 FOOT TRAILER,624,102,96,42000,TRUE
+vehicle_type_1,48 FLAT BED,48,102,102,48000,TRUE

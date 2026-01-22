@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <record model="shop.floor.task" id="shop_floor_task_1">
+            <field name="name">Assembly Line Setup 1</field>
+            <field name="hour">5</field>
+        </record>
+        <record model="shop.floor.task" id="shop_floor_task_2">
+            <field name="name">Assembly Line Setup 2</field>
+            <field name="hour">15</field>
+        </record>
+        <record model="shop.floor.task" id="shop_floor_task_3">
+            <field name="name">Assembly Line Setup 3</field>
+            <field name="hour">20</field>
+        </record>
+        <record model="shop.floor.task" id="shop_floor_task_4">
+            <field name="name">Forklift Driving</field>
+            <field name="hour">40</field>
+        </record>
+        <record model="shop.floor.task" id="shop_floor_task_5">
+            <field name="name">Cleaning Shop Floor</field>
+            <field name="hour">40</field>
+        </record>
+        <record model="shop.floor.task" id="shop_floor_task_6">
+            <field name="name">Prep Supervision</field>
+            <field name="hour">0</field>
+        </record>
+        <record model="shop.floor.task" id="shop_floor_task_7">
+            <field name="name">Shipping/Receiving</field>
+            <field name="hour">0</field>
+        </record>
+    </data>
+</odoo>

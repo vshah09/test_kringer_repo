@@ -1,0 +1,104 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_res_users_role,access_res_users_role,model_res_users_role,base.group_erp_manager,1,1,1,1
+access_res_users_role_line,access_res_users_role_line,model_res_users_role_line,base.group_erp_manager,1,1,1,1
+access_mrp_workcenter_general,mrp.workcenter,mrp.model_mrp_workcenter,base_user_role.group_General_Employee,1,0,0,0
+access_mrp_workcenter_productivity_loss_genemp,mrp.workcenter.productivity.loss,mrp.model_mrp_workcenter_productivity_loss,base_user_role.group_General_Employee,1,0,0,0
+access_mrp_workorder_mrp_user_general,mrp.workorder.user,mrp.model_mrp_workorder,base_user_role.group_General_Employee,1,1,1,0
+access_mrp_production_general,mrp.production user,mrp.model_mrp_production,base_user_role.group_General_Employee,1,1,0,0
+access_mrp_workcenter_productivity_genral,mrp.workcenter.productivity,mrp.model_mrp_workcenter_productivity,base_user_role.group_General_Employee,1,1,1,0
+access_mrp_workcenter_productivity_estimator,mrp.workcenter.productivity,mrp.model_mrp_workcenter_productivity,base_user_role.group_esatimator,1,1,1,0
+access_mrp_workcenter_productivity_group_estimator,mrp.workcenter.productivity,mrp.model_mrp_workcenter_productivity,base_user_role.group_esatimator,1,1,1,0
+access_mrp_workorder_mrp_user_estimatore,mrp.workorder.user,mrp.model_mrp_workorder,base_user_role.group_esatimator,1,1,0,0
+access_mrp_workcenter_group_estimator,mrp.mrp.workcenter,mrp.model_mrp_workcenter,base_user_role.group_esatimator,1,1,1,0
+access_stock_move_employee_general,stock_move employee,stock.model_stock_move,base_user_role.group_General_Employee,1,1,1,0
+access_quality_check_user_general,quality.check user,quality.model_quality_check,base_user_role.group_General_Employee,1,1,0,0
+access_mrp_routing_workcenter_user_general,mrp.routing.workcenter.user,mrp.model_mrp_routing_workcenter,base_user_role.group_General_Employee,1,0,0,0
+access_stock_lot_user_general,stock.lot,stock.model_stock_lot,base_user_role.group_General_Employee,1,1,1,0
+access_project_project_estimator,project.project,project.model_project_project,base_user_role.group_esatimator,1,1,1,0
+access_mrp_bom_estimator,mrp.bom,mrp.model_mrp_bom,base_user_role.group_esatimator,1,1,1,1
+access_mrp_bom_line,mrp.bom.line,mrp.model_mrp_bom_line,base_user_role.group_esatimator,1,1,1,1
+access_product_template_user,product.template.user,product.model_product_template,base_user_role.group_esatimator,1,1,1,0
+access_product_product_manager,product.product manager,product.model_product_product,base_user_role.group_esatimator,1,1,1,1
+access_mrp_routing_workcenter_estimator,mrp.routing.workcenter.user,mrp.model_mrp_routing_workcenter,base_user_role.group_esatimator,1,1,1,0
+access_mrp_bom_byproduct_estimator,mrp.bom.byproduct,mrp.model_mrp_bom_byproduct,base_user_role.group_esatimator,1,0,0,0
+access_purchase_order_estimator,purchase.order,purchase.model_purchase_order,base_user_role.group_esatimator,1,0,0,0
+access_job_order_eng,job.order,verts_v16_kringer_order.model_job_order,base_user_role.group_engineer,1,1,1,0
+access_release_order_eng,access_release_order,verts_v16_kringer_order.model_release_order,base_user_role.group_engineer,1,1,1,0
+access_job_order_super,job.order,verts_v16_kringer_order.model_job_order,base_user_role.group_job_super_user,1,1,1,1
+access_release_order_super,access_release_order,verts_v16_kringer_order.model_release_order,base_user_role.group_job_super_user,1,1,1,1
+access_job_order_job,job.order,verts_v16_kringer_order.model_job_order,base_user_role.group_job_user,0,0,0,0
+access_release_order_job,access_release_order,verts_v16_kringer_order.model_release_order,base_user_role.group_job_user,0,0,0,0
+access_job_order_access,job.order,verts_v16_kringer_order.model_job_order,base_user_role.group_job_access_user,1,1,1,1
+access_release_order_access,access_release_order,verts_v16_kringer_order.model_release_order,base_user_role.group_job_access_user,1,1,1,1
+access_job_costing,access_job_costing,edp_jobs.model_job_costing,base_user_role.group_job_costing,1,1,1,1
+access_job_cost_lines,access_job_cost_lines,edp_jobs.model_job_cost_lines,base_user_role.group_job_costing,1,1,1,1
+access_job_costing_simulator_wizard,access_job_costing_simulator_wizard,edp_jobs.model_job_costing_simulator_wizard,base_user_role.group_job_costing,1,1,1,1
+access_job_costing_simulator_releaselines_wizard,access_job_costing_simulator_releaselines_wizard,edp_jobs.model_job_costing_simulator_releaselines_wizard,base_user_role.group_job_costing,1,1,1,1
+access_work_order_report,access_work_order_report,edp_cost_analysis.model_work_order_report,base_user_role.group_job_costing,1,1,1,1
+access_actual_material_cost_wizard,access_actual_material_cost_wizard,edp_cost_analysis.model_actual_material_cost_wizard,base_user_role.group_job_costing,1,1,1,1
+access_actual_material_cost_lines,access_actual_material_cost_lines,edp_cost_analysis.model_actual_material_cost_lines,base_user_role.group_job_costing,1,1,1,1
+access_support_task_costing,access_support_task_costing,edp_cost_analysis.model_support_task_costing,base_user_role.group_job_costing,1,1,1,1
+access_purchase_quantity_allocation,access_purchase_quantity_allocation,edp_cost_analysis.model_purchase_quantity_allocation,base_user_role.group_job_costing,1,1,1,1
+access_actual_support_task_cost_wizard,access_actual_support_task_cost_wizard,edp_cost_analysis.model_actual_support_task_cost_wizard,base_user_role.group_job_costing,1,1,1,1
+access_actual_support_task_cost_lines,access_actual_support_task_cost_lines,edp_cost_analysis.model_actual_support_task_cost_lines,base_user_role.group_job_costing,1,1,1,1
+access_manufacturing_costing,access_manufacturing_costing,edp_cost_analysis.model_manufacturing_costing,base_user_role.group_job_costing,1,1,1,1
+access_actual_manufacturing_cost_wizard,access_actual_manufacturing_cost_wizard,edp_cost_analysis.model_actual_manufacturing_cost_wizard,base_user_role.group_job_costing,1,1,1,1
+access_actual_manufacturing_cost_lines,access_actual_manufacturing_cost_lines,edp_cost_analysis.model_actual_manufacturing_cost_lines,base_user_role.group_job_costing,1,1,1,1
+access_import_job_details_wizard,access_import_job_details_wizard,edp_cost_analysis.model_import_job_details_wizard,base_user_role.group_job_costing,1,1,1,1
+access_import_job_details_lines,access_import_job_details_lines,edp_cost_analysis.model_import_job_details_lines,base_user_role.group_job_costing,1,1,1,1
+access_prep_master_report_data,access_prep_master_report_data,edp_job_reports.model_prep_master_report_data,base_user_role.group_job_report,1,1,1,1
+access_account_analytic_line_estimator,account.analytic.line estimator,account.model_account_analytic_line,base_user_role.group_job_report,1,1,1,1
+access_mrp_production_eng,mrp.production user,mrp.model_mrp_production,base_user_role.group_engineer,1,1,1,0
+access_mrp_workcenter_group_eng,mrp.mrp.workcenter,mrp.model_mrp_workcenter,base_user_role.group_engineer,1,1,1,0
+access_mrp_workcenter_productivity_group_eng,mrp.workcenter.productivity,mrp.model_mrp_workcenter_productivity,base_user_role.group_engineer,1,1,1,0
+access_quality_check_user_eng,quality.check user,quality.model_quality_check,base_user_role.group_engineer,1,1,0,0
+access_stock_scrap_user,stock.scrap.user,stock.model_stock_scrap,base_user_role.group_engineer,1,1,1,0
+access_mrp_unbuild,mrp.unbuild,mrp.model_mrp_unbuild,base_user_role.group_engineer,1,1,1,1
+access_quality_alert_team_engineer,quality.alert,quality.model_quality_alert,base_user_role.group_engineer,1,0,0,0
+access_purchase_order,purchase.order,purchase.model_purchase_order,base_user_role.group_engineer,1,0,0,0
+access_mrp_workcenter_productivity_group_shipping,mrp.workcenter.productivity,mrp.model_mrp_workcenter_productivity,base_user_role.group_shipping,1,0,0,0
+access_quality_check_user_shipping,quality.check user,quality.model_quality_check,base_user_role.group_shipping,1,1,0,0
+access_mrp_workcenter_productivity_group_estimator,mrp.workcenter.productivity,mrp.model_mrp_workcenter_productivity,base_user_role.group_purchaser,1,1,1,0
+access_mrp_workorder_mrp_user_estimatore,mrp.workorder.user,mrp.model_mrp_workorder,base_user_role.group_purchaser,1,1,0,0
+access_mrp_workcenter_estimatore,mrp.workcenter,mrp.model_mrp_workcenter,base_user_role.group_purchaser,1,0,0,0
+access_product_supplierinfo_purchase_purchser,product.supplierinfo purchase_purchaser,verts_v16_kringer_order.model_product_supplierinfo,base_user_role.group_purchaser,1,1,1,1
+access_product_supplierinfo_purchase_estimator,product.supplierinfo purchase_estimator,verts_v16_kringer_order.model_product_supplierinfo,base_user_role.group_esatimator,1,1,1,1
+access_support_task_costing_user,support.task.costing user,edp_cost_analysis.model_support_task_costing,base.group_user,1,1,1,1
+access_mrp_unbuild_user,mrp.unbuild_user,mrp.model_mrp_unbuild,base.group_user,1,1,1,1
+stock.scrap.user,stock.scrap.user,stock.model_stock_scrap,base.group_user,1,1,1,0
+stock.picking.user,stock.picking.user,stock.model_stock_picking,base.group_user,1,1,1,0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

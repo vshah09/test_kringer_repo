@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <!--Wizard Form View-->
+    <record id="import_mold_details_wizard_form_view" model="ir.ui.view">
+        <field name="name">import.mold.details.wizard.form.view</field>
+        <field name="model">import.mold.details.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import Mold Details">
+                <group>
+                    <field name="parent_bom_id" invisible="1"/>
+                    <field name="product_tmpl_id_domain" invisible="1"/>
+
+
+                    
+                    <!-- <field name="product_tmpl_id" options="{'no_create': True, 'no_create_edit':True}" string="Product"/> -->
+                    <field name="product_tmpl_id"
+                        domain="[('id', 'in', product_tmpl_id_domain)]"
+                        options="{'no_create': True, 'no_create_edit': True}"
+                        string="Product"/>
+                    <field name="bom_id" options="{'no_create': True, 'no_create_edit':True}" invisible="not product_tmpl_id"/>
+                    <field name="mrp_bom_line_domain_ids" invisible="1"/>
+                    <field name="mrp_bom_line_id" string="Details"  domain="[('id', 'in', mrp_bom_line_domain_ids)]" options="{'no_create': True, 'no_create_edit':True}" invisible="False or (not bom_id)"/>
+                    <button name="action_generate_lines_from_bom"
+                        type="object"
+                        string="Load Mold Components"
+                        class="btn-primary"
+                        invisible="False or (not bom_id)"
+                        options="{'reload': True}"/>
+                    <!-- <field name="select_all"/> -->
+                </group>    
+                <field name="copy_line_ids" invisible="not mrp_bom_line_id">
+                    <list editable="bottom" delete="0" create="0">
+                        <!-- <field name="select_components" readonly="0"/> -->
+                        <field name="detail_no"/>
+                        <field name="product" readonly="1" force_save="1"/>
+                        <field name="product_id" column_invisible="1"/>
+                        <!-- <field name="prep_operations"/> -->
+                        <field name="bom_length"/>
+                        <field name="bom_width"/>
+                        <field name="product_qty"/>
+                        <field name="product_uom_id"/>
+                        <field name="copy_exiting_id" column_invisible="True"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_import_exiting_components" string="Apply" type="object" class="oe_highlight, btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="import_mold_details_wizard_action_id" model="ir.actions.act_window">
+        <field name="name">import Mold Details</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">import.mold.details.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="import_mold_details_wizard_form_view"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <odoo>
+
+ <record model="ir.ui.view" id="job_labour_hour_repot_view">
+        <field name="name">job.labour.hour.tree.view</field>
+        <field name="model">job.order</field>
+        <field name="arch" type="xml">
+            <list string="Job Order" create="false" delete="false" duplicate="false">
+                <field name="name"/>
+                <field name="total_estimated_minute" sum="Total"/>
+                <field name="total_real_duration_min" sum="Total"/>
+                <field name="total_estimated_hours" sum="Total"/>
+                <field name="total_real_duration_hour" sum="Total"/>
+
+                <button name="action_view_work_order" title="work order" type="object" class="fa fa-external-link btn btn-secondary" />
+
+                
+            </list>
+        </field>
+    </record>
+
+ <record model="ir.actions.act_window" id="action_job_labour_hour">
+      <field name="name">Labour Hour Report</field>
+      <field name="res_model">job.order</field>
+      <field name="view_mode">list,form</field>
+      <field name="view_id" ref="job_labour_hour_repot_view"/>
+      <field name="context">{'search_default_open_jobs': True}</field>
+      <!-- <field name="context">{"search_default_today":1}</field>
+      <field name="search_view_id" ref="view_day_view_report_search"/> -->
+    </record>
+
+
+ <menuitem id="menu_job_labour_hour_report" 
+            name="Labour Hour Report"
+            parent="menu_edp_jobs_reports"
+            action="action_job_labour_hour"
+            sequence="2"/>
+
+         
+
+</odoo>

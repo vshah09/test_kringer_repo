@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="billing_shipping_form_view" model="ir.ui.view">
+        <field name="name">billing.shipping.form</field>
+        <field name="model">billing.shipping</field>
+        <field name="arch" type="xml">
+            <form string="Billing &amp; Shipping">
+                <sheet>
+                    <group string="company">
+                        <field name="company_id" invisible="1"/> 
+                        <field name="address_id" context="{'show_address': 1}" options="{&quot;always_reload&quot;: True, &quot;highlight_first_line&quot;: True}"/>
+                    </group>
+                    <group>
+                        <group string="Billing">
+                            <field name="billable"/>
+                            <field name="default_billable" readonly="not billable" invisible="not billable"/>
+                        </group>
+                        <group string="Shipping">
+                            <field name="shippable"/>
+                            <field name="default_shippable" readonly="not shippable" invisible="not shippable"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="billing_shipping_tree_view" model="ir.ui.view">
+        <field name="name">billing.shipping.tree</field>
+        <field name="model">billing.shipping</field>
+        <field name="arch" type="xml">
+            <list string="Billing &amp; Shipping">
+
+                <field name="name"/>
+                <field name="address_id"/>
+                <field name="billable"/>
+                <field name="shippable"/>
+                <field name="default_billable" readonly="not billable"/>
+                <field name="default_shippable" readonly="not shippable"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="billing_shipping_locations_action" model="ir.actions.act_window">
+        <field name="name">Locations</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">billing.shipping</field>
+        <field name="view_mode">list,form</field>
+        <!-- <field name="view_id" ref="billing_shipping_tree_view,billing_shipping_form_view"/> -->
+    </record>
+
+    
+    <!-- Adding Locations methods submenu under Billing & Shipping menu -->
+    <menuitem id="menu_billing_shipping_info_action" name="Locations" parent="edp_purchase_module.menu_billing_shipping_in_config_purchase" action="billing_shipping_locations_action" sequence="1"/>
+    
+
+</odoo>

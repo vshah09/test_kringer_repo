@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>  
+
+    <record id="view_barcode_printer_list_form" model="ir.ui.view">
+        <field name="name">barcode.printer.list.form</field>
+        <field name="model">barcode.printer.list</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Printer Name..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="code"/>
+                        <field name="activated" widget="boolean_toggle"/>
+                        <!-- Add more fields here as needed -->
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <record id="view_barcode_printer_list_tree" model="ir.ui.view">
+        <field name="name">barcode.printer.list.tree</field>
+        <field name="model">barcode.printer.list</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="activated" widget="boolean_toggle"/>
+                <!-- Add more fields here as needed -->
+            </list>
+        </field>
+    </record>
+    
+    <record id="action_barcode_printer_list" model="ir.actions.act_window">
+        <field name="name">Printer List</field>
+        <field name="res_model">barcode.printer.list</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_barcode_printer_list_tree"/>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+    
+    <menuitem id="menu_barcode_printer_config" name="Printer"
+                  parent="stock.menu_stock_config_settings"
+                  sequence="200" />
+    <menuitem id="menu_barcode_printer_list" name="Printer List" action="action_barcode_printer_list"
+                  parent="edp_shipping_delivery.menu_barcode_printer_config"
+                  sequence="201" />
+
+    <record id="action_print_dummy_barcode" model="ir.actions.act_window">
+        <field name="name">Print Custom Barcode</field>
+        <field name="res_model">print.configured.barcode.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="edp_shipping_delivery.view_print_configured_barcode_wizard"/>
+        <field name="target">new</field>
+    </record>
+        
+    <menuitem id="menu_action_print_dummy_barcode"
+            name="Print Configured Barcode"
+            action="action_print_dummy_barcode"
+            parent="edp_job_reports.menu_edp_jobs_reports"
+    />    
+    
+</odoo>

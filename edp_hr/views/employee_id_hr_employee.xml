@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+         <!-- "Employee Id Added in Employee Form" -->
+
+        <record id="employee_inherited_emp_id_tree" model="ir.ui.view">
+            <field name="name">hr.employee.tree.inherit</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_tree"></field>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position = "before">
+                    <field name="employee_id_custom"/>
+                </xpath>
+            
+            </field>
+
+        </record>
+
+        <record id="employee_inherited_emp_id_form" model="ir.ui.view">
+            <field name="name">hr.employee.form.inherit</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"></field>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='mobile_phone']" position="before">
+                    
+                        <field name="employee_id_custom" />
+                    
+                </xpath>
+            </field>
+        </record>
+
+
+        <record id="employee_inherited_emp_id_kanban" model="ir.ui.view">
+            <field name="name">hr.employee.kanban.inherit</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.hr_kanban_view_employees"></field>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="before">
+                     <ul><li t-if="record.employee_id_custom.raw_value" class="o_text_overflow"><field name="employee_id_custom"/></li></ul>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+
+</odoo>

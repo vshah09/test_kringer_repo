@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_workcenter_kanban" model="ir.ui.view">
+        <field name="name">mrp.workcenter.kanban.inherit</field>
+        <field name="model">mrp.workcenter</field>
+        <field name="inherit_id" ref="mrp.mrp_workcenter_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="js_class">button_in_kanban</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="oee_tree_view" model="ir.ui.view">
+        <field name="name">mrp.workcenter.productivity.form</field>
+        <field name="model">mrp.workcenter.productivity</field>
+        <field name="inherit_id" ref="mrp.oee_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="workcenter_id" position="after">
+                <field name="production_id"/>
+                <field name="name"/>
+            </field>
+        </field>
+    </record>
+    <record id="view_mrp_production_work_order_search" model="ir.ui.view">
+        <field name="name">mrp.workorder.search</field>
+        <field name="model">mrp.workorder</field>
+        <field name="inherit_id" ref="mrp.view_mrp_production_work_order_search"/>
+        <field name="arch" type="xml">
+            <filter name="pending" position="after">
+                <filter string="Workcenter" name="workcentersearch" domain="[('workcenter_id','!=',False)]"/>
+            </filter>
+        </field>
+    </record>
+    <record id="mrp_bom_tree_view" model="ir.ui.view">
+        <field name="name">mrp.bom.tree</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="type" position="after">
+                <field name="bom_details"/>
+                <field name="kringer_version" optional="hide"/>
+            </field>
+            <xpath expr="//list" position="attributes">
+                <attribute name="default_order">id DESC</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="mrp_bom_form_view" model="ir.ui.view">
+        <field name="name">mrp.bom.form</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Revision Control Log" invisible="bom_details == 'estimated'">
+                    <field name="revision_control_log_ids">
+                        <list editable="bottom" create="0" delete="0">
+                            <field name="job_order_id"/>
+                            <field name="detail_no"/>
+                            <field name="bom_revision_no" readonly="1"/>
+                            <field name="revision_type" readonly="1"/>
+                            <field name="revision_description" readonly="1"/>
+                            <field name="customer_driven"/>
+                            <field name="revision_date" readonly="1"/>
+                            <field name="user_id" readonly="1"/>
+                            <field name="bom_id" column_invisible="True"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+            <xpath expr="//group/group[1]" position="inside">
+                <field name="kringer_version" readonly="1"/>
+                <field name="mrp_bom_line_id" invisible="1"/>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <field name="is_start_revision_btn" invisible="1"/>
+                    <field name="is_complete_revision_btn" invisible="1"/>
+                    <button name="action_start_revision" type="object" invisible="bom_details == 'estimated' or is_start_revision_btn == True" string="Start Revision" class="btn-primary"/>
+                    <button name="complete_revision_button" type="object" invisible="bom_details =='estimated' or is_complete_revision_btn == True" string="Complete Revision" class="btn-primary"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+    <record id="mrp_production_form_view_in" model="ir.ui.view">
+        <field name="name">mrp.production.form.view</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+        <xpath expr="//button[@name='action_cancel']" position="attributes">
+                    <attribute name="confirm">Are you sure you want to cancel the MO ? This action can't be undone.</attribute>
+                </xpath>
+            <xpath expr="//header" position='inside'>
+                <field name="timer_process_completed" invisible="1"/>
+                <button class="btn-primary" name="action_timer_start" type="object" string="Start" data-hotkey="z" title="Start timer" icon="fa-clock-o" invisible="timer_start != False or state == 'done' or mrp_production_source_count != 0 or one_go_mo == False"/>
+                <button class="btn-primary o_fsm_stop" name="action_timer_stop" type="object" string="Stop" data-hotkey="z" title="Stop timer" icon="fa-clock-o" invisible="timer_start == False or mrp_production_source_count != 0"/>
+            </xpath>
+            <xpath expr="//form/sheet/group/group" position="inside">
+                <field name="one_go_mo" invisible="state == 'draft' or mrp_production_source_count != 0"/>
+                <field name="time_duration_added" invisible="1"/>
+                <field name="process_wo_ids" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="time_duration" widget="float_time" readonly="1"/>
+            </xpath>
+            <xpath expr="//sheet/group" position="before">
+                <field name="timer_start" invisible="1"/>
+                <widget name="web_ribbon" title="Timer Start" bg_color="bg-success" invisible="timer_start == False"/>
+            </xpath>
+            <xpath expr="//button[@name='action_cancel']" position="after">
+                <field name="mrp_production_source_count" invisible="1"/>
+                <field name="state" invisible="1"/>
+                <button name="action_process_workorders" type="object" string="Process WO" class="btn-primary" invisible="timer_start ==  False or mrp_production_source_count != 0"/>
+            </xpath>
+            <label for="product_qty" position="before">
+                <field name="job_order_id" invisible="0"/>
+                <field name="is_auto_reload" invisible="1"/>
+                <field name="release_order_id" options="{'no_create': True, 'no_create_edit':True}"/>
+                <field name="kringer_priority" required="1"/>
+            </label>
+            <xpath expr="//field[@name='move_raw_ids']//list//field[@name='product_id']" position="after">
+                <field name="detail_no"/>
+                <field name="bom_length"/>
+                <field name="bom_length_mm" optional="hide"/>
+                <field name="bom_width"/>
+                <field name="bom_width_mm" optional="hide"/>
+                <field name="prep_labour"/>
+                <field name="prep_operations"/>
+            </xpath>
+            <xpath expr="//field[@name='product_id']" position="attributes">
+                <attribute name="options">{'no_create': True, 'no_create_edit':True}</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="mrp_production_tree_view_in" model="ir.ui.view">
+        <field name="name">mrp.production.tree.view</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="job_order_id"/>
+            </xpath>
+            <!-- <xpath expr="//field[@name='priority']" position="replace">
+                <field name="kringer_priority"/>
+            </xpath> -->
+            <xpath expr="//list" position="attributes">
+                <attribute name="default_order">kringer_priority ASC</attribute>
+            </xpath>
+        </field>
+    </record>
+    <!-- <record id="mrp_production_workorder_tree_view_in" model="ir.ui.view">
+        <field name="name">mrp.production.workorder.tree.view.inherits</field>
+        <field name="model">mrp.workorder</field>
+        <field name="inherit_id" ref="mrp.mrp_production_workorder_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="kringer_priority" optional="hide"/>
+            </xpath>
+            <xpath expr="//list" position="attributes">
+                <attribute name="default_order">kringer_priority ASC</attribute>
+            </xpath>
+        </field>
+    </record> -->
+    <record id="one_go_mo_action" model="ir.actions.act_window">
+        <field name="name">One Go Mo</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">mrp.production</field>
+        <field name="view_mode">list,kanban,form,calendar,pivot,graph</field>
+        <field name="view_id" eval="False"/>
+        <field name="search_view_id" ref="mrp.view_mrp_production_filter"/>
+        <field name="context">{'search_default_todo': True, 'default_company_id': allowed_company_ids[0],'edit':
+            0,'create': 0,'delete':0}
+        </field>
+        <field name="domain">[('one_go_mo', '=', True)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No manufacturing order found. Let's create one.
+            </p>
+            <p>
+                Consume <a name="%(product.product_template_action)d" type='action' tabindex="-1">components</a> and
+                build finished products using
+                <a name="%(mrp.mrp_bom_form_action)d" type='action' tabindex="-1">bills of materials</a>
+            </p>
+        </field>
+    </record>
+</odoo>

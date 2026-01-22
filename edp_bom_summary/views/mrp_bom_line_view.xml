@@ -1,0 +1,159 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <record id="mrp_bom_line_view_form_inherit" model="ir.ui.view">
+            <field name="name">mrp.bom.line.view.form.inherit</field>
+            <field name="model">mrp.bom.line</field>
+            <field name="inherit_id" ref="verts_v16_kringer_order.mrp_bom_line_view_form"/>
+            <field name="arch" type="xml">
+                <field name="prep_operations" position="after">
+                    <field name="company_id" invisible="1"/>
+                    <field name="assembly_labour"/>
+                    <field name="assembly_setup_time"/>
+                    <field name="formula_type_id_code" invisible="1"/>
+                    <field name="liquid_sub_categ" string="Type" widget="radio" options="{'horizontal': True}" readonly="1" invisible="liquid_selection not in ['ELASTOMER', 'URETHANE']"/>
+                    <label for="unit_liquid" invisible="not liquid_selection"/>
+                    <div class="o_row" invisible="not liquid_selection" readonly="1">
+                        <field name="unit_liquid" readonly="1"/>
+                        <field name="liquid_uom_id" readonly="1"/>
+                        <field name="unit_liquid_2" readonly="1" invisible="liquid_selection == 'MOLD'"/>
+                        <field name="liquid_uom_id_2" readonly="1" invisible="liquid_selection == 'MOLD'"/>
+                    </div>
+                    <label for="total_liquid" invisible="not liquid_selection"/>
+                    <div class="o_row" invisible="not liquid_selection" readonly="1">
+                        <field name="total_liquid" readonly="1"/>
+                        <field name="liquid_uom_id" readonly="1"/>
+                        <field name="total_liquid_2" readonly="1" invisible="liquid_selection == 'MOLD'"/>
+                        <field name="liquid_uom_id_2" readonly="1" invisible="liquid_selection == 'MOLD'"/>
+                    </div>
+                    <label for="total_sub_liquid" invisible="liquid_selection not in ['ELASTOMER', 'URETHANE']"/>
+                    <div class="o_row" invisible="liquid_selection not in ['ELASTOMER', 'URETHANE']" readonly="1">
+                        <field name="total_sub_liquid" readonly="1"/>
+                        <field name="liquid_uom_id" readonly="1"/>
+                        <field name="total_sub_liquid_2" readonly="1"/>
+                        <field name="liquid_uom_id_2" readonly="1"/>
+                    </div>
+
+                </field>
+                <field name="material_notes" position="before">
+                    <field name="liquid_selection" invisible="formula_type_id_code != '8'" required="formula_type_id_code == '8'"/>
+                </field>
+                <field name="age_of_price" position="after">
+                    <field name="die_cut_cost"/>
+                    <field name="bin_id" string="BIN/PALLET"/>
+                    <field name="bin_rate" string="Bin/Pallet Capacity"/>
+                    <field name="include_tariff"/>
+                    <label for="bin_qty"/>
+                    <div class="o_row">
+                        <field name="bin_qty" string="Required Bin/Pallet Qty" required="1"/>
+                        <button type="object" name="action_open_bin_calculation_wizard" class="oe_stat_button" icon="fa-calculator"/>
+                    </div> 
+                </field>
+                <!-- <xpath expr="//group[@name='all_measure']" position="after">
+                 
+                    <div name="total_sides" string="POLYSPRAY" attrs="{'invisible': [('liquid_selection','=',False)]}" colspan="12">
+                      
+
+                        <div>
+                        
+                            <label for="top_bottom" string="Top + Bottom"/>
+                            <field name="top_bottom" widget="selection" class="oe_inline" />
+                        </div> 
+                        
+                      
+                       <div>
+                            <label for="front_back" string="Back + Front"/>
+                            <field name="front_back" widget="selection" class="oe_inline" />
+                       </div> 
+                       
+                        <div>
+                            <label for="side_side" string="Side + Side"/>
+                            <field name="side_side" widget="selection" class="oe_inline"/>
+                       </div> 
+                    </div>
+                </xpath> -->
+
+                <xpath expr="//field[@name='bom_length_mm']" position="after">
+                    <span class="oe_inline">MM</span>
+
+                   
+                    
+                    <label for="top_bottom" string="Top + Bottom  " class="oe_inline mx-3" style="margin-right: 30px; mrgin-left: 30px;" invisible="liquid_selection != 'POLYSPRAY'"/>
+                    <field name="top_bottom" widget="selection" class="oe_inline" style="margin-right: 20px;" invisible="liquid_selection != 'POLYSPRAY'"/>
+                   
+
+                     <label for="front_back" string="Front + Back  " class="oe_inline mx-3" invisible="liquid_selection != 'POLYSPRAY'"/>
+                    <field name="front_back" widget="selection" class="oe_inline" invisible="liquid_selection != 'POLYSPRAY'"/>
+
+                   
+
+                    <label for="side_side" string="Side + Side   " class="oe_inline mx-3" invisible="liquid_selection != 'POLYSPRAY'"/>
+                    <field name="side_side" widget="selection" class="oe_inline" invisible="liquid_selection != 'POLYSPRAY'"/>
+                    </xpath>
+
+                <xpath expr="//field[@name='bom_width_mm']" position="after">
+                    <span class="oe_inline">MM</span>
+
+                    <label for="total_inches_per_piece" class="oe_inline mx-3" invisible="liquid_selection != 'POLYSPRAY'"/>
+                    <field name="total_inches_per_piece" class="oe_inline" required="1" invisible="liquid_selection != 'POLYSPRAY'"/> IN  
+
+                    <label for="adjusted_total_inches_per_piece" class="oe_inline mx-4" invisible="liquid_selection != 'POLYSPRAY'"/>
+                    <field name="adjusted_total_inches_per_piece" class="oe_inline" required="1" invisible="liquid_selection != 'POLYSPRAY'"/> IN
+                </xpath>
+                
+                <xpath expr="//label[@for='stock_length']" position="before">
+                    <field name="formula_type_id_code" invisible="1"/>
+                    <label for="component_thickness" invisible="formula_type_id_code != '8' and material_type != 'prep_material'"/>
+                        <div invisible="formula_type_id_code != '8' and material_type != 'prep_material'">
+                            <field name="component_thickness" class="oe_inline" required="1"/>
+                            <span style="padding-right: 86px;">IN</span>
+
+                            <label for="total_inches" class="oe_inline mx-3" invisible="liquid_selection != 'POLYSPRAY'"/>
+                            <field name="total_inches" class="oe_inline" required="1" invisible="liquid_selection != 'POLYSPRAY'"/> 
+                            <span style="padding-right: 35px;">IN</span>
+ 
+        
+                            <label for="adjusted_total_inches" class="oe_inline mx-4" invisible="liquid_selection != 'POLYSPRAY'"/>
+                            <field name="adjusted_total_inches" class="oe_inline" required="1" invisible="liquid_selection != 'POLYSPRAY'"/> IN
+
+                        </div>
+
+                    <!-- <label for="total_inches" class="oe_inline mx-3" attrs="{'invisible': [('liquid_selection', '!=', 'POLYSPRAY')]}"/>
+                    <field name="total_inches"  class="oe_inline" required = "1" attrs="{'invisible': [('liquid_selection', '!=', 'POLYSPRAY')]}"/> IN  
+
+                    <label for="adjusted_total_inches" class="oe_inline mx-4" attrs="{'invisible': [('liquid_selection', '!=', 'POLYSPRAY')]}"  />
+                    <field name="adjusted_total_inches"  class="oe_inline"   required = "1" attrs="{'invisible': [('liquid_selection', '!=', 'POLYSPRAY')]}"/> IN -->
+
+                </xpath>
+                <field name="unit_quantity" position="attributes">
+                    <attribute name="readonly">liquid_selection in ['ELASTOMER', 'URETHANE']</attribute>
+                    
+                  
+                </field>
+                <field name="material_type" position="attributes">
+                    <attribute name="readonly">liquid_selection in ['ELASTOMER', 'URETHANE']</attribute>
+                </field> 
+                <xpath expr="//page" position="inside">
+                    <div colspan="2" class="alert alert-danger text-center mb-0" role="alert" invisible="price != 0 or formula_type_id_code != '8' and liquid_sub_categ != 'ISO'">
+                        <div>
+                            <p class="my-0" invisible="liquid_sub_categ == 'ISO'">
+                                Price of the detail can not be zero. Please update the price.
+                            </p>
+                        </div>
+                        <div>
+                            <p class="my-0" invisible="bom_length != 0">
+                                Bom length is zero. Update the bom length if needed.
+                            </p>
+                            <p class="my-0" invisible="bom_width != 0">
+                                Bom width is zero. Update the bom width if needed.
+                            </p>
+                            <p class="my-0" invisible="component_thickness != 0">
+                                Thickness of the detail is zero. Update thickness if needed.
+                            </p>
+                        </div>
+                    </div>   
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

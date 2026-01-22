@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="kringer_job_order_form_view_inherit_add_product_id" model="ir.ui.view">
+            <field name="name">kringer.job.order.tree.add.productid</field>
+            <field name="model">job.order</field>
+            <field name="inherit_id" ref="verts_v16_kringer_order.kringer_job_order_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='project_task_ids']" position="before">
+                    <field name="dynamic_product_ids" invisible="1" />
+                </xpath>
+                <xpath expr="//field[@name='project_task_ids']//list//field[@name='user_ids']" position="after">
+                    <field name="product_ids" column_invisible="1"/>
+                    <field name="product_tmpl_id" widget="many2one_tags" options="{'no_create': True}"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

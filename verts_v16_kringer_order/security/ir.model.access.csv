@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_job_order,job.order,model_job_order,base.group_erp_manager,1,1,1,1
+access_formula_type,formula.type,model_formula_type,base.group_user,1,1,1,1
+access_prep_operation,prep.operation,model_prep_operation,base.group_user,1,1,1,1
+access_bom_prep_operation_line,bom.prep.operation.line,model_bom_prep_operation_line,base.group_user,1,1,1,1
+access_bom_prep_operation,bom.prep.operation,model_bom_prep_operation,base.group_user,1,1,1,1
+access_prep_operation_wizard,prep.operation.wizard,model_prep_operation_wizard,base.group_user,1,1,1,1
+access_prep_operation_line_wizard,prep.operation.line.wizard,model_prep_operation_line_wizard,base.group_user,1,1,1,1
+access_release_order,access_release_order,model_release_order,base.group_erp_manager,1,1,1,1
+access_po_customer_order,access_po_customer_order,verts_v16_kringer_order.model_po_customer_order,base.group_user,1,1,1,1
+access_revision_control_log,access_revision_control_log,model_revision_control_log,base.group_user,1,1,1,1
+access_revision_type,access_revision_type,model_revision_type,base.group_user,1,1,1,1
+access_process_workorder_wizard,access_process_workorder_wizard,verts_v16_kringer_order.model_process_workorder_wizard,base.group_user,1,1,1,1
+access_process_workorder_line,access_process_workorder_line,verts_v16_kringer_order.model_process_workorder_line,base.group_user,1,1,1,1
+

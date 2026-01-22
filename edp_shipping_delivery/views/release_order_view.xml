@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>  
+        <record id="lot_print_barcode_server_action" model="ir.actions.server">
+            <field name="name">Print Barcode</field>
+            <field name="model_id" ref="edp_shipping_delivery.model_stock_lot"/>
+            <field name="binding_model_id" ref="edp_shipping_delivery.model_stock_lot" />
+            <field name="binding_view_types">list,form</field>
+            <field name="state">code</field>
+            <field name="code">records.print_barcode()</field>
+        </record>
+        <record id="kringer_release_order_form_view_inherit_work_order_report" model="ir.ui.view">
+            <field name="name">release.order.form.inherited</field>
+            <field name="model">release.order</field>
+            <field name="inherit_id" ref="verts_v16_kringer_order.kringer_release_order_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet/div[@name='button_box']/button[@name='manufacturing_order_view']" position="after">
+                    <button type="object" name="action_view_delivery" class="oe_stat_button" icon="fa-truck" modifiers="{&quot;invisible&quot;: [[&quot;delivery_count&quot;, &quot;=&quot;, 0]]}">
+                        <field name="delivery_count" widget="statinfo" string="Delivery" modifiers="{&quot;readonly&quot;: true}"/>
+                    </button>
+                </xpath>
+                <xpath expr="//field[@name='end_seq_no']" position="after">
+                    <field name="delivered_qty"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="kringer_release_order_form2_view_inherit_work_order_report" model="ir.ui.view">
+            <field name="name">job.order.form2.inherited</field>
+            <field name="model">job.order</field>
+            <field name="inherit_id" ref="verts_v16_kringer_order.kringer_job_order_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet/div[@name='button_box']/button[@name='manufacturing_order_view']" position="after">
+                    <button type="object" name="action_view_delivery" class="oe_stat_button" icon="fa-truck" modifiers="{&quot;invisible&quot;: [[&quot;delivery_count&quot;, &quot;=&quot;, 0]]}">
+                        <field name="delivery_count" widget="statinfo" string="Delivery" modifiers="{&quot;readonly&quot;: true}"/>
+                    </button>
+                </xpath>
+                <xpath expr="//sheet//form[@name='release_order_form']//field[@name='end_seq_no']" position="after">
+                    <field name="delivered_qty"/>
+                </xpath>
+                <xpath expr="//notebook//page[@name='release_order_line']//list//field[@name='total_cost']" position="before">
+
+                   <field name="delivered_qty" optional="show"/>
+                 </xpath>
+            </field>
+        </record>
+</odoo>

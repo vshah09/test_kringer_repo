@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <record id="kringer_job_order_form_view_inherit_import_engineering_task" model="ir.ui.view">
+            <field name="name">kringer.job.order.tree.importengineeringtask</field>
+            <field name="model">job.order</field>
+            <field name="inherit_id" ref="verts_v16_kringer_order.kringer_job_order_form_view"/>
+            <field name="arch" type="xml">
+                <!-- This adds a button in existing tree to add import details -->
+                <!-- <xpath expr="field[@name='project_task_ids']" position="inside">
+                    <control>
+                    <button name="action_import_engineering_task" class="btn-link" type="object" string="Import Engineering Task" context="{'active_id': parent.id}"/>
+                    </control>
+                </xpath> -->
+
+                <xpath expr="//field[@name='project_task_ids']" position="attributes">
+                    <attribute name="widget">section_and_note_one2many</attribute>
+                </xpath>
+
+                
+                <xpath expr="//field[@name='project_task_ids']//list" position="attributes">
+                    <attribute name="editable">bottom</attribute>
+                    <!-- <attribute name="js">web.assets_backend['edp_sales_module.custom_tree_view']</attribute> -->
+                    <attribute name="delete">False</attribute>
+                </xpath> 
+                
+                <xpath expr="//field[@name='project_task_ids']//list//field[@name='name']" position="replace">
+                    <field name="name" readonly="display_type == 'line_section'"/>
+                </xpath>
+
+                <xpath expr="//field[@name='project_task_ids']//list//field[@name='name']" position="attributes">
+                    <attribute name="widget">section_and_note_text</attribute>
+                    <!-- <attribute name="modifiers">{"readonly": [["display_type", "=", "line_section"]]}</attribute> -->
+                    <attribute name="optional">show</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='project_task_ids']//list//field[@name='name']" position="before">
+                    <field name="sequence" widget="handle" invisible="display_type == 'line_section'"/>
+                    <field name="display_type" column_invisible="1"/>
+                    <!-- <button name="delete" type="object" string="Delete" attrs="{'invisible': [('display_type', '=', 'line_section')]}" /> -->
+                    <control>
+                        <create string="Add a line"/> 
+                        <!-- <create name="add_section_control" string="Add a section" context="{'default_display_type': 'line_section'}" invisible="1"/>   -->
+                        <button name="action_import_engineering_task" class="btn-link" type="object" string="Import Engineering Task" context="{'active_id': parent.id}"/>
+                        <button name="action_import_shop_floor_task" class="btn-link" type="object" string="Import Shop Floor Task" context="{'active_id': parent.id}"/>
+                    
+                    </control>
+
+                    
+                </xpath>
+                
+                <xpath expr="//field[@name='project_task_ids']//list//field[@name='remaining_hours']" position="before">
+                    <button name="open_custom_form" type="object" class="fa fa-fw o_button_icon fa-external-link"/>
+                </xpath>
+
+                <xpath expr="//field[@name='project_task_ids']//list//field[@name='remaining_hours']" position="after">
+                        <button name="unlink" class="o_list_record_remove text-center fa fa-trash-o" type="object" invisible="display_type == 'line_section'"/>
+                </xpath>
+
+                <!-- <field name="user_ids" position="before">
+                </field> -->
+            </field>
+        </record>
+    </data>
+</odoo>

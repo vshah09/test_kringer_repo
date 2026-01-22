@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+         <!-- "Employee Id Added in Employee Form" -->
+    
+   
+   
+        <record id="view_weekly_metric_grid" model="ir.ui.view">
+            <field name="name">weekly.metric.grid</field>
+            <field name="model">eos.data</field> <!-- Replace with your actual model -->
+            <field name="arch" type="xml">
+                <grid string="Weekly Metrics" editable="1" create="false">
+                    <!-- Rows: Employees -->
+                    <field name="employee_id" type="row" widget="timesheet_many2one_avatar_employee" section="1"/>
+                    <field name="kpi_name" type="row"/>
+                    <field name="goal_display" type="row"/>
+
+                    <!-- Columns: Weekly intervals -->
+                    <field name="week_start_date" type="col">                        
+                        <range name="week" string="Week" span="week" step="week"/>
+                        <range name="month" string="Month" span="month" step="week"/>
+                        <range name="year" string="Year" span="year" step="week"/>
+                    </field>
+
+                    <!-- Metric to track -->
+                    <field name="kpi_value" type="measure"/>                    
+                </grid>
+            </field>
+        </record>
+
+        <record id="list_view_eos_data" model="ir.ui.view">
+            <field name="name">weekly.metric.list</field>
+            <field name="model">eos.data</field>
+            <field name="arch" type="xml">
+                <list string="Weekly KPI data">                                                       
+                    <button class="oe_stat_button" name="action_create_rock" type="object" title="Create Rock" icon="fa-rocket"/>
+                    <button class="oe_stat_button" name="action_create_to_do" type="object" title="Create To-Do" icon="fa-list"/>
+                    <button class="oe_stat_button" name="action_create_issues" type="object" title="Create Issues" icon="fa-info-circle"/>                    
+                    <field name="employee_id" widget="many2one_avatar_employee"/>
+                    <field name="kpi_name"/>                                        
+                    <!-- <field name="target_value"/> -->                    
+                    <field name="goal_success" column_invisible="1"/>
+                    <field name="kpi_value" decoration-success="goal_success == 1" decoration-danger="goal_success != 1"/>                                        
+                    <field name="goal_display"/>
+                    <field name="eos_task_id" optional="hide"/>                    
+                    <field name="week_start_date" string="Date" optional="hide"/>                    
+                    <field name="goal_oriented_rule" optional="hide"/>
+                    <field name="unit" optional="hide" string="Goal Unit"/>   
+                    <field name="goal_float" optional="hide"/>                 
+                    <field name="goal_min" optional="hide"/>
+                    <field name="goal_max" optional="hide"/>
+                    <field name="goal_yes_no" optional="hide"/>                    
+                </list>
+            </field>
+        </record>
+
+        <record id="form_view_eos_data" model="ir.ui.view">
+            <field name="name">eos.data.form</field>
+            <field name="model">eos.data</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group string="KPI Details">
+                                <field name="employee_id"/>
+                                <field name="kpi_name"/>                                
+                                <field name="kpi_value"/>
+                                <field name="goal_display"/>                                                    
+                                <field name="description"/>
+                            </group>
+                            <group string="Goal Settings">
+                                <field name="unit" string="Goal Unit"/>                    
+                                <field name="goal_oriented_rule"/>                                                    
+                                <field name="goal_float"/>
+                                <field name="goal_min"/>
+                                <field name="goal_max"/>
+                                <field name="goal_yes_no"/> 
+                                <field name="currency_id"/> 
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+         <record id="list_view_eos_child_ids_issues" model="ir.ui.view">
+            <field name="name">eos.child.issues.list.view</field>
+            <field name="model">project.task</field>
+            <field name="arch" type="xml">
+                <list editable="bottom">                         
+                    <field name="sequence" widget="handle"/>                           
+                    <field name="id" column_invisible="True" options="{'enable_formatting': False}"/>
+                    <field name="parent_id" column_invisible="True"/>
+                    <field name="priority" widget="priority" nolabel="1" width="20px"/>
+                    <field name="state" widget="project_task_state_selection" nolabel="1" width="20px"/>
+                    <button class="oe_stat_button" name="action_create_rock" type="object" title="Create Rock" icon="fa-rocket" invisible="eos_task_type == '1'"/>
+                    <button class="oe_stat_button" name="action_create_to_do" type="object" title="Create To-Do" icon="fa-list" invisible="eos_task_type == '2'"/>
+                    <button class="oe_stat_button" name="action_create_issues" type="object" title="Create Issues" icon="fa-info-circle" invisible="eos_task_type == '3'"/>
+                    <field name="user_ids" widget="many2many_avatar_user" optional="show"/>
+                    <field name="name" widget="name_with_subtask_count"/>
+                    <field name="subtask_count" column_invisible="True"/>
+                    <field name="closed_subtask_count" column_invisible="True"/>
+                    <field name="project_id" string="Project" optional="hide" options="{'no_open': 1}" widget="project"/>
+                    <field name="milestone_id" optional="hide" context="{'default_project_id': project_id}" column_invisible="not parent.allow_milestones" invisible="not allow_milestones"/>
+                    <field name="partner_id" optional="hide" widget="res_partner_many2one" invisible="not project_id"/>                    
+                    <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                    <field name="company_id" column_invisible="True"/>
+                    <field name="date_deadline" invisible="state in ['1_done', '1_canceled']" optional="show" decoration-danger="date_deadline and date_deadline &lt; current_date"/>
+                    <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="hide"/>                    
+                    <field name="eos_task_type" optional="hide"/>
+                </list>
+            </field>
+        </record>
+
+        
+
+        <record id="form_view_eos_project_task" model="ir.ui.view">
+            <field name="name">eos.project.task.form</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_form2"/>
+            <field name="arch" type="xml">                        
+                <xpath expr="//form[1]/sheet[1]/group[1]/group[1]/field[@name='tag_ids']" position="after">
+                    <field name="eos_task_type" invisible="1"/>                    
+                    <field name="eos_meeting_template_id" invisible="is_eos_project != 1"/>
+                </xpath>                
+                <xpath expr="//form[1]/sheet[1]/notebook[1]/page[@name='sub_tasks_page']" position="before">
+                    <page name="eos_segue_page" string="SEGUE" invisible="is_eos_project != 1">
+                        <field name="eos_segue"/>
+                    </page>
+                    <page name="eos_data_page" string="KPI DATA" invisible="is_eos_project != 1">                        
+                        <button type="object" name="action_eos_grid_view" class="btn btn-primary">KPI Dashboard</button>
+                        <field name="eos_data_ids"/>                                                    
+                    </page>
+                    <page name="eos_filter_child_rocks" string="ROCK" invisible="is_eos_project != 1">                        
+                        <field name="eos_child_ids_rock" mode="list,form" context="{'default_eos_task_type':'1','default_project_id': project_id,'default_display_in_project': False,'default_user_ids': user_ids,'default_parent_id': id,                                         'default_partner_id': partner_id,'default_milestone_id': allow_milestones and milestone_id,'closed_X2M_count': closed_subtask_count,'list_view_ref': 'edp_eos.list_view_eos_child_ids_issues',}" widget="subtasks_one2many">                           
+                        </field>
+                    </page>
+                    <page name="eos_headlines" string="Headlines" invisible="is_eos_project != 1">
+                        <field name="eos_headlines"/>
+                    </page>
+                    <page name="eos_filter_child_todos" string="To-Dos" invisible="is_eos_project != 1">                        
+                        <field name="eos_child_ids_todos" mode="list,form" context="{'default_eos_task_type':'2','default_project_id': project_id,'default_display_in_project': False,'default_user_ids': user_ids,'default_parent_id': id,                                         'default_partner_id': partner_id,'default_milestone_id': allow_milestones and milestone_id,'closed_X2M_count': closed_subtask_count,'list_view_ref': 'edp_eos.list_view_eos_child_ids_issues',}" widget="subtasks_one2many">                            
+                        </field>
+                    </page>
+                    <page name="eos_filter_child_issues" string="Issues" invisible="is_eos_project != 1">                         
+                        <field name="eos_child_ids_issues" mode="list,form" context="{'default_eos_task_type':'3','default_project_id': project_id,'default_display_in_project': False,'default_user_ids': user_ids,'default_parent_id': id,'default_partner_id': partner_id,'default_milestone_id': allow_milestones and milestone_id,'closed_X2M_count': closed_subtask_count,'list_view_ref': 'edp_eos.list_view_eos_child_ids_issues',}" widget="subtasks_one2many">                                               
+                        </field>
+                    </page>                   
+                    <page name="eos_conclude" string="Conclude" invisible="is_eos_project != 1">
+                        <field name="eos_rating_ids" string="Ratings">
+                            <list editable="bottom">
+                                <field name="user_id"/>
+                                <field name="rating_no" attrs="{'invisible': ['|', ('rating_no', '&lt;', 0.0), ('rating_no', '&gt;', 10)]}"/>
+                            </list>
+                        </field>                        
+                    </page>
+                </xpath>   
+                <xpath expr="//form[1]/sheet[1]/notebook[1]/page[@name='sub_tasks_page']" position="attributes">                        
+                    <attribute name="invisible">is_eos_project</attribute>
+                </xpath>
+                <xpath expr="//form[1]/header[1]/field[@name='state2'][2]" position="attributes">
+                    <attribute name="invisible">is_eos_project == True</attribute>
+                </xpath>
+                <xpath expr="//button[@name='close_task']" position="attributes">
+                    <attribute name="invisible">state2 == "closed" or is_eos_project == True</attribute>
+                </xpath>
+            </field>            
+        </record>
+
+        <record id="kanban_view_eos_project" model="ir.ui.view">
+            <field name="name">eos.project.kanban</field>
+            <field name="model">project.project</field>
+            <field name="inherit_id" ref="project.view_project_kanban"/>
+            <field name="arch" type="xml">        
+                <xpath expr="//field[@name='label_tasks']" position="after">
+                    <field name="is_eos_project" invisible="1"/>
+                </xpath>            
+            </field>
+        </record>
+
+        <!-- Define the action to open a project view -->
+        <record id="action_eos_project" model="ir.actions.act_window">
+            <field name="name">EOS Projects</field>
+            <field name="res_model">project.project</field>
+            <field name="view_mode">kanban,list,form</field>
+            <field name="view_ids" eval="[
+                                        (5, 0, 0),(0, 0, {'view_mode': 'kanban', 'view_id': ref('kanban_view_eos_project')})                         
+                                      ]"/>
+            <field name="domain">[('is_eos_project', '=', 'True')]</field>
+            <field name="context">{'default_is_eos_project': 'True'}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first EOS Project
+                </p>
+            </field>
+        </record>
+       
+
+        <!-- Define the action to open a view -->
+        <record id="action_eos_kpi_data" model="ir.actions.act_window">
+            <field name="name">EOS DATA</field>
+            <field name="res_model">eos.data</field>
+            <field name="view_mode">list,form,grid</field>            
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first EOS Data
+                </p>
+            </field>
+        </record>
+
+        <menuitem id="menu_eos"
+                name="EOS"
+                sequence="10"                
+                
+                web_icon="edp_eos,static/description/icon.png"/>
+
+
+         <!-- Define the top-level menu (the app) -->
+        <menuitem id="menu_eos_data"
+                name="KPI Data"
+                sequence="3"
+                action="action_eos_kpi_data"
+                parent="menu_eos"              
+              />
+
+        <menuitem id="menu_eos_project"
+                name="Projects"
+                sequence="2"
+                action="action_eos_project"   
+                parent="menu_eos"           
+               />
+
+                 <!-- Define the top-level menu (the app) -->
+      
+        <record id="module_category_eos" model="ir.module.category">
+            <field name="name">EOS</field>
+            <field name="sequence">10</field>
+        </record>
+
+
+
+    </data>
+
+</odoo>

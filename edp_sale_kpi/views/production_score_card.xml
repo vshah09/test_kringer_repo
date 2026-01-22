@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+   <odoo>
+
+     <record id="view_production_score_card_tree" model="ir.ui.view">
+        <field name="name">Production Score Card KPI</field>
+        <field name="model">prodcution.score.card</field>
+        <field name="arch" type="xml">
+            <list >
+                <field name="name" readonly="1"/>
+               
+                <field name="start_date"/>
+                <field name="end_date"/>                       
+               
+                
+            </list>
+        </field>
+    </record>
+
+    
+        <record id="view_production_score_card_form" model="ir.ui.view">
+            <field name="name">prodcution.score.card.form</field>
+            <field name="model">prodcution.score.card</field>
+            <field name="arch" type="xml">
+                <form string="Production Score Card KPI">
+                <sheet>
+                    <sheet>
+                          <group  col="3">
+                                
+
+
+                            <group string="GOAL" col="2" >
+                                <group >
+                                        <field name="name" invisible="1"/>
+                                        <field name="start_date"/>
+                                        <field name="production_manager_id" options="{'no_create': True}" invisible="1" required="0"/>
+                                        <field name="turn_over_target"/>
+                                        <field name="shipping_efficency_target"/>
+                                        <field name="ontime_production_target"/>
+                                    </group>
+                                    <group>
+                                        <field name="end_date"/>
+                                        <field name="absenteeism_rate_target"/>
+                                        <field name="quality_target"/>
+                                        <field name="shop_supply_save_target_per_employee"/>
+                                     </group>
+                                   
+                                   
+                                </group>
+                              <group col="2">
+
+                                    <group string="Shop Supply (Monthly)">
+                                        <field name="last_month_shop_supply_amount" readonly="1"></field>
+                                        <field name="current_month_shop_supply_amount" readonly="1"></field>
+                                        <field name="shop_supply_saving_html" widget="html" readonly="1"></field>
+                                     </group>
+
+                                     <group string="Shop Supply (Monthly)">
+                                        <field name="last_month_shop_supply_amount_per_emp" readonly="1"></field>
+                                        <field name="current_month_shop_supply_amount_per_emp" readonly="1"></field>
+                                        <field name="active_employee" readonly="1"></field>
+                                     </group>
+
+                                     
+
+                               </group>
+
+                                <group string="Workcenter Hours"  >
+                                        <field name="polyurethane_total_hours" readonly="1"></field>
+                                        <field name="waterjet_total_hours" readonly="1"></field>
+                                      
+                                </group>
+                                     
+
+
+
+                                     
+                                    
+                               
+                                
+                            </group>
+
+                            <button name="view_report" string="View Report" type="object" icon="fa-play" class="btn-primary"/>
+                   
+                </sheet>
+
+                <sheet>
+                    <field name="score_card_line_ids" readonly="1" force_save="1" >
+                    <list delete="false" create="false" edit="false" limit="500">  
+                        <field name="week_no" column_invisible="1"/>
+                        <field name="score_card_id" column_invisible="1"/>
+                        <field name="week_end" optional="hide"/>
+                        <field name="formatted_date" width="50px" string="Week Day"/>
+                        <field name="sc_turnover_rate" column_invisible="1"/>
+                        <field name="sc_absenteeism_rate" column_invisible="1"/>
+                        <field name="employee_left" width="50px" />
+                        <field name="employee_count" width="50px" />
+
+                        <field name="turnover_rate"
+                                decoration-danger="sc_turnover_rate &lt;= -10"
+                                decoration-warning="sc_turnover_rate &gt; -10 and sc_turnover_rate &lt; 0"
+                                decoration-success="sc_turnover_rate &gt;= 0"/>
+
+                        <field name="absenteeism_rate" 
+                            decoration-success="absenteeism_rate &lt;= sc_absenteeism_rate"
+                            decoration-danger="absenteeism_rate &gt; sc_absenteeism_rate"/>
+
+                        <field name="shipped_qty" optional="show"/>
+                        <field name="actual_reported_qty" column_invisible="1" optional="show"/>
+                        <field name="estimated_hours_used" optional="show"/>
+                        <field name="actual_worked_hours" optional="show"/>
+                        <field name="shipping_efficency" decoration-success="shipping_efficency &gt;= sc_shipping_efficency_target"
+                            decoration-danger="shipping_efficency &lt; sc_shipping_efficency_target"/>
+                        <button name="action_open_shipping"
+                            type="object"
+                            icon="fa-search"
+                            width="1%"
+                         />
+                        <field name="total_produced_qty" optional="show"/>
+                        <field name="total_scrap_qty" optional="show"/>
+                        <field name="total_built_hours" optional="show"/>
+                        <field name="total_scrap_hours" optional="show"/>
+                        <field name="scrap_percent" widget="float" decoration-success="scrap_percent &lt;= parent.quality_target"
+                            decoration-danger="scrap_percent &gt; parent.quality_target"/>
+
+                        <field name="total_shipments" optional="show"/>
+                        <field name="total_on_time_shipments" optional="show"/>
+                        <field name="total_on_time_shipments_per" optional="show" decoration-success="total_on_time_shipments_per &gt;= parent.ontime_production_target"
+                            decoration-danger="total_on_time_shipments_per &lt; parent.ontime_production_target"/>
+
+
+                    </list>
+                </field>
+                   
+                </sheet>
+            </sheet>
+            <chatter reload_on_attachment="True" open_attachments="True"/>
+               
+            </form>
+            </field>
+        </record>
+
+         <record id="action_view_production_score_card_form" model="ir.actions.act_window">
+        <field name="name">Production Score Card KPI</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">prodcution.score.card</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
+
+   
+
+
+<!-- 
+    <menuitem id="menu_view_score_card_form" name="Estimate Score Card" parent="sale.menu_sale_report" action="action_view_score_card_form"  sequence="52" /> -->
+

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--Wizard Form View-->
+    <record id="prep_operation_wizard_form_view" model="ir.ui.view">
+        <field name="name">prep.operation.wizard.form.view</field>
+        <field name="model">prep.operation.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Prep Operation">
+                <group>
+                    <group>
+                        <field name="bom_id" invisible="1"/>
+                    </group>
+                    <field name="prep_operation_line_wizard_ids">
+                        <list create="0" editable="bottom" delete="0">
+                            <field name="select_operation"/>
+                            <field name="name"/>
+                            <field name="hit_time"/>
+                            <field name="no_hits"/>
+                            <field name="no_men"/>
+                            <field name="setup_time"/>
+                            <field name="short_name"/>
+                            <field name="run_time"/>
+                            <field name="mrp_workcenter_id"/>
+                            <field name="prep_operation_wizard_id" column_invisible="True"/>
+                        </list>
+                    </field>
+                </group>
+                <footer>
+                    <button name="action_add_operation" string="Apply" type="object" class="oe_highlight, btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

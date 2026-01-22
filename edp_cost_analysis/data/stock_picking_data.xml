@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!--Stock Reservation sequence-->
+        <record id="sequence_reservation_seq" model="ir.sequence">
+            <field name="name">Stock Reservation Sequence</field>
+            <field name="prefix">WH/RES/</field>
+            <field name="active">TRUE</field>
+            <field name="padding">5</field>
+            <field eval="1" name="number_next"/>
+            <field eval="1" name="number_increment"/>
+        </record>
+
+        <record id="stock_reservation_picking" model='stock.picking.type'>
+            <field name="name">Stock Reservation</field>
+            <field name="code">internal</field>
+            <field name="sequence_code">RES</field>
+            <field name="sequence_id" ref="edp_cost_analysis.sequence_reservation_seq"/>
+            <field name="warehouse_id" ref="stock.warehouse0"/>
+            <field name="default_location_src_id" model="stock.location" eval="obj().env.ref('stock.warehouse0').lot_stock_id.id"/>
+            <field name="default_location_dest_id" ref="stock.stock_location_locations_virtual" />
+            <field name="active">TRUE</field>
+ 
+            <field name="show_reserved_sns">TRUE</field>
+            <field name="show_operations">TRUE</field>
+        </record>
+
+        
+    </data>
+</odoo>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Vehicle Master -->
+        <!-- Added Default vehicle selection -->
+        <record id="48_flat_bed_data" model="vehicle.vehicle">
+            <field name="name">48 FLAT BED</field>
+        </record>
+        <record id="53_foot_trailer_data" model="vehicle.vehicle">
+            <field name="name">53 FOOT TRAILER</field>
+        </record>
+    </data>
+</odoo>

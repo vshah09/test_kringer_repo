@@ -1,0 +1,281 @@
+<odoo>
+        <record id="view_job_costing_simulator_wizard" model="ir.ui.view">
+            <field name="name">job.costing.simulator.wizard.form</field>
+            <field name="model">job.costing.simulator.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Job Costing Simulator">
+                    <sheet>
+                        <div class="oe_title">
+                                <h1>
+                                    <field name="name" readonly="1"/>
+                                </h1>
+                        </div>
+                        <group>
+                            <group> 
+                                <field name="job_costing_id" readonly="1"/>
+                                <field name="job_order_id" readonly="1" invisible="1"/>
+                                <!-- <field name="release_order_ids" invisible="0"/> -->
+                                <field name="product_ids" widget="many2many_tags" readonly="1"/>
+                                <field name="job_costing_line_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            </group>
+                            <group>
+                                <button type="object" name="create_default_lines" class="oe_stat_button" icon="fa-refresh" string="create lines" invisible="1"/>
+                                <field name="add_actual_release_orders_checkbox"/>
+                                <field name="total_revenue" widget="monetary"/>
+                                <field name="cost_variance" widget="percentage"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="release" string="Release Orders">
+                                <field name="is_group_readonly" invisible="1"/>
+                                <group invisible="is_group_readonly">
+                                    <group>
+                                        <field name="filter_by_product" string="Filter By Product" readonly="is_group_readonly"/>
+                                    </group>
+
+                                    <group>
+                                        <field name="product_id" options="{'no_create': True, 'no_create_edit':True}" placeholder="Select Product from the list" readonly="not filter_by_product or is_group_readonly"/>
+                                    </group>
+                                    
+                                </group>
+                                <field name="releaselines_ids" invisible="1"/>
+                                <field name="filtered_releaselines_ids">
+                                    <list create="false"> 
+                                        <button name="on_row_click" class="o_list_record_remove text-center fa fa-pencil" type="object" invisible="is_actual_release_order_checkbox"/>
+                                        <field name="is_visible_checkbox" column_invisible="True"/>
+                                        <field name="name" string="Release Order"/>
+                                        <field name="product_id" optional="show"/>
+                                        <field name="quantity" sum="total"/>
+                                        <field name="job_costing_simulator_id" column_invisible="True"/>
+                                        <field name="release_order_ids" widget="many2many_tags" optional="show"/> 
+                                        <field name="reduced_material_cost_actual" string="Actual Material Cost" optional="hide" sum="total"/>
+                                        <field name="reduced_material_cost_estimated" string="Estimated Material Cost" optional="hide" sum="total"/>
+                                        <field name="reduced_manufacturing_cost_actual" string="Actual Manufacturing Cost" optional="hide" sum="total"/>
+                                        <field name="reduced_manufacturing_cost_estimated" string="Estimated Manufacturing Cost" optional="hide" sum="total"/>
+                                        <field name="reduced_support_task_cost_actual" string="Actual Support Task Cost" optional="hide" sum="total"/>
+                                        <field name="reduced_support_task_cost_estimated" string="Estimated Support Task Cost" optional="hide" sum="total"/>
+                                        <field name="job_cost_actual" optional="show" string="Actual Job Cost" widget="monetary" sum="total"/>
+                                        <field name="job_cost_estimated" optional="show" string="Estimated Job Cost" widget="monetary" sum="total"/>
+                                        <field name="job_cost_revenue" optional="show" string="Revenue" widget="monetary" sum="total"/>
+                                        <field name="is_actual_release_order_checkbox" column_invisible="True"/>
+                                        <field name="state" string="Order Type" optional="show" widget="badge" decoration-success="state == 'actual'" decoration-info="state == 'virtual'"/>
+                                        <button name="unlink" class="o_list_record_remove text-center fa fa-trash-o" type="object" invisible="is_actual_release_order_checkbox"/>
+                                    </list>
+                                </field>
+                                <button name="add_new_release_line" string="Add Release Order" type="object"/>
+                            </page>
+                            <page name="Configurations" string="Configurations">
+                                <group>
+                                    <group name="group_add_cost" string="Add Cost">
+                                        <field name="material_cost_checkbox" string="Material Cost"/>
+                                        <field name="support_task_cost_checkbox" string="Support Task Cost"/>
+                                        <field name="manufacturing_cost_checkbox" string="Manufacturing Cost"/>
+                                        <field name="select_all_checkbox" string="Select All"/>
+                                    </group>       
+                                    <group string="Additional Cost">
+                                        <field name="cost_calculation_method" widget="radio" options="{'horizontal': false}"/>
+                                        <field name="overhead_cost" widget="percentage"/> 
+                                        <field name="currency_id" invisible="1"/> 
+                                        <field name="fixed_cost" widget="monetary"/>                              
+                                    </group>
+                                    
+                                </group>
+                                <group>
+                                    <group name="reduce_cost" string="Default Cost Reduction(estimated)">
+                                        <field name="estimated_material_cost_reduction" widget="percentage" string="Material Cost"/>
+                                        <field name="estimated_support_task_cost_reduction" widget="percentage" string="SUpport Task Cost"/>
+                                        <field name="estimated_manufacturing_cost_reduction" widget="percentage" string="Manufacturing Cost"/>
+                                        <field name="estimated_job_cost_reduction" widget="percentage" string="Job Cost"/>
+                                    </group>
+                                    <group name="reduce_cost2" string="Default Cost Reduction(actual)">
+                                        <field name="actual_material_cost_reduction" widget="percentage" string="Material Cost"/>
+                                        <field name="actual_support_task_cost_reduction" widget="percentage" string="Support Task Cost"/>
+                                        <field name="actual_manufacturing_cost_reduction" widget="percentage" string="Manufacturing Cost"/>
+                                        <field name="actual_job_cost_reduction" widget="percentage" string="Job Cost"/>
+                                    </group>
+                                    
+                                </group>
+                            </page>
+                        </notebook>
+                        <footer>
+                            <!-- <button name="simulate_job_costing" string="Simulate" type="object" class="btn-primary"/> -->
+                            <button string="Cancel" class="btn-secondary" special="cancel"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+            <record id="view_job_costing_simulator_releaselines_wizard" model="ir.ui.view">
+                <field name="name">job.costing.simulator.releaselines.wizard.form</field>
+                <field name="model">job.costing.simulator.releaselines.wizard</field>
+                <field name="arch" type="xml">
+                    <form string="Release Line" create="true" edit="true">
+                                   
+                                        <sheet>
+                                            <div class="oe_title">
+                                                <h1>
+                                                    <field name="job_costing_simulator_id" invisible="1"/>
+                                                    <field name="job_costing_id" readonly="1" invisible="1"/>
+                                                    <field name="name" placeholder="Enter Release Order Name"/>
+                                                </h1>
+                                            </div>
+                                            <group>
+                                                <group string="Basic Information">
+                                                    <field name="quantity" string="Quantity"/>
+                                                    <field name="product_ids" widget="many2many_tags" readonly="1" invisible="1"/>
+                                                    <field name="product_id" options="{'no_create': True}"/>
+                                                    <field name="currency_id" invisible="1"/>
+                                                    <field name="release_order_parent_ids" widget="many2many_tags" invisible="1"/>
+                                                    <field name="release_order_ids" widget="many2many_tags" string="Release Orders" editable="top" options="{'no_create': True}"/>
+                                                </group>
+
+                                                <group string="Job Cost">
+                                                    <field name="job_cost_estimated" widget="monetary" string="Estimated"/>
+                                                    <field name="job_cost_actual" widget="monetary" string="Actual"/>
+                                                    <field name="job_cost_revenue" widget="monetary" string="Revenue"/>
+                                                    <field name="is_visible_checkbox" invisible="1"/>
+                                                
+                                                </group>
+                                            </group>
+
+
+                                            <notebook>
+                                                <page string="Summary">
+                                                    <group>
+                                                        <group string="Material Cost">
+                                                            <field name="reduced_material_cost_actual" string="Actual" widget="monetary"/>
+                                                            <field name="reduced_material_cost_estimated" string="Estimated" widget="monetary"/>
+                                                            <field name="reduced_material_cost_revenue" string="Revenue" widget="monetary"/>
+                                                        </group>
+
+                                                        <group string="Manufacturing Cost">
+                                                            <field name="reduced_manufacturing_cost_actual" string="Actual" widget="monetary"/>
+                                                            <field name="reduced_manufacturing_cost_estimated" string="Estimated" widget="monetary"/>
+                                                            <field name="reduced_manufacturing_cost_revenue" string="Revenue" widget="monetary"/>
+                                                        </group>
+                                                    </group>
+                                                    <group>
+                                                        <group string="Support Task Cost">
+                                                            <field name="reduced_support_task_cost_actual" string="Actual" widget="monetary"/>
+                                                            <field name="reduced_support_task_cost_estimated" string="Estimated" widget="monetary"/>
+                                                            <field name="reduced_support_task_cost_revenue" string="Revenue" widget="monetary"/>
+                                                        </group>
+
+                                                        <group string="Extra Cost">
+                                                            <field name="estimated_cost_deduction_checkbox" string="Estimating Cost Reduction"/>
+                                                            <field name="actual_cost_deduction_checkbox" string="Actual Cost Reduction"/>
+                                                            <label for="overhead_cost_checkbox"/>
+                                                            <div>
+                                                                <field name="overhead_cost_checkbox" class="oe_inline field-spacing"/>
+                                                                <field name="overhead_cost" class="oe_inline" widget="percentage" invisible="not overhead_cost_checkbox"/>
+                                                            </div> 
+                                                            <label for="fixed_cost_checkbox"/>
+                                                            <div>
+                                                                <field name="fixed_cost_checkbox" class="oe_inline field-spacing"/>
+                                                                <field name="fixed_cost" class="oe_inline" widget="monetary" invisible="not fixed_cost_checkbox"/>
+                                                            </div>
+                                                        </group>
+                                                    </group>
+
+                                                </page>
+                                                <page string="Material Cost">
+                                                
+                                                    <group>
+                                                        <group string="Cost">
+                                                            <field name="material_cost_estimated" widget="monetary" string="Estimated"/>
+                                                            <field name="material_cost_actual" widget="monetary" string="Actual"/>
+                                                            <field name="manufacturing_cost_revenue" widget="monetary" string="Revenue"/>
+
+                                                        </group>
+                                                        <group string="summary">
+                                                            <field name="reduced_material_cost_estimated" widget="monetary" string="Total Estimated Cost"/>
+                                                            <field name="reduced_material_cost_actual" widget="monetary" string="Total Actual Cost"/>
+                                                            <field name="reduced_manufacturing_cost_revenue" widget="monetary" string="Revenue"/>
+                                                        </group>
+                                                    </group>
+                                                        <group string="Reduction" invisible="not estimated_cost_deduction_checkbox and not actual_cost_deduction_checkbox">
+                                                            <field name="estimated_material_cost_reduction" string="Estimated (%)" widget="percentage" invisible="not estimated_cost_deduction_checkbox"/>
+                                                            <field name="actual_material_cost_reduction" string="Actual (%)" widget="percentage" invisible="not actual_cost_deduction_checkbox"/>
+                                                        </group>
+                                                    
+
+                                                </page>
+                                                <page string="Support Task Cost">
+                                                    <group>
+                                                        <group string="Cost">
+                                                            <field name="support_task_cost_estimated" widget="monetary" string="Estimated"/>
+                                                            <field name="support_task_cost_actual" widget="monetary" string="Actual"/>
+                                                            <field name="support_task_cost_revenue" widget="monetary" string="Revenue"/>
+
+                                                        </group>
+                                                        <group string="summary">
+                                                            <field name="reduced_support_task_cost_estimated" widget="monetary" string="Total Estimated Cost"/>
+                                                            <field name="reduced_support_task_cost_actual" widget="monetary" string="Total Actual Cost"/>
+                                                            <field name="reduced_support_task_cost_revenue" widget="monetary" string="Revenue"/>
+                                                        </group>
+                                                    
+                                                    </group>
+                                                        <group string="Reduction" invisible="not estimated_cost_deduction_checkbox and not actual_cost_deduction_checkbox">
+                                                            <field name="estimated_support_task_cost_reduction" string="Estimated (%)" widget="percentage" invisible="not estimated_cost_deduction_checkbox"/>
+                                                            <field name="actual_support_task_cost_reduction" string="Actual (%)" widget="percentage" invisible="not actual_cost_deduction_checkbox"/>
+                                                        </group>
+                                                
+                                                </page>
+                                                <page string="Manufacturing Cost">
+                                                    <group>
+                                                        <group string="Cost">
+                                                            <field name="manufacturing_cost_estimated" widget="monetary" string="Estimated"/>
+                                                            <field name="manufacturing_cost_actual" widget="monetary" string="Actual"/>
+                                                            <field name="manufacturing_cost_revenue" widget="monetary" string="Revenue"/>
+                                                        </group>
+                                            
+                                                        <group string="summary">
+                                                            <field name="reduced_manufacturing_cost_estimated" widget="monetary" string="Total Estimated Cost"/>
+                                                            <field name="reduced_manufacturing_cost_actual" widget="monetary" string="Total Actual Cost"/>
+                                                            <field name="reduced_manufacturing_cost_revenue" widget="monetary" string="Revenue"/>
+                                                        </group>
+                                                
+                                                    </group>
+                                                        <group string="Reduction" invisible="not estimated_cost_deduction_checkbox and not actual_cost_deduction_checkbox">
+                                                            <field name="estimated_manufacturing_cost_reduction" string="Estimated (%)" widget="percentage" invisible="not estimated_cost_deduction_checkbox"/>
+                                                            <field name="actual_manufacturing_cost_reduction" string="Actual (%)" widget="percentage" invisible="not actual_cost_deduction_checkbox"/>
+                                                        </group>
+                                                
+                                                </page>    
+                                                <page string="Configuration">
+                                                    <group>
+                                                        <group string="General">
+                                                            <field name="cost_calculation_method" widget="radio" options="{'horizontal': false}"/>
+                                                            <field name="overhead_cost" widget="percentage"/> 
+                                                            <field name="fixed_cost" widget="monetary"/>    
+                                                        </group>
+                                                        <group string="Reduction">
+                                                            <field name="estimated_cost_deduction_checkbox"/>
+                                                            <field name="actual_cost_deduction_checkbox"/>
+                                                        </group>
+                                                    </group>
+                                                    <group>
+                                                        <group name="reduce_cost" string="Default Cost Reduction(estimated)" invisible="not estimated_cost_deduction_checkbox">
+                                                            <field name="estimated_material_cost_reduction" widget="percentage" string="Material Cost"/>
+                                                            <field name="estimated_support_task_cost_reduction" widget="percentage" string="Support Task Cost"/>
+                                                            <field name="estimated_manufacturing_cost_reduction" widget="percentage" string="Manufacturing Cost"/>
+                                                            <field name="estimated_job_cost_reduction" widget="percentage" string="Job Cost"/>
+                                                        </group>
+                                                        <group name="reduce_cost2" string="Default Cost Reduction(actual)" invisible="not actual_cost_deduction_checkbox">
+                                                            <field name="actual_material_cost_reduction" widget="percentage" string="Material Cost"/>
+                                                            <field name="actual_support_task_cost_reduction" widget="percentage" string="Support Task Cost"/>
+                                                            <field name="actual_manufacturing_cost_reduction" widget="percentage" string="Manufacturing Cost"/>
+                                                            <field name="actual_job_cost_reduction" widget="percentage" string="Job Cost"/>
+                                                        </group>
+                                                        
+                                                    </group>
+                                                </page>
+                                            
+                                            </notebook>
+                                            
+                                        </sheet>
+                                    </form>
+                </field>
+            </record>
+</odoo>

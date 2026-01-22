@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="view_bin_calculation_wizard_form" model="ir.ui.view">
+        <field name="name">bin.calculation.wizard.form</field>
+        <field name="model">bin.calculation.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Bin Calculation Wizard">
+                <group>
+                    <field name="mrp_bom_line_id" readonly="1" invisible="1"/>
+                    <field name="product_id" readonly="1"/>
+                    <field name="product_qty"/>
+                    <field name="bin_id"/>
+                </group>
+                <group string="Dimentions">
+                    <group string="Product">
+                        <field name="length"/>
+                        <field name="width"/>
+                        <field name="height"/>
+                    </group>
+                    <group string="Bins">    
+                        <field name="bin_length" readonly="1"/>
+                        <field name="bin_width" readonly="1"/>
+                        <field name="bin_height" readonly="1"/>
+                    </group>
+                </group>
+                <group string="Summary">
+                    <group>
+                        <field name="bins_capacity"/>
+                    </group>
+                    <group>
+                        <field name="bins_required" readonly="1"/>
+                    </group>
+                </group>
+                <footer>
+                    <!-- <button string="Calculate" name="action_calculate_bins" type="object" class="btn-primary"/> -->
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

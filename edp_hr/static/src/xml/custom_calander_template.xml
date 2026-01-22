@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template xml:space="preserve">
+    <t t-inherit="hr_holidays.CalendarController.controlButtons" t-inherit-mode="extension" >
+        <xpath expr="//span[@class='o_timeoff_buttons']//button[2]" position="replace">
+        </xpath>
+    </t>
+</template>

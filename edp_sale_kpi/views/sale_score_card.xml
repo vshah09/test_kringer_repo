@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+   <odoo>
+
+     <record id="view_sale_score_card_tree" model="ir.ui.view">
+        <field name="name">KPI</field>
+        <field name="model">sale.score.card</field>
+        <field name="arch" type="xml">
+            <list >
+                <field name="programmer_id" width="120px"/>
+                <field name="start_date"/>
+                <field name="end_date"/>                       
+                
+            </list>
+        </field>
+    </record>
+
+    
+        <record id="view_sale_score_card_form" model="ir.ui.view">
+            <field name="name">sale_score.card.form</field>
+            <field name="model">sale.score.card</field>
+            <field name="arch" type="xml">
+                <form string="Sale Score Card KPI">
+                <sheet>
+                    <sheet>
+                        <group>
+                            <field name="programmer_id" options="{'no_create': True}" required="1"/>
+                        </group>
+                          <group string="GOAL">
+                                <group >
+                                    <field name="name" invisible="1"/>
+                                    <field name="start_date"/>
+                                    <field name="hours_week_sales"/>
+                                    <field name="hours_week_cad_sales"/>
+                                    <field name="hours_week_us_sales"/>
+                                    <field name="target_sales_count"/>
+                                    <field name="new_customer_sales_hours"></field>
+                                    <field name="new_customer_sales_count"></field>
+                                    
+                                   
+                                   
+                                </group>
+                                <group >
+                                    
+                                    <field name="end_date"/>
+                                    <field name="hours_week"/>
+                                    <field name="hours_week_cad"/>
+                                    <field name="hours_week_us"/>
+                                    <field name="target_quote_count"/>
+                                    <field name="new_customer_quotes_hours"></field>
+                                    <field name="new_customer_quotes_count"></field>
+                                    
+                                    
+                                </group>
+                            </group>
+
+                            <button name="view_report" string="View Report" type="object" icon="fa-play" class="btn-primary"/>
+                   
+                </sheet>
+
+                <sheet>
+                    <field name="score_card_line_ids" readonly="1" force_save="1" >
+                    <list delete="false" create="false" edit="false" limit="500">  
+                        <field name="week_no" column_invisible="1"/>
+                        <field name="score_card_id" column_invisible="1"/>
+                        <field name="week_end" optional="hide"/>
+                        <field name="formatted_date" width="60px" string="Week Day"/>
+
+                         <field name="sc_hours_week_sales" column_invisible="1"/>
+                        <field name="sc_hours_week_cad_sales" column_invisible="1"/>
+                        <field name="sc_hours_week_us_sales" column_invisible="1"/>
+                        <field name="sc_total_sales" column_invisible="1"/>
+                        <field name="sc_new_customer_sales_hours" column_invisible="1"/>
+                        <field name="sc_new_customer_sales_count" column_invisible="1"/>
+
+                        <field name="sc_hours_week" column_invisible="1"/>
+                        <field name="sc_hours_week_cad" column_invisible="1"/>
+                        <field name="sc_hours_week_us" column_invisible="1"/>
+                        <field name="sc_total_quotes" column_invisible="1"/>
+                        <field name="sc_new_customer_quotes_hours" column_invisible="1"/>
+                        <field name="sc_new_customer_quotes_count" column_invisible="1"/>
+
+
+                       
+
+                      
+                      
+
+                        <field name="hours_week" sum="total"  decoration-danger="sc_hours_week_sales &gt;= 10"  decoration-success="sc_hours_week_sales &lt; 0" decoration-warning="sc_hours_week_sales &gt; 0 and sc_hours_week_sales &lt; 10"/>
+                        <field name="hours_week_quote" sum="total"  decoration-danger="sc_hours_week &gt;= 10"  decoration-success="sc_hours_week &lt; 0" decoration-warning="sc_hours_week &gt; 0 and sc_hours_week &lt; 10"/>
+
+
+                        <field name="hours_week_cad" sum="total" decoration-danger="sc_hours_week_cad_sales &gt;= 10"  decoration-success="sc_hours_week_cad_sales &lt;= 0" decoration-warning="sc_hours_week_cad_sales &gt; 0 and sc_hours_week_cad_sales &lt; 10"/>
+                        <field name="hours_week_cad_Quote" sum="total" decoration-danger="sc_hours_week_cad &gt;= 10"  decoration-success="sc_hours_week_cad &lt;= 0" decoration-warning="sc_hours_week_cad &gt; 0 and sc_hours_week_cad &lt; 10"/>
+
+                        <field name="hours_week_us" sum="total" decoration-danger="sc_hours_week_us_sales &gt;= 10"  decoration-success="sc_hours_week_us_sales &lt;= 0" decoration-warning="sc_hours_week_us_sales &gt; 0 and sc_hours_week_us_sales &lt; 10"/>
+                        <field name="hours_week_us_quote" sum="total" decoration-danger="sc_hours_week_us &gt;= 10"  decoration-success="sc_hours_week_us &lt;= 0" decoration-warning="sc_hours_week_us &gt; 0 and sc_hours_week_us &lt; 10"/>
+                        <field name="total_sales_count" sum="total" decoration-danger="sc_total_sales &gt;= 10"  decoration-success="sc_total_sales &lt;= 0" decoration-warning="sc_total_sales &gt; 0 and sc_total_sales &lt; 10"/>
+                        <field name="total_quote_count" sum="total" decoration-danger="sc_total_quotes &gt;= 10"  decoration-success="sc_total_quotes &lt;= 0" decoration-warning="sc_total_quotes &gt; 0 and sc_total_quotes &lt; 10"/>
+                        <field name="new_customer_sales_hours" sum="total" decoration-danger="sc_new_customer_sales_hours &gt;= 10"  decoration-success="sc_new_customer_sales_hours &lt;= 0" decoration-warning="sc_new_customer_sales_hours &gt; 0 and sc_new_customer_sales_hours &lt; 10"/>
+                        <field name="new_customer_quotes_hours" sum="total" decoration-danger="sc_new_customer_quotes_hours &gt;= 10"  decoration-success="sc_new_customer_quotes_hours &lt;= 0" decoration-warning="sc_new_customer_quotes_hours &gt; 0 and sc_new_customer_quotes_hours &lt; 10"/>
+                        <field name="new_customer_sales_count" sum="total" decoration-danger="sc_new_customer_sales_count &gt;= 10"  decoration-success="sc_new_customer_sales_count &lt;= 0" decoration-warning="sc_new_customer_sales_count &gt; 0 and sc_new_customer_sales_count &lt; 10"/>
+                        <field name="new_customer_quotes_count" sum="total" decoration-danger="sc_new_customer_quotes_count &gt;= 10"  decoration-success="sc_new_customer_quotes_count &lt;= 0" decoration-warning="sc_new_customer_quotes_count &gt; 0 and sc_new_customer_quotes_count &lt; 10"/>
+
+
+
+
+
+                        <!-- <field name="quotes_submitted_on_time" sum="Total" decoration-danger="sc_quotes_submitted_on_time &gt;= 10"  decoration-success="sc_quotes_submitted_on_time &lt;= 0" decoration-warning="sc_quotes_submitted_on_time &gt; 0 and sc_quotes_submitted_on_time &lt; 10"/>
+
+                        <field name="year_average_hit_rate" decoration-danger="sc_year_average_hit_rate &gt;= 10"  decoration-success="sc_year_average_hit_rate &lt;= 0" decoration-warning="sc_year_average_hit_rate &gt; 0 and sc_year_average_hit_rate &lt; 10"/>
+
+                        <field name="new_customer_quotes_hours" sum="total" decoration-danger="sc_new_customer_quotes_hours &gt;= 10"  decoration-success="sc_new_customer_quotes_hours &lt;= 0" decoration-warning="sc_new_customer_quotes_hours &gt; 0 and sc_new_customer_quotes_hours &lt; 10"/> -->
+                    </list>
+                </field>
+                   
+                </sheet>
+            </sheet>
+            <chatter reload_on_attachment="True" open_attachments="True"/>
+               
+            </form>
+            </field>
+        </record>
+</odoo>
+
+    <record id="action_view_sale_score_card_form" model="ir.actions.act_window">
+        <field name="name">Sale Score Card KPI</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">sale.score.card</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+
+    <!-- <menuitem id="menu_view_sale_score_card_form" name="Sale Score Card" parent="sale.menu_sale_report" action="action_view_sale_score_card_form"  sequence="53" /> -->
+
+</odoo>

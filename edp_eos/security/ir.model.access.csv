@@ -1,0 +1,5 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_eos_data,access_eos_data,model_eos_data,base.group_user,1,1,1,1
+access_eos_rating,access_eos_rating,model_eos_rating,base.group_user,1,1,1,1
+access_eos_meeting_template,access_eos_meeting_template,model_eos_meeting_template,base.group_user,1,1,1,1
+access_eos_data_template,access_eos_data_template,model_eos_data_template,base.group_user,1,1,1,1

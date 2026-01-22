@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+	<record id="material_purchase_guide_wizard_form" model="ir.ui.view">
+        <field name="name">purchase.material.guide.form</field>
+        <field name="model">material.purchase.guide.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Purchase Material Guide">
+                <sheet>
+                    <field name="release_order_id" invisible="1"/>
+                    <notebook>
+                        <page string="Materials">
+                            <group>
+                                <field name="material_purchase_guide_wizard_line_ids" widget="section_and_note_one2many" string="" css="my_custom_section_one2many">
+                                    <list create="0" delete="0">
+                                        <field name="mrp_bom_line_id" readonly="1" column_invisible="True" />
+                                        <field name="detail_no" readonly="1" />
+                                        <field name="component_id" readonly="1" optional="hide" />
+                                        <field name="purchase_component_id" readonly="1" />
+                                        <field name="po_qty" readonly="1" />
+                                    </list>
+                                </field>
+                            </group>
+                        </page>
+                    </notebook>
+            
+                    <footer>
+                        <button string="Cancel" special="cancel" />
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

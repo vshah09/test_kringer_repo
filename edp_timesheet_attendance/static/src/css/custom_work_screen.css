@@ -1,0 +1,50 @@
+/* Punch clock screen 04/112025  */
+@media only screen and (min-width: 991px) {
+    .custom_ws_profile img {border-radius: 100%;}
+    .custom_ws_profile div[name="current_date"] > div {display: block !important;}
+    .custom_ws_calendar table tr{display: flex;width: 100%;}
+    .custom_ws_calendar thead.weekdays th,
+    .custom_ws_calendar td{position: relative;width: calc(100% / 8) !important;display: block;text-align: center !important;line-height: 50px;height: 50px;border:2px solid white;font-size: 16px;}
+    .custom_ws_calendar thead.weekdays th > div {position: absolute;top: -52px;width: 100%;height: 50px;line-height: 50px !important; font-size: 0 !important;left: 0; }
+    .custom_ws_calendar th:nth-child(4) div,
+    .custom_ws_calendar th:nth-child(4) div::after, 
+    .custom_ws_calendar tbody.days td[name="1"] {background-color: #d50000 !important;color: #FFF !important;}
+    .custom_ws_calendar th:nth-child(5) div,
+    .custom_ws_calendar th:nth-child(5) div::after, 
+    .custom_ws_calendar tbody.days td[name="2"] {background-color: #ff5722 !important;color: #FFF !important;}
+    .custom_ws_calendar th:nth-child(6) div,
+    .custom_ws_calendar th:nth-child(6) div::after, 
+    .custom_ws_calendar tbody.days td[name="3"] {background-color: #ffca28 !important;color: #FFF !important;}
+    .custom_ws_calendar th:nth-child(7) div,
+    .custom_ws_calendar th:nth-child(7) div::after,
+    .custom_ws_calendar tbody.days td[name="4"] {background-color: #4caf50 !important;color: #FFF !important;}
+    .custom_ws_calendar th:nth-child(8) div,.custom_ws_calendar th:nth-child(8) div::after,
+    .custom_ws_calendar tbody.days td[name="5"] {background-color: #0d47a1 !important;color: #FFF !important;}
+    .custom_ws_calendar table thead tr {padding-top: 54px !important;}
+    .custom_ws_calendar table {width: 100%;padding: 20px;overflow: hidden !important;border: 1px solid #dee2e6;border-radius: 10px;}
+    .custom_ws_calendar table,.custom_ws_calendar thead, .custom_ws_calendar tbody {display: block;}
+    .custom_ws_calendar td[class="N/A"]::before,   
+    .custom_ws_calendar td[class=""]::before,   
+    .custom_ws_calendar td:last-child::before {display: none !important;}
+    .custom_ws_calendar td:not([class="N/A"]):not(:last-child):hover::before {display: block !important;}
+    .custom_ws_calendar tbody.days td,
+    .custom_ws_calendar thead th{background-color: #e5e4e4 !important;}
+    .custom_ws_calendar td,.custom_ws_calendar th div {cursor: pointer;}
+    .custom_ws_calendar tr td:not([class="N/A"]):not(:last-child):before {content: attr(class);background: inherit;color: white;padding: 5px;display: none;position: absolute;bottom: -50px;width: 200px;height: 50px;z-index: 1;line-height: 1.3;border: 1px solid #CCC;}
+    .custom_ws_calendar tr:nth-child(4) td:not([class="N/A"]):before,
+    .custom_ws_calendar tr:last-child td:not([class="N/A"]):before {top: -50px;}
+    .custom_ws_calendar tr td:nth-last-child(2):not([class="N/A"]):before,
+    .custom_ws_calendar tr td:nth-last-child(3):not([class="N/A"]):before {right: 0;}
+    .custom_ws_calendar th div::after {position: absolute;top: 30px;padding: 5px;visibility: hidden;z-index: 1;width: 200px;font-size: 16px;border: 1px solid #CCC;}
+    .custom_ws_calendar th:nth-child(4) div::after {content: "Not Submitted";}
+    .custom_ws_calendar th div:hover::after {visibility: visible;}
+    .custom_ws_calendar th:nth-child(5) div::after {content: "Supervisor Approval";}
+    .custom_ws_calendar th:nth-child(6) div::after {content: "HR Approval";}
+    .custom_ws_calendar th:nth-child(7) div::after, .custom_ws_calendar th:nth-child(5) div::after, .custom_ws_calendar th:nth-child(6) div::after {right: calc(100% / 8 - 4px);}
+    .custom_ws_calendar th:nth-child(7) div::after {content: "Payroll Approval";}
+    .custom_ws_calendar th:nth-child(8) div::after {content: "Payroll Confirmed";right: 0;}
+    .custom_ws_calendar td:hover,.custom_ws_calendar th div:hover {border-color: #114B5F;}
+}
+
+button.o-dropdown.dropdown-toggle.dropdown i[aria-label="Attendance"] {display: none !important;}
+.o_menu_systray > div + button.o-dropdown {pointer-events: none;}

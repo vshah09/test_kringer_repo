@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="group_approve_timesheet_all_user" model="res.groups">
+            <field name="name">Timesheet Approval</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+        </record>
+
+        <record id="group_hr_attendance_supervisor" model="res.groups">
+            <field name="name">Employee Supervisor</field>
+            <field name="category_id" ref="base.module_category_human_resources_attendances"/>
+            <field name="comment">The user will gain access to the user's list which is under his employees.</field>
+        </record>
+
+        <record id="group_hr_hr_access" model="res.groups">
+            <field name="name">Hr Accesss</field>
+            <field name="category_id" ref="base.module_category_human_resources_attendances"/>
+            <field name="comment">The user will gain access to user's approval as hr who can approve all</field>
+        </record>
+
+        <record id="group_hr_accounting_access" model="res.groups">
+            <field name="name">Accounting Accesss</field>
+            <field name="category_id" ref="base.module_category_human_resources_attendances"/>
+            <field name="comment">The user will gain access to the approval of the accounting step to confirm the hours for payroll.</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<record id="work_order_vendor_view_form" model="ir.ui.view">
+		<field name="name">work.order.report.vendor.form</field>
+		<field name="model">work.order.report</field>
+		<field name="arch" type="xml">
+			<form>
+				<sheet>
+					<group>
+						<field name="partner_id" string="Vendor"/>
+					</group>
+				</sheet>
+			</form>
+		</field>
+	</record>
+	<record id="work_order_reserve_qty_form" model="ir.ui.view">
+		<field name="name">work.order.report.reserve.qty</field>
+		<field name="model">work.order.report</field>
+		<field name="arch" type="xml">
+			<form>
+				<sheet>
+					<group>
+						<field name="reserve_qty" string="Reserve Qty"/>
+					</group>
+				</sheet>
+				<footer>
+					<button string="Reserve" name="update_reserve_qty" type="object" class="btn fa fa-archive"/>
+					<button string="Close" special="cancel" type="object" class="btn fa fa-times-circle text-danger"/>
+				</footer>
+			</form>
+		</field>
+	</record>
+	<record id="work_order_reserve_form_view" model="ir.ui.view">
+		<field name="name">work.order.report.form.view</field>
+		<field name="model">work.order.report</field>
+		<field name="arch" type="xml">
+			<form>
+				<sheet>
+					<group>
+						<field name="detail_no"/>
+						<field name="component_id"/>
+						<field name="purchase_component_id"/>
+						<field name="reserve_qty" string="Reserve Qty"/>
+					</group>
+				</sheet>
+			</form>
+		</field>
+	</record>
+	<!-- <record id="work_order_material_report_form_view" model="ir.ui.view">
+		<field name="name">work.order.report.form.view</field>
+		<field name="model">work.order.report</field>
+		<field name="arch" type="xml">
+			<form string="Material Cost">
+				<sheet>
+					<field name="name" string="Name" type="char" class="o_form_field o_form_required"/>
+					<field name="job_order_id" invisible="1"/>
+					<field name="sale_order_id" invisible="1"/>
+					<field name="product_id" invisible="1"/>
+					<field name="actual_material_cost" string="Actual Manufacturing Cost" class="o_form_field o_form_number o_form_monetary"/>
+					<field name="estimated_material_cost" string="Estimated Manufacturing Cost" class="o_form_field o_form_number o_form_monetary"/>
+					<field name="material_cost_variance" class="o_form_field o_form_number o_form_monetary"/>					
+					<field name="unit_cost" invisible="1"/>
+					<field name="total_cost" invisible="1"/>
+				</sheet>
+			</form>
+		</field>
+	</record> -->
+	<record id="work_order_material_report_tree_view" model="ir.ui.view">
+		<field name="name">work.order.report.tree.view</field>
+		<field name="model">work.order.report</field>
+		<field name="arch" type="xml">
+			<list create="0" delete="false" decoration-success="(material_revenue >= 0)"  decoration-danger="(0 > material_revenue)">
+				<field name="name" string="Description" type="char" optional="hide"/>
+				<field name="detail_no" width="150px"/>
+				<field name="component_id" width="150px"/>
+				<field name="purchase_component_id" width="200px"/>
+				<field name="job_order_id" column_invisible="True"/>
+				<field name="sale_order_id" column_invisible="True"/>
+				<field name="product_id" column_invisible="True"/>
+				<field name="engi_release_qty" width="200px"/>
+				<field name="po_qty" optional="show" width="200px"/>
+				<field name="scrap_pieces" optional="show" width="150px"/>
+				<field name="scrap_qty" optional="show" width="150px"/>
+				<field name="total_po_qty" optional="show" width="200px" decoration-danger="(total_po_qty > po_qty)" decoration-success="(total_po_qty == po_qty)"/>
+				<field name="estimated_material_cost" string="Estimated Cost(CAD)" width="200px" sum="Total"/>
+				<field name="actual_material_cost" string="Actual Cost(CAD)" width="200px" sum="Total"/>
+				<button name="material_actual_cost_breakdown"  title="Actual Material Cost Breakdown" type="object" class="fa fa-external-link btn btn-secondary"/>
+				<field name="material_revenue"  sum="Total" width="200px" decoration-success="(material_revenue > 0)"  decoration-danger="(0 > material_revenue)" />
+				<field name="material_cost_variance" width="200px"  decoration-success="(material_cost_variance > 0)"  decoration-danger="(0 > material_cost_variance)"/>
+				<!-- <field name="unit_cost"/>
+				<field name="total_cost"/> -->
+			</list>
+			
+		</field>
+		
+	</record>
+	
+	<record id="work_order_material_report_search_view" model="ir.ui.view">
+    <field name="name">work.order.report.search.view</field>
+    <field name="model">work.order.report</field>
+    <field name="arch" type="xml">
+        <search>
+			<field name="detail_no" string="Detail No" filter_domain="[('detail_no', 'ilike', self)]"/>
+			<field name="sale_order_id" string="Sale Order" filter_domain="[('sale_order_id', '=', self)]"/>
+			<!-- <field name="job_order_id"/> -->
+			<field name="product_id"/>
+			<field name="release_order_id"/>
+			<!-- <field name="product_id" string="Product" filter_domain="[('product_id', 'ilike', self),('name', '!=', 'Service on Timesheet')]"/> -->
+			<field name="job_order_id" string="Job Order" filter_domain="[('job_order_id', 'ilike', self)]"/>
+			<filter name="job_order_id_filter" string="Job Order" context="{'group_by': 'job_order_id'}" />
+			<!-- <field name="job_order_id" string="Job Order" filter_domain="[('job_order_id', 'ilike', self)]"/> -->
+			<filter name="product_id_filter" string="Product" context="{'group_by': 'product_id'}"/>
+			<filter name="release_order_id_filter" string="Release Order" context="{'group_by': 'release_order_id'}"/>
+        </search>
+       
+    </field>
+	</record>
+
+	<record model="ir.ui.view" id="work_order_material_report_grpah_view">
+		<field name="name">work.order.report.grpah.view</field>
+		<field name="model">work.order.report</field>
+		<field name="arch" type="xml">
+                <graph string="Material Cost Analysis" type="bar" >
+                    <field name="job_order_id"/>
+                    <field name="actual_material_cost" type="measure"/>
+					<field name="estimated_material_cost" type="measure" />
+                </graph>
+        </field>
+    </record>
+	
+	<record id="action_material_cost_reports" model="ir.actions.act_window">
+        <field name="name">Material Costing</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">work.order.report</field>
+        <field name="view_mode">list,form,graph</field>    
+		<field name="domain">[('job_order_id', '!=', False)]</field>
+
+		<field name="context">{'search_default_job_order_id_filter':1,'search_default_product_id_filter':1,'search_default_release_order_id_filter':1}</field>
+    </record>
+
+	<record id="action_material_cost_reports_tree" model="ir.actions.act_window">
+		<field name="name">Material Costing (Tree View)</field>
+		<field name="type">ir.actions.act_window</field>
+		<field name="res_model">work.order.report</field>
+		<field name="view_mode">list,form</field>
+		<field name="domain">[('job_order_id', '!=', False)]</field>
+		<field name="context">{'search_default_job_order_id_filter': 1, 'search_default_product_id_filter': 1,'search_default_release_order_id_filter':1}</field>
+	</record>
+
+	<record id="action_material_cost_reports_graph" model="ir.actions.act_window">
+		<field name="name">Material Costing (Graph View)</field>
+		<field name="type">ir.actions.act_window</field>
+		<field name="res_model">work.order.report</field>
+		<field name="view_mode">graph</field>
+		<field name="domain">[('job_order_id', '!=', False)]</field>
+		<field name="context">{'search_default_job_order_id_filter': 1,'search_default_product_id_filter': 0}</field>
+	</record>
+
+	<!-- <record id="action_material_cost_reports" model="ir.actions.act_window">
+		<field name="name">Material Costing</field>
+		<field name="type">ir.actions.act_window</field>
+		<field name="res_model">work.order.report</field>
+		<field name="view_mode">tree,form,graph</field>
+	</record> -->
+
+
+
+	<!-- Adding Locations methods submenu under Billing & Shipping menu -->
+    <menuitem   id="menu_purchase_material_cost"
+                name="Material Costing"
+                parent="purchase.purchase_report_main"
+                action="action_material_cost_reports" 
+                sequence="1"/>
+
+	<!-- <menuitem id="purchase_report" name="Purchase" parent="purchase.purchase_report_main" sequence="99" groups="purchase.group_purchase_manager" action="action_order_report_all"/> -->
+
+</odoo>

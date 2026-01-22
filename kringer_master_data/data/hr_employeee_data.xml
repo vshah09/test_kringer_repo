@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!-- mandetory data of HR Employee (by default added) -->
+
+    <data noupdate="1">
+        
+        <!-- we have to add manger data from xml so this is information if Margaret Brown -->
+        <record id="hr_employee_2473" model="hr.employee">
+
+            <field name="name">Margaret Brown</field>
+            <field name="job_id" ref="hr_job_166"></field>
+            <field name="department_id"></field>
+            <field name="parent_id"></field> 
+            <field name="work_email">mbrown@kringerind.com</field>
+            <field name="private_email"></field>
+            <field name="work_phone"></field>
+            <field name="hourly_cost">22</field>
+            
+        </record>
+    
+    </data>
+</odoo>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<data>
+
+<record id="action_file_converter_wizard" model="ir.actions.act_window">
+            <field name="name">File Converter Wizard</field>
+            <field name="res_model">file.converter.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+        <menuitem id="menu_file_converter_wizard" 
+        name="File Converter"             
+        parent="account.menu_finance_entries" 
+        action="action_file_converter_wizard"/>
+    </data>
+    
+</odoo>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--Wizard Form View-->
+    <record id="duplicate_order_line_wizard_form_view" model="ir.ui.view">
+        <field name="name">duplicate.order.line.wizard.form.view</field>
+        <field name="model">duplicate.order.line.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Duplicate Order line">
+                <group>
+                    <group>
+                        <field name="sale_order_id" options="{'no_create': True, 'no_create_edit':True}" invisible="1"/>
+                        <field name="sale_order_id" invisible="1"/>
+
+                        <!-- <field name="select_all"/> -->
+                    </group>
+
+                    <notebook>
+                        <page string="Order Lines">
+                            <button name="select_all_component" string="Select All" type="object"/>
+                            <field name="copy_line_ids">
+                                <list editable="bottom" delete="0" create="0">
+                                    <field name="copy_exiting_id" column_invisible="True" />
+                                    <field name="select_component" force_save="1"/>
+                                    <field name="sale_order_line_id" column_invisible="True"/>
+                                    <field name="product_id"/>
+                                    <field name="product_name"/>
+                                    <field name="product_qty"/>
+                                    <field name="product_uom_id"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </group>
+                <footer>
+                    <button name="action_duplicate_order_lines" string="Apply" type="object"
+                            class="oe_highlight, btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <!-- <record id="copy_existing_components_wizard_action_id" model="ir.actions.act_window">
+        <field name="name">Copy Existing Components</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">copy.existing.components.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="copy_existing_components_wizard_form_view"/>
+        <field name="target">new</field>
+    </record> -->
+
+
+</odoo>

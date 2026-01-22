@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+ 
+   <record id="view_task_search_open_close_task" model="ir.ui.view">
+      <field name="name">project.task.view.search.open.close.task</field>
+      <field name="model">project.task</field>
+      <field name="inherit_id" ref="project.view_task_search_form_project_fsm_base"/>
+      <field name="arch" type="xml">
+          <xpath expr="//filter[@name='my_tasks']" position="before">
+            <filter string="Open Tasks" name="is_open_tasks" domain="[('state2', '=', 'open')]"/>
+            <filter string="Closed Tasks" name="is_closed_tasks" domain="[('state2', '=', 'closed')]"/>
+            <separator/>
+          </xpath>
+      </field>
+  </record>
+
+   <record id="view_project_alltask_tree" model="ir.ui.view">
+      <field name="name">project.task.tree.alltask</field>
+      <field name="model">project.task</field>
+      <field name="arch" type="xml">
+
+        <list string="Tasks" multi_edit="1" sample="1" js_class="project_task_list" decoration-success="state2=='closed'" decoration-bf="state2=='closed'" editable="bottom" delete="0" create="0">
+                <field name="message_needaction" column_invisible="True" readonly="1"/>
+                <field name="is_closed" column_invisible="True"/>
+                <field name="state2" column_invisible="True"/>
+                <field name="sequence" column_invisible="True" readonly="1"/>
+                <field name="allow_milestones" column_invisible="True"/>
+                <field name="priority" widget="priority" optional="show" nolabel="1"/>
+                <field name="id" optional="hide"/>            
+                <field name="name" widget="name_with_subtask_count" readonly="1"/>
+                <field name="project_id" widget="project_private_task" optional="show" readonly="1" options="{'no_open': 1}"/>
+                <field name="milestone_id" invisible="not allow_milestones" context="{'default_project_id': project_id}"/>
+                <field name="partner_id" optional="hide"/>
+                <field name="user_ids" optional="show" widget="many2many_avatar_user" domain="[('share', '=', False), ('active', '=', True)]" options="{&quot;no_quick_create&quot;: True}" readonly="1"/>
+                <field name="description"/>
+
+                <field name="allocated_hours" widget="float_time" string="Planned Hours" readonly="1"/>
+                <field name="effective_hours" widget="float_time" string="Worked Hours" readonly="1"/>
+                <field name="company_id"  optional="show" readonly="True"/>
+                <field name="company_id" column_invisible="1"/>
+                <field name="date_deadline" optional="hide" widget="remaining_days" invisible="is_closed"/>
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" context="{'project_id': project_id}" readonly="1" optional="hide"/>
+                <field name="rating_active" invisible="1"/>
+                <field name="rating_last_text" string="Rating" decoration-danger="rating_last_text == 'ko'" decoration-warning="rating_last_text == 'ok'" decoration-success="rating_last_text == 'top'" invisible="not rating_active or rating_last_text == 'none'" class="fw-bold" widget="badge" optional="hide" />
+                <field name="stage_id" column_invisible="1" optional="show" readonly="not context.get('default_project_id')"/>
+                <field name="recurrence_id" column_invisible="1"/>   
+                <field name="display_timer_start_primary" column_invisible="1"/>
+                <field name="display_timer_start_secondary" column_invisible="1"/>
+                <field name="display_timer_stop" column_invisible="1"/>
+                <field name="display_timer_pause" column_invisible="1"/>
+                <field name="display_timer_resume" column_invisible="1"/>
+                <field name="encode_uom_in_days" column_invisible="1"/>
+
+ 
+                <button name="action_see_all_the_assignee" string="Status" type="object" class="oe_highlight, btn-primary" groups="base_user_role.group_hr,base_user_role.group_plan_supervisor"/>
+                  <button class="btn-secondary" name="action_timer_start" type="object" string="Start" data-hotkey="z"
+                        invisible="not display_timer_start_secondary or encode_uom_in_days" groups="hr_timesheet.group_hr_timesheet_user"/>
+                <!-- <button class="btn-secondary" name="action_timer_start" type="object" string="Start" title="Start timer" invisible="not display_timer_start_secondary or encode_uom_in_days or state == 'closed'" groups="hr_timesheet.group_hr_timesheet_user" icon="fa-clock-o"/> -->
+                <button class="btn-primary o_fsm_stop" name="action_timer_stop" type="object" string="Stop" title="Stop timer" invisible="not display_timer_stop or encode_uom_in_days" groups="hr_timesheet.group_hr_timesheet_user" icon="fa-clock-o"/>
+                <button class="btn-secondary" name="action_timer_pause" type="object" string="Pause" title="Pause timer" invisible="not display_timer_pause or encode_uom_in_days" groups="hr_timesheet.group_hr_timesheet_user"/>
+                <button class="btn-secondary" name="action_timer_resume" type="object" string="Resume" title="Resume timer" invisible="not display_timer_resume or encode_uom_in_days" groups="hr_timesheet.group_hr_timesheet_user"/>    
+                <button name="open_task" string="Re-Open Task" type="object" class="btn-secondary" invisible="state2 == 'open'" groups="base_user_role.group_hr,base_user_role.group_plan_supervisor" icon="fa-folder-open"/>
+                <button name="close_task" string="Close Task" type="object" class="btn-danger" invisible="state2 == 'closed'" icon="fa-times-circle-o"/>         
+         </list> 
+      </field>
+   </record>
+
+
+   <record id="view_project_task_form_inherit_state" model="ir.ui.view">
+      <field name="name">project.task.form.inherit.state</field>
+      <field name="model">project.task</field>
+      <field name="inherit_id" ref="project.view_task_form2"/>
+      <field name="arch" type="xml">
+         <xpath expr="//field[@name='personal_stage_type_id']" position="after">
+            <field name="state2" invisible="1"/> 
+            <button name="open_task" string="Re-Open Task" type="object" class="btn-secondary" invisible="state2 == 'open'" groups="base_user_role.group_hr,base_user_role.group_plan_supervisor" icon="fa-folder-open"/>
+            <button name="close_task" string="Close Task" type="object" class="btn-danger" invisible="state2 == 'closed'" icon="fa-times-circle-o"/>         
+            <field name="state2" widget="statusbar"/>
+         </xpath>
+         <xpath expr="//div[@class='oe_button_box']" position="after">
+            <widget name="web_ribbon" bg_color="bg-success" title="Completed" invisible="state2 != 'closed'"/>
+         </xpath>
+      </field>
+  </record>
+
+
+
+   <record id="action_project_view_allTask" model="ir.actions.act_window">
+        <field name="name">All Tasks</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('project_id','!=',False)]</field>
+        <field name="context">{'search_default_is_open_tasks':1,'search_default_my_tasks': 1}</field>
+        <field name="search_view_id" ref="project.view_task_search_form_project_fsm_base"/>
+   </record>
+
+    <record model="ir.actions.act_window.view" id="action_project_alltask_view_tree">
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_project_alltask_tree"/>
+        <field name="act_window_id" ref="edp_project.action_project_view_allTask"/>
+    </record> 
+      
+   <menuitem id="menu_project_alltask" name="All Task" parent="project.menu_main_pm" sequence="3" action="action_project_view_allTask"/>
+
+</odoo>

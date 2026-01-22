@@ -1,0 +1,78 @@
+/* adjusted the chatter below the form view. made big form view to occupy 100% width [04/09/2025] - rpatel */
+
+
+
+.bom_summary {
+	td {
+		padding-top: 0;
+		.o_horizontal_separator {
+			background-color: #71639f;
+		    color: white;
+		    margin-top: 0;
+		    margin-bottom: 0;
+		    padding-left: 10px;
+		    margin-right: 0;
+		    padding-top: 4px;
+		    padding-bottom: 5px;
+		    font-size: 1rem;
+		}
+		.o_field_one2many {
+			border: 1px solid #eeeeee;
+		}
+	}
+		.o_cell{
+			width:100% !important;
+		}
+}
+
+.styled-td-element-many2one {
+    border: 1px solid #ccc;
+}
+
+.styled-td-element-many2one:hover {
+    border-color: #524961; /* Change the border color to blue (#007bff) on hover */
+}
+
+.boolean-element{
+	display: flex; 
+	justify-content: flex-end;
+}
+
+.bom_summary th.o_list_controller.o_list_actions_header {
+    display: none !important;
+}
+
+.bom_summary div[name="summary_detail_table_ids"] td {
+    overflow: unset !important;
+    white-space: normal !important;
+}
+
+div[name="summary_cost_chart_ids"] tbody td:empty {display: none !important;}
+
+div[name="summary_cost_chart_ids"] tbody td:empty,.bom_summary th.o_list_controller.o_list_actions_header {display: none !important;}
+ 
+div[name="summary_cost_chart_ids"] td[data-tooltip="Vehicle Type"] ~ td[name="vehicle_type_id"] {display: table-cell !important;}
+ 
+div[name="summary_cost_chart_ids"] td[data-tooltip="Vehicle Type"] ~ td[name="vehicle_type_id"]:empty{text-align: right;}
+ 
+div[name="summary_cost_chart_ids"] td[data-tooltip="Vehicle Type"] ~ td[name="vehicle_type_id"]:empty::before {
+    content: "";
+    display: inline-block;
+    margin-left: .255em;
+    vertical-align: .255em;
+    border-top: .3em solid;
+    border-right: .3em solid transparent;
+    border-bottom: 0;
+    border-left: .3em solid transparent;
+}
+
+.o_form_view .o_form_renderer {flex-wrap: wrap !important;}
+.o_form_view .o_form_renderer > div {width: 100% !important;max-width: 100%;}
+.o_form_view .o_form_renderer > div.o-mail-ChatterContainer > div.o-mail-Chatter {max-width: 70%;margin: 50px auto 0;}
+
+
+.bom_summary td.o_boolean_toggle_confirm_cell {text-align: right;}
+.bom_summary div[name="summary_cost_chart_ids"] .table-responsive {overflow: hidden;}
+.bom_summary div[name="currency_configuration_ids"] th[data-name="currency_id"] {width: 80px !important;}
+.bom_summary div[name="summary_cost_chart_ids"] th[data-name="name"] {width: 220px !important;}
+ 

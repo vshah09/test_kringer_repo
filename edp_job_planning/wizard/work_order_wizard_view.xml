@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="view_work_order_wizard" model="ir.ui.view">
+        <field name="name">work.order.wizard.form</field>
+        <field name="model">work.order.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Update Work Order Dates">
+                <group>
+                    <group>
+                        <field name="job_order_id" options="{'no_create': True}"/>
+                        <field name="filter_type" options="{'horizontal': false}" widget="radio" invisible="not job_order_id"/> 
+                        <field name="date" invisible="filter_type != 'date'"/>
+                        <field name="day" invisible="filter_type != 'day'" eval="'integer'"/>
+                        <!-- <field name="workcenter_ids" attrs="{'invisible': [('job_order_id', '=', False)]}" widget="many2many_tags"/> -->
+                        <field name="select_all" on_change="1" widget="checkbox" editable="True" invisible="not date and day == 0"/>
+                    </group>
+                    <field name="workorder_ids" widget="checkbox_highlighted" invisible="not date and day == 0">
+                        <list editable="bottom" create="0" delete="false">
+                            <field name="wizard_id" column_invisible="True"/>
+                            <field name="select_components" widget="boolean_checkbox"/>
+                            <field name="workorder_id" options="{'no_create': True}" widget="section_and_note_text" invisible="0" optional="hide"/>
+                            <field name="production_id" options="{'no_create': True}" invisible="0"/>
+                            <field name="date_start"/>
+                            <field name="date_finished"/>
+                            <field name="filter_type" column_invisible="True"/>
+                            <field name="date" column_invisible="True"/>
+                            <field name="day" column_invisible="True"/>
+                            <field name="changed_date" readonly="1" optional="hide"/>
+                            <field name="changed_days" readonly="1" optional="hide"/>
+                            <field name="related_date_start" readonly="1"/>
+                            <field name="related_date_stop" readonly="1"/>
+                        </list>
+                    </field>
+                </group>
+                <footer>
+                    <button string="Update Schedule" type="object" name="update_schedule" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_work_order_wizard" model="ir.actions.act_window">
+        <field name="name">Job Workorder Planner</field>
+        <field name="res_model">work.order.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="edp_job_planning.view_work_order_wizard"/>
+        <field name="target">new</field>
+    </record>
+    
+    <menuitem id="menu_item_work_order_wizard" name="Job Workorder Planner" action="action_work_order_wizard" parent="mrp_workorder.mrp_workorder_menu_planning" sequence="10"/>
+
+    
+</odoo>

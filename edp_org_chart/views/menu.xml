@@ -1,0 +1,29 @@
+<odoo>
+    <!-- Top-level menu -->
+    <menuitem id="menu_org_chart"
+              name="Accountability Chart"
+              sequence="20"
+              web_icon="edp_org_chart,static/description/icon.png"/>
+
+     <menuitem
+        id="menu_hr_employee_org_chart"
+        name="Organizational chart"
+        action="hr_org_chart.action_hr_employee_org_chart"
+        groups="hr.group_hr_user"
+        parent="edp_org_chart.menu_org_chart"
+        sequence="5"
+    />
+
+
+
+    <menuitem id="menu_org_my_charts"
+              name="My Charts"
+              parent="edp_org_chart.menu_org_chart"
+              action="edp_org_chart.action_org_my_chart"
+              sequence="6"/>
+
+    <!-- <menuitem id="menu_accountability_chart_root" name="Accountability Chart"
+              parent="edp_org_chart.menu_org_chart" action="edp_org_chart.action_accountability_chart" sequence="4"/> -->
+
+    
+</odoo>

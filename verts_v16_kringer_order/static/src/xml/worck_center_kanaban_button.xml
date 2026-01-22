@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <t t-name="mrp.KanbanView.Buttons" t-inherit="web.KanbanView.Buttons">
+        <xpath expr="//div" position="inside">
+            <button type="button" t-if="isOneGoMoUser" class="btn btn-primary" style="margin-left: 10px;" t-on-click="OnTestClick">
+                One Go Mo
+            </button>
+        </xpath>
+    </t>
+</odoo>

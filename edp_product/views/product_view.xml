@@ -1,0 +1,190 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="view_product_form_validation">
+            <field name="name">product.form.validate.product</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_only_form_view"/>
+
+            
+            <field name="arch" type="xml">
+                    <xpath expr="//sheet/div[@name='button_box']/button[@name='open_pricelist_rules']" position="before"> 
+                        <field name="is_validated" invisible="1"/>
+                    
+                        <button name="toggle_validate" type="object" class="oe_stat_button" icon="fa-certificate text-danger" invisible="is_validated" string="Unvalidated">
+                                    <field name="validation_status" style="color: red;"/>
+                        </button>
+                        <button name="toggle_validate" type="object" class="oe_stat_button" icon="fa-certificate text-success" invisible="not is_validated" string="Validated">
+                                    
+                                    <field name="validation_status" style="color: green;"/>
+                        </button>
+                    </xpath>
+
+
+                    <!-- (MIG18) need to fix for Kringer migration to 18  we have to unhide the views because Unit of Measure-->
+
+                    <!-- <xpath expr="//field[@name='list_price']" position="attributes">
+                      <attribute name="invisible">1</attribute>
+                    </xpath>
+                    <xpath expr="//field[@name='tax_string']" position="attributes">
+                      <attribute name="invisible">1</attribute>
+                    </xpath>
+                    <xpath expr="//field[@name='taxes_id']" position="attributes">
+                      <attribute name="invisible">1</attribute>
+                    </xpath>
+                    <xpath expr="//field[@name='uom_name']" position="attributes">
+                      <attribute name="invisible">1</attribute>
+                    </xpath>
+                    <xpath expr="//field[@name='standard_price']" position="attributes">
+                      <attribute name="invisible">1</attribute>
+                    </xpath>
+
+                     <xpath expr="//span[@groups='uom.group_uom']" position="attributes">
+                        <attribute name="style">display:none;</attribute>
+                    </xpath>
+
+                    <xpath expr="//group[@name='group_lots_and_weight']" position="replace">
+                      <group name="group_lots_and_weight" string="Logistics" invisible="type not in ['product', 'consu']">
+                            <field name="responsible_id" domain="[('share', '=', False)]" widget="many2one_avatar_user" can_create="true" can_write="true"/>
+
+                            </group>
+
+                    </xpath> -->
+                    
+                   
+
+                    <xpath expr="//field[@name='formula_type_id']" position="attributes">
+
+                       <attribute name="invisible">1</attribute>
+
+                    </xpath>
+
+                    <xpath expr="//field[@name='categ_id']" position="before">
+
+                        <field name="formula_type_id"/>
+                      
+                    </xpath>
+
+                     <xpath expr="//field[@name='categ_id']" position="before">
+
+                      <label for="weight"/>
+                                <div class="o_row">
+                                    <field name="weight"/>
+                                    <field name="weight_uom_name"/>
+                                </div>
+
+                    </xpath>
+
+                        
+                    
+            
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="product_product_stock_tree_inherit_unit_cost">
+            <field name="name">product.product.stock.tree.inherit.unit.cost</field>
+            <field name="model">product.product</field>
+            <field name="inherit_id" ref="stock.product_product_stock_tree"/>
+            <field name="arch" type="xml">
+                <!-- <field name="qty_available" position="before">
+                 <field name="unit_cost_kr" string="Unit Cost" optional="show" widget='monetary' options="{'currency_field': 'company_currency_id'}"/>
+                </field> -->
+                 <xpath expr="//field[@name='avg_cost']" position="replace">
+                        <field name="unit_cost_kr" string="Unit Cost" optional="show" widget="monetary" options="{'currency_field': 'company_currency_id'}"/>
+                    </xpath>
+                    
+                    <xpath expr="//field[@name='total_value']" position="replace">
+                     <field name="total_cost_kr" optional="show" widget="monetary" options="{'currency_field': 'company_currency_id'}" sum="Total"/>
+
+                    </xpath>
+                    <xpath expr="//field[@name='free_qty']" position="replace">
+                    </xpath>
+
+                     <xpath expr="//field[@name='virtual_available']" position="attributes">
+                     <attribute name="optional">show</attribute>
+
+                    </xpath>
+
+                   
+                
+            </field>
+        </record>
+
+
+        <record model="ir.ui.view" id="view_stock_product_tree_inherit">
+            <field name="name">product.product.stock.tree.view.inherit.unit.cost</field>
+            <field name="model">product.product</field>
+            <field name="inherit_id" ref="product.product_product_tree_view"/>
+            <field name="arch" type="xml">
+                
+                 <xpath expr="//field[@name='lst_price']" position="replace">
+                        <field name="unit_cost_kr" string="Unit Cost" optional="show" widget='monetary' options="{'currency_field': 'company_currency_id'}"/>
+                    </xpath>
+                    
+                    <xpath expr="//field[@name='standard_price']" position="replace">
+                     <field name="total_cost_kr"  optional="show" widget='monetary' options="{'currency_field': 'company_currency_id'}" sum="Total"/>
+
+                    </xpath>
+                
+            </field>
+        </record>
+
+        
+
+        <record id="product_template_search_form_isvalidated" model="ir.ui.view">
+            <field name="name">product.tree.validate.filter</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_search_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='attribute_line_ids']" position="before">
+                    <separator/>
+                     <filter name="valid_products" string="Validated Products" domain="[('is_validated', '=', True)]"/>
+                     <filter name="valid_products" string="Unvalidated Products" domain="[('is_validated', '=', False)]"/>
+                     <filter name="qty_available" string="Quantity on Hand > 0"
+                                domain="[('qty_available', '>', 0)]" />
+
+                    <separator/>
+                 
+                </xpath>
+            </field>
+
+        </record>
+
+        <!-- updating attribute of product tree view from optional hide to show -->
+        <record id="product_supplierinfo_tree_view_inherited" model="ir.ui.view">
+            <field name="name">product.supplierinfo.tree.view.inherited</field>
+            <field name="model">product.supplierinfo</field>
+            <field name="inherit_id" ref="product.product_supplierinfo_tree_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='date_start']" position="attributes">
+                    <attribute name="optional">show</attribute>
+                    <attribute name="string">Date Of Price</attribute>
+                </xpath>
+                <xpath expr="//field[@name='date_end']" position="attributes">
+                    <attribute name="optional">hide</attribute>
+                </xpath>
+            </field>
+        </record>
+
+
+
+        <record id="view_product_template_tree" model="ir.ui.view">
+            <field name="name">product.template.product.tree.inherit</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_tree_view"/>
+            <field name="arch" type="xml">
+
+             <xpath expr="//field[@name='list_price']" position="attributes">
+                   <attribute name="invisible">1</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='standard_price']" position="attributes">
+                   <attribute name="invisible">1</attribute>
+                </xpath>
+                
+            </field>
+        </record>
+
+       
+    </data>
+</odoo>

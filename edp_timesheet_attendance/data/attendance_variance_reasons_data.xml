@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- Default Records -->
+        <record id="attendance_reason_late_start_1" model="attendance.variance.reasons">
+            <field name="name">See RTO</field>
+            <field name="late_start">True</field>
+            <field name="early_start">False</field>
+            <field name="late_finish">False</field>
+        </record>
+        <record id="attendance_reason_late_start_2" model="attendance.variance.reasons">
+            <field name="name">Fail To Punch</field>
+            <field name="late_start">True</field>
+            <field name="early_start">False</field>
+            <field name="late_finish">False</field>
+        </record>
+        <record id="attendance_reason_late_start_3" model="attendance.variance.reasons">
+            <field name="name">Late Arrival</field>
+            <field name="late_start">True</field>
+            <field name="early_start">False</field>
+            <field name="late_finish">False</field>
+        </record>
+        <record id="attendance_reason_late_start_4" model="attendance.variance.reasons">
+            <field name="name">System Error</field>
+            <field name="late_start">True</field>
+            <field name="early_start">False</field>
+            <field name="late_finish">False</field>
+        </record>
+        
+        <record id="attendance_reason_early_start_late_finish_1" model="attendance.variance.reasons">
+            <field name="name">Overtime</field>
+            <field name="late_start">False</field>
+            <field name="early_start">True</field>
+            <field name="late_finish">True</field>
+        </record>
+        <record id="attendance_reason_early_start_late_finish_2" model="attendance.variance.reasons">
+            <field name="name">Shift Change</field>
+            <field name="late_start">False</field>
+            <field name="early_start">True</field>
+            <field name="late_finish">True</field>
+        </record>
+        <record id="attendance_reason_early_start_late_finish_3" model="attendance.variance.reasons">
+            <field name="name">Spvsr Request</field>
+            <field name="late_start">False</field>
+            <field name="early_start">True</field>
+            <field name="late_finish">True</field>
+        </record>
+        <!-- Add more default records as needed -->
+    </data>
+</odoo>

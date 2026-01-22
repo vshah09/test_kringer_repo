@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_edp_timesheet_attendance">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <!-- <t t-set="company" t-value="docs.project_id.company_id if len(docs.) == 1 else docs.env.company"/>
+                <t t-set="show_task" t-value="len(docs.task_id) > 1"/>
+                <t t-set="show_project" t-value="False"/> -->
+                <div class="page">
+                    <div class="oe_structure"/>
+                    <div class="row mt8">
+                        <div class="col-12">
+                            <h2>
+                                <span>Attendance
+                                    <!-- <t t-if="len(docs.task_id) == 1">
+                                        for <t t-out="docs.task_id.name"/>
+                                    </t> -->
+                                </span>
+                            </h2>
+                        </div>
+                    </div>
+                    <t t-set='lines' t-value='docs'/>
+                    <div class="row mt8">
+                        <div class="col-12">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th class="text-start align-middle"><span>Employee</span></th>
+                                        <th class="text-start align-middle"><span>Date</span></th>
+                                        <th class="text-start align-middle" ><span>Attendance Hours</span></th>
+                                        <th class="text-start align-middle" ><span>Timesheet Hours</span></th>
+                                        <th class="text-start align-middle"><span>Hours Difference</span></th>
+                                    </tr>
+                               </thead>
+                               <tbody>
+                                <tr t-foreach="lines" t-as="line" t-att-style="'background-color: #F1F1F1;' if line_index % 2 == 0 else ''">
+                                    <td class="align-middle">
+                                        <span t-field="line.employee_id.name"/>
+                                        <span t-if="not line.employee_id.name" t-field="line.employee_id"/>
+                                    </td>
+                                    <td class="align-middle">
+                                        <span t-field="line.record_date"/>
+                                    </td>
+                                    <td class="align-middle">
+                                        <span t-field="line.attendance_hours" t-options="{'widget': 'duration', 'digital': True, 'unit': 'hour', 'round': 'minute'}"/>
+                                    </td>
+                                    <td class="align-middle">
+                                        <span t-field="line.timesheet_hours" t-options="{'widget': 'duration', 'digital': True, 'unit': 'hour', 'round': 'minute'}"/>
+                                        
+                                    </td>
+                                    <td class="align-middle">
+                                        <span t-field="line.workorder_hours" t-options="{'widget': 'duration', 'digital': True, 'unit': 'hour', 'round': 'minute'}"/>
+                                        
+                                    </td>
+                                    <td class="align-middle">
+                                        <span t-field="line.hours_difference" t-options="{'widget': 'duration', 'digital': True, 'unit': 'hour', 'round': 'minute'}"/>
+                                    </td>
+                                    
+                                </tr>
+                               </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="oe_structure"/>
+                </div>
+            </t>
+        </t>
+    </template>
+    <template id="report_edp_timesheet_attendance_payroll_confirmed">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <!-- <t t-set="company" t-value="docs.project_id.company_id if len(docs.) == 1 else docs.env.company"/>
+                <t t-set="show_task" t-value="len(docs.task_id) > 1"/>
+                <t t-set="show_project" t-value="False"/> -->
+                <div class="page">
+                    <div class="oe_structure"/>
+                    <div class="row mt8">
+                        <div class="col-12">
+                            <h2>
+                                <span>Payroll Confirmed
+                                    <!-- <t t-if="len(docs.task_id) == 1">
+                                        for <t t-out="docs.task_id.name"/>
+                                    </t> -->
+                                </span>
+                            </h2>
+                        </div>
+                    </div>
+                    <t t-set='lines' t-value='docs'/>
+                    <div class="row mt8">
+                        <div class="col-12">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th class="text-start align-middle"><span>Employee</span></th>
+                                        <th class="text-start align-middle"><span>Date</span></th>
+                                        <th class="text-start align-middle" ><span>Confirmed Regular Hours</span></th>
+                                        <th class="text-start align-middle" ><span>Confirmed Overtime Hours</span></th>
+                                        <th class="text-start align-middle"><span>State</span></th>
+                                    </tr>
+                               </thead>
+                               <tbody>
+                                <tr t-foreach="lines" t-as="line" t-att-style="'background-color: #F1F1F1;' if line_index % 2 == 0 else ''">
+                                    <t t-if="line.state == 'confirmed'">
+                                        <td class="align-middle">
+                                            <span t-field="line.employee_id.name"/>
+                                            <span t-if="not line.employee_id.name" t-field="line.employee_id"/>
+                                        </td>
+                                        <td class="align-middle">
+                                            <span t-field="line.record_date"/>
+                                        </td>
+                                        <td class="align-middle">
+                                            <span t-field="line.confirmed_regular_hours" t-options="{'widget': 'duration', 'digital': True, 'unit': 'hour', 'round': 'minute'}"/>
+                                        </td>
+                                        <td class="align-middle">
+                                            <span t-field="line.confirmed_overtime_hours" t-options="{'widget': 'duration', 'digital': True, 'unit': 'hour', 'round': 'minute'}"/>
+                                            
+                                        </td>
+                                        <td class="align-middle">
+                                            <span t-field="line.state"/>
+                                        </td>
+                                    </t>
+                                </tr>
+                               </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="oe_structure"/>
+                </div>
+            </t>
+        </t>
+    </template>
+    <record id="edp_hr_timesheet_attendance" model="ir.actions.report"> 
+        <field name="name">Attendance</field>
+        <field name="model">edp.hr.timesheet.attendance.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">edp_timesheet_attendance.report_edp_timesheet_attendance</field>
+        <field name="report_file">report_edp_timesheet_attendance</field>
+        <field name="binding_model_id" ref="model_edp_hr_timesheet_attendance_report"/>
+    </record>
+    <record id="edp_hr_timesheet_attendance_payroll_confirmed" model="ir.actions.report"> 
+        <field name="name">Payroll Confirmed</field>
+        <field name="model">edp.hr.timesheet.attendance.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">edp_timesheet_attendance.report_edp_timesheet_attendance_payroll_confirmed</field>
+        <field name="report_file">report_edp_timesheet_attendance_payroll_confirmed</field>
+        <field name="binding_model_id" ref="model_edp_hr_timesheet_attendance_report"/>
+    </record>
+</odoo>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!-- border: 2px solid rgb(51, 51, 51);
+    padding: 10px;
+    height: 380px;
+    overflow: auto;
+    width: 280px;
+    /* display: flex; */ -->
+<!-- 
+    text-align: center;
+    width: 400px!important;
+    height: 400px!important;
+    border: 1px solid rgb(51, 51, 51);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+ -->
+
+    <record id="view_print_barcode_wizard" model="ir.ui.view">
+        <field name="name">print.barcode.wizard.form</field>
+        <field name="model">print.barcode.wizard</field>
+        <field name="arch" type="xml">
+        <!-- js_class="print_barcode_form_view" -->
+            <form string="Print Barcode">
+                <sheet>
+                    
+                    <group>
+                        <group>
+                            <div class="oe_title">
+                                <h1>
+                                    <field name="pallet_id" invisible="1"/>
+                                    <field name="pallet_name"/>
+                                </h1>
+                            </div>    
+                        <separator/>
+                        <field name="lot_selection_type" options="{'horizontal': true}" widget="radio"/> 
+                        <field name="printer_id" options="{'no_create':True}"/>
+                        <field name="job_order_id" options="{'no_create': True}"/>
+                        <!-- <field name="product_tmpl_id" options="{'no_create': True}"/> -->
+                        <!-- <field name="bom_id" options="{'no_create': True}"/> -->
+                        <!-- <field name="mrp_bom_line_id" invisible="1"/> -->
+                        <!-- <field name='detail_no'/> -->
+                        <field name="total_jobs" string="Number of barcodes would be printed"/> 
+                        <!-- <field name='json_dumps_dict'/> -->
+                        <!-- <button name="load_barcode" string="Load Barcode" class="oe_highlight" type="object"/> -->
+                        <!-- <field name="mrp_bom_line_id"/> -->
+                            <!-- <div id="label">Load barcode</div> -->
+                    </group>
+                        <!-- <group style="width: 40%;">
+                            <div style="text-align:center; width:400px!important; height:400px!important;" >
+                                <div id="container">
+                                    content
+                                </div>
+                                <div style="width: 1%">
+                                    <field name='json_dumps_dict'/>
+                                </div>
+                            </div>
+
+                        </group> -->
+                        <field name="copy_line_ids">
+                            <list editable="top" create="0" delete="false">
+                                <field name="print_barcode_wizard_id" column_invisible="True" />
+                                <field name="mrp_bom_line_id" column_invisible="True" />
+                                <field name="job_order_id"/>
+                                <field name="detail_no"/> 
+                                <field name="product_id" options="{'no_create': True}"/>
+                                <!-- <field name="unit_qty"/> -->
+                                <field name="bom_length"/>
+                                <field name="bom_width"/>
+                                <field name="prep_operation"/>
+                                <field name="product_qty"/>
+                                <!-- <field name="prep_operations" /> -->
+                            </list>
+                        </field>
+                </group>
+                <footer>
+                    <button name="print_barcode" string="Print Barcode" type="object" class="oe_highlight, btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

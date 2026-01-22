@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+   <odoo>
+
+     <record id="view_purchase_score_card_tree" model="ir.ui.view">
+        <field name="name">KPI</field>
+        <field name="model">purchase.score.card</field>
+        <field name="arch" type="xml">
+            <list >
+                <field name="user_id" width="120px"/>
+                <field name="start_date"/>
+                <field name="end_date"/>                       
+                <field name="target_purchasing_days"/>
+            
+            </list>
+        </field>
+    </record>
+
+    
+        <record id="view_purchase_score_card_form" model="ir.ui.view">
+            <field name="name">purchase.score.card.form</field>
+            <field name="model">purchase.score.card</field>
+            <field name="arch" type="xml">
+                <form string="Purchase Score Card KPI">
+                <sheet>
+                    <sheet>
+                          <group  >
+                                <group>
+                                    <field name="name" invisible="1"/>
+                                     <group string="Data">
+                                      <field name="start_date"/>
+                                      <field name="end_date"/>
+                                       <field name="user_id" options="{'no_create': True}" required="1"/>
+                                    </group>
+                                      <group string="Goal">
+                               
+                                   
+                                   
+                                    <field name="target_purchasing_days"/>
+                                     <field name="target_savings_on_cost"/>
+                                    
+                                    <!-- <field name="yearly_shop_supply_save_target"/> -->
+                                     </group>
+                                   
+                                   
+                                </group>
+                              
+
+                                    <!-- <group string="Shop Supply (Yearly)">
+                                     <field name="last_year_shop_supply_amount" readonly="1"></field>
+                                     <field name="current_year_shop_supply_amount" readonly="1"></field>
+                                     <field name="shop_supply_saving_html" widget="html" readonly="1"></field>
+                                     </group> -->
+                                     
+                                    
+                               
+                                
+                            </group>
+
+                            <button name="view_report" string="View Report" type="object" icon="fa-play" class="btn-primary"/>
+                   
+                </sheet>
+
+                <sheet>
+                    <field name="score_card_line_ids" readonly="1" force_save="1" >
+                    <list delete="false" create="false" edit="false" limit="500">  
+                        <field name="week_no" column_invisible="1"/>
+                        <field name="score_card_id" column_invisible="1"/>
+                        <field name="week_end" optional="hide"/>
+                        <field name="formatted_date" width="80px" string="Week Day"/>
+                        <field name="sc_purchasing_days" column_invisible="1"/>
+                        <field name="sc_saving_on_costing" column_invisible="1"/>
+                        
+                        <field name="total_estimated" sum="total"/>
+                        <field name="total_actual" width="80px" sum="total"/>
+                        <field name="total_revenue" width="80px" sum="total"/>
+                        <field name="cost_efficiency" decoration-success="sc_saving_on_costing &lt;= 10"  decoration-danger="sc_saving_on_costing &gt;= 0" width="80px" sum="total"/>
+                        <field name="revenue_efficiency" width="80px" sum="total"/>
+                        <button name="action_open_job_costings"
+                            type="object"
+                            icon="fa-search"
+                            width="1%"
+                         />
+                       <!-- <field name="cuurent_year_week_shop_supply_amount" width="60px"></field>
+                        <field name="last_year_week_shop_supply_amount" width="60px"></field>
+                        <field name="weekly_shop_supply_saving_html" width="60px" widget="html"></field> -->
+                        <field name="total_purchasing_days" width="80px" sum="total"/>
+                        <field name="job_purchasing_days"  column_invisible="1"/>
+                        <field name="total_purchasing_job_count" sum="total"/>
+                        <field name="average_days" sum="total" decoration-success="sc_purchasing_days &gt;= 10"  decoration-danger="sc_purchasing_days &lt;= 0" decoration-warning="sc_purchasing_days &gt; 0 and sc_purchasing_days &lt; 10"/>
+                        <field name="job_purchasing_html" widget="html" width="180px" readonly="1"/>
+
+                    </list>
+                </field>
+                   
+                </sheet>
+            </sheet>
+            <chatter reload_on_attachment="True" open_attachments="True"/>
+               
+            </form>
+            </field>
+        </record>
+</odoo>
+
+    <record id="action_view_purchase_score_card_form" model="ir.actions.act_window">
+        <field name="name">Purchase Score Card KPI</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">purchase.score.card</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+
+    <!-- <menuitem id="menu_view_purchase_score_card_form" name="Purchase Score Card" parent="purchase.purchase_report_main" action="action_view_purchase_score_card_form"  sequence="53" /> -->
+
+</odoo>

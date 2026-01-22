@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <record id="view_order_form" model="ir.ui.view">
+            <field name="name">sale.order.form</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="verts_v16_kringer_order.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='action_view_project']" position="after">
+                    <!-- Added to update the job hours of specific job if user would want to -->
+                    <!-- <button class="oe_stat_button" name="action_update_job_hours" type="object" icon="fa-refresh" 
+                            string='Update Job Hours'
+                            attrs="{'invisible': [('state', 'in', ['cancel'])]}">
+                    </button> -->
+                </xpath>
+
+                <!-- product would not be created directly, user would have to edit the fields -->
+                <!-- <xpath expr="//field[@name='order_line']//tree//field[@name='product_template_id']" position="attributes">
+                    <attribute name="options">{'no_quick_create': True}</attribute>
+                </xpath> -->
+                
+                <!-- Made it hidden by default -->
+                <xpath expr="//field[@name='order_line']//list//field[@name='tax_id']" position="attributes">
+                    <attribute name="optional">hide</attribute>
+                </xpath>
+                
+                <!-- Made it readonly by default -->
+                <xpath expr="//field[@name='order_line']//list//field[@name='product_uom_qty']" position="attributes">
+                    <attribute name="readonly">1</attribute>
+                </xpath>
+
+                <!-- Made it readonly by default -->
+                <xpath expr="//field[@name='order_line']//list//field[@name='price_unit']" position="attributes">
+                    <attribute name="readonly">1</attribute>
+                </xpath>
+                
+                <!-- Added job hours per unit field and also added total job hours and made it hidden by default -->
+                <xpath expr="//field[@name='order_line']//list//field[@name='product_uom']" position="after">
+                
+                <!-- [MIG18 FIX Group] -->
+                <!-- <button class="oe_stat_button" name="open_confirm_wizard" type="object" icon="fa-pencil" groups="base_user_role.group_shipping,base.group_system" invisible="mrp_bom_count == 0"> -->
+                <button class="oe_stat_button" name="open_confirm_wizard" type="object" icon="fa-pencil" groups="base_user_role.group_shipping,base.group_system" invisible="mrp_bom_count == 0">
+
+                    </button>
+                    <field name="job_hours_per_unit" optional="hide" readonly="1"/>
+                    <field name="total_job_hours" optional="hide" readonly="1"/>
+                    <button class="oe_stat_button" name="update_total_job_hours" type="object" icon="fa-refresh" invisible="mrp_bom_count == 0">
+                    </button>
+                </xpath>
+                <xpath expr="//field[@name='order_line']//list//field[@name='name']" position="after">
+                                        <field name="product_sequence" optional="hide" readonly="1"/>
+                </xpath>
+                <xpath expr="//field[@name='order_line']//list//control" position="inside">
+                    <button name="duplicate_sale_order_line" string="Duplicate Order Line" class="btn-link" type="object" context="{'default_sale_order_id':parent.id}"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

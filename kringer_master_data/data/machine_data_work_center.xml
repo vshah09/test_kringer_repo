@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!-- mandetory data of kringer machines work center (by default added) -->
+
+    <data noupdate="1">
+        <record id="mrp_workcenter_1" model="mrp.workcenter">
+            <field name="name">Water Jet Cutter</field>
+            <field name="code">WC01</field>
+            <field name="costs_hour">125</field>
+        </record>
+
+        <record id="mrp_workcenter_2" model="mrp.workcenter">
+            <field name="name">Velcro Cutter</field>
+            <field name="code">WC02</field>
+            <field name="costs_hour">75</field>
+        </record>
+         <record id="mrp_workcenter_3" model="mrp.workcenter">
+            <field name="name">CNC machine</field>
+            <field name="code">WC03</field>
+            <field name="costs_hour">75</field>
+        </record>
+         <record id="mrp_workcenter_4" model="mrp.workcenter">
+            <field name="name">Polyeurothane Machine</field>
+            <field name="code">WC04</field>
+            <field name="costs_hour">100</field>
+
+        </record>
+        <record id="mrp_workcenter_5" model="mrp.workcenter">
+            <field name="name">Elastomer Machine</field>
+            <field name="code">WC05</field>
+            <field name="costs_hour">75</field>
+        </record>
+        <record id="mrp_workcenter_6" model="mrp.workcenter">
+            <field name="name">Poly Spray Booth</field>
+            <field name="code">WC06</field>
+            <field name="costs_hour">75</field>
+        </record> 
+        <record id="mrp_workcenter_7" model="mrp.workcenter">
+            <field name="name">Paint Booth</field>
+            <field name="code">WC07</field>
+            <field name="costs_hour">75</field>
+        </record>
+        <record id="mrp_workcenter_8" model="mrp.workcenter">
+            <field name="name">NC Bending Machine</field>
+            <field name="code">WC08</field>
+            <field name="costs_hour">75</field>
+        </record>
+        <record id="mrp_workcenter_9" model="mrp.workcenter">
+            <field name="name">Clinch Machine</field>
+            <field name="code">WC09</field>
+            <field name="costs_hour">75</field>
+        </record>
+        <record id="mrp_workcenter_10" model="mrp.workcenter">
+            <field name="name">Die Cutter</field>
+            <field name="code">WC10</field>
+            <field name="costs_hour">75</field>
+        </record>
+        <record id="mrp_workcenter_11" model="mrp.workcenter">
+            <field name="name">Box Stapler</field>
+            <field name="code">WC11</field>
+            <field name="costs_hour">75</field>
+        </record>
+        <record id="mrp_workcenter_12" model="mrp.workcenter">
+            <field name="name">Router</field>
+            <field name="code">WC12</field>
+            <field name="costs_hour">75</field>
+        </record>
+        <record id="mrp_workcenter_13" model="mrp.workcenter">
+            <field name="name">Table Saw</field>
+            <field name="code">WC13</field>
+            <field name="costs_hour">75</field>
+        </record>
+        <record id="mrp_workcenter_14" model="mrp.workcenter">
+            <field name="name">Sander</field>
+            <field name="code">WC14</field>
+            <field name="costs_hour">75</field>
+        </record>
+        <record id="mrp_workcenter_15" model="mrp.workcenter">
+            <field name="name">Drill Press</field>
+            <field name="code">WC15</field>
+            <field name="costs_hour">75</field>
+        </record>
+
+         <record id="mrp_workcenter_16" model="mrp.workcenter">
+            <field name="name">Assembly</field>
+            <field name="code">WC16</field>
+            <field name="costs_hour">75</field>
+        </record>  
+        
+                    
+    </data>
+</odoo>

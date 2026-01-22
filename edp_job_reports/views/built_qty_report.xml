@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+
+
+
+<!-- Built Qty Tree view -->
+  <record id="built_qty_report_data_tree_view" model="ir.ui.view" >
+        <field name="name">built.qty.data.report</field>
+        <field name="model">built.qty.report</field>
+        <field name="arch" type="xml">
+          <list create="false"  delete="false">
+                  <field name="employee_id" optional="show"/>
+                  <field name="employee_shift" string="Shift" optional="show"/>
+                  <field name="job_order_id" optional="show"/>
+                  <field name="release_order_id" optional="show"/>
+                  <field name="production_id" optional="show"/>
+                  <field name="product_id" optional="show"/>
+                  <field name="built_qty" optional="show" sum="Total"/>
+                  <field name="scrap_qty" optional="show" sum="Total"/>
+                  <field name="timeStamp" optional="show"/>
+                 
+                  
+          </list>
+        </field>
+      </record>
+
+
+      <!-- Built Qty Search view -->
+
+      
+
+      <record id="view_built_report_search" model="ir.ui.view">
+              <field name="name">view.search.by.built.qty.report.menu</field>
+              <field name="model">built.qty.report</field>
+              <field name="arch" type="xml">
+              <search>
+               <field name="timeStamp"/>
+                  
+                  <field name="job_order_id" filter_domain="[('job_order_id', 'ilike', self)]"/>
+                  <field name="release_order_id" filter_domain="[('release_order_id', 'ilike', self)]"/>
+                  <field name="production_id" filter_domain="[('production_id', 'ilike', self)]"/>
+                  <field name="product_id" filter_domain="[('product_id', 'ilike', self)]"/>
+                  <field name="employee_id"/>
+                  <field name="employee_shift" string="Shift" filter_domain="[('employee_shift', 'ilike', self)]"/>
+                  <field name="timeStamp"/>
+                  <!-- <field name="timeStamp"/> -->
+                  <filter name="today" string="Today" domain="[('timeStamp', '&gt;=', datetime.datetime.now().strftime('%Y-%m-%d 00:00:00')),('timeStamp', '&lt;=',datetime.datetime.now().strftime('%Y-%m-%d 23:23:59'))]"/>
+                  <filter name="filter_date_start" string="Date" date="timeStamp"/>
+                  
+                  
+                  
+                   <group expand="0" string="Group By">
+                        <filter string="Job Order" name="groupby_job" domain="[]" context="{'group_by': 'job_order_id'}"/>
+                        <filter string="Release order" name="groupby_release_id" domain="[]" context="{'group_by': 'release_order_id'}"/>
+                        <filter string="Employee Shift" name="groupby_employee_shift" domain="[]" context="{'group_by': 'employee_shift'}"/>
+                        <filter string="Employee" name="groupby_employee_id" domain="[]" context="{'group_by': 'employee_id'}"/>
+                    </group>
+                 
+      
+              </search>
+                   
+              </field>
+          </record>
+
+       
+<!-- Built Quantity Report action window -->
+      <record model="ir.actions.act_window" id="action_built_quantity_report">
+        <field name="name">Built Quantity Report</field>
+        <field name="res_model">built.qty.report</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="built_qty_report_data_tree_view"/>
+        <field name="search_view_id" ref="view_built_report_search"/>
+        <field name="context">{"search_default_today":1}</field>
+
+
+        <field name="help" type="html">
+                      <p class="o_view_nocontent_smiling_face">
+                          No List Found.
+                    </p>
+                  </field>
+      </record>
+
+      <record id="action_generate_excel_report" model="ir.actions.server">
+            <field name="name">Generate Built Quantity Report</field>
+            <field name="model_id" ref="model_built_qty_report"/>
+            <field name="binding_model_id" ref="model_built_qty_report" />
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">action = records.generate_excel_built_qtuantity_report()</field>
+          </record>
+
+      
+  
+
+      <!-- Prep Master Report Menu -->
+  <menuitem id="menu_jobs_built_qty_report" 
+              name="Built Quantity Report"
+              parent="menu_edp_jobs_reports"
+              action="action_built_quantity_report"
+              sequence="3"/>
+
+    </data>
+
+</odoo>
+
+

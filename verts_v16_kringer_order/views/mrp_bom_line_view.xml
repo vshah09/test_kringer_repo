@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="mrp_bom_form_view_add_existing_components" model="ir.ui.view">
+            <field name="name">mrp.bom.form</field>
+            <field name="model">mrp.bom</field>
+            <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='bom_line_ids']//list" position="attributes">
+                    <attribute name="editable"></attribute>
+                </xpath>
+                <xpath expr="//button[@name='%(mrp.action_mrp_routing_time)d']" position="before">
+                    <button name="action_view_bom" type="object" class="oe_stat_button" icon="fa-flask">
+                        <field name="mrp_bom_count" widget="statinfo" string="Child BOM"/>
+                    </button>
+                </xpath>
+                <xpath expr="//page[@name='operations']//field[@name='operation_ids']" position="before">
+                    <button name="action_add_operation" string="Add Operation" type="object" class="oe_highlight, btn-primary" invisible="is_bom_locked == True"/>
+                </xpath>
+                <xpath expr="//page[@name='operations']" position="after">
+                    <page string="Prep Operation">
+                        <field name="bom_prep_operation_ids" readonly="1">
+                            <list>
+                                <field name="detail_no"/>
+                                <field name="prep_sequence"/>
+                                <field name="name"/>
+                                <field name="mrp_workcenter_id"/>
+                                <field name="time_mode"/>
+                                <field name="time_cycle_manual"/>
+                                <field name="bom_id" column_invisible="True"/>
+                            </list>
+                        </field>
+                    </page>
+                </xpath>
+                <xpath expr="//page[@name='components']//list" position="replace">
+                    <list name="components">
+                        <field name='mrp_bom_count' column_invisible="True"/>
+                        <button class="oe_stat_button" name="action_view_bom" type="object" icon="fa-flask" invisible="mrp_bom_count == 0">
+                        </button>
+                        <field name="company_id" column_invisible="True"/>
+                        <field name="material_type" column_invisible="True"/>
+                        <field name="detail_no"/>
+                        <field name="unit_quantity" optional="show"/>
+                        <field name="product_qty" optional="show"/>
+                        <field name="prep_operations" optional="hide"/>
+                        <field name="product_id" domain="[('is_intermediate_product','=',False)]" optional="show"/>
+                        <field name="bom_length" optional="show"/>
+                        <field name="bom_width" optional="show"/>
+                        <field name="from_component_id" domain="[('is_intermediate_product','=',False)]" optional="show"/>
+                        <field name="stock_length" optional="show"/>
+                        <field name="stock_width" optional="show"/>
+                        <field name="product_uom_id" optional="show"/>
+                        <field name="formula_type_id" optional="show"/>
+                        <field name="partner_id" optional="show"/>
+                        <field name="currency_id" optional="show"/>
+                        <field name="total_cost" optional="show"/>
+                        <field name="total_cost_cad" optional="hide" widget='monetary' options="{'currency_field': 'currency_id'}"/>
+                        <field name="cost_cad_piece" optional="hide" widget='monetary' options="{'currency_field': 'currency_id'}" />
+                        <field name="hedge" optional="hide"/>
+                        <field name="freight_rate" optional="hide"/>
+                        <field name="no_truck_loads" optional="hide"/>
+                    </list>
+                </xpath>
+                <xpath expr="//field[@name='bom_line_ids']//list" position="inside">
+                    <control>
+                        <create string="Add a line"/>
+                    </control>
+                </xpath>
+                <xpath expr="//page[@name='miscellaneous']//field[@name='picking_type_id']" position="after">
+                    <field name="is_bom_locked" invisible="1"/>
+                    <field name="bom_details" widget="radio" readonly="1"/>
+                </xpath>
+                <xpath expr="//field[@name='bom_line_ids']" position="attributes">
+                    <attribute name="readonly">is_bom_locked == True</attribute>
+                    <attribute name="context">{'default_parent_product_tmpl_id': product_tmpl_id, 'default_product_id':
+                        False, 'default_bom_id': id,'default_product_qty':product_qty}
+                    </attribute>
+                    <control>
+                        <create string="Add a line"/>
+                    </control>
+                </xpath>
+                <xpath expr="//field[@name='product_id']" position="attributes">
+                    <attribute name="readonly">is_bom_locked == True</attribute>
+                </xpath>
+                <xpath expr="//field[@name='product_tmpl_id']" position="attributes">
+                    <attribute name="readonly">is_bom_locked == True</attribute>
+                </xpath>
+                <xpath expr="//field[@name='product_qty']" position="attributes">
+                    <attribute name="readonly">is_bom_locked == True</attribute>
+                </xpath>
+                <xpath expr="//field[@name='product_uom_id']" position="attributes">
+                    <attribute name="readonly">is_bom_locked == True</attribute>
+                </xpath>
+                <xpath expr="//field[@name='code']" position="attributes">
+                    <attribute name="readonly">is_bom_locked == True</attribute>
+                </xpath>
+                <xpath expr="//field[@name='type']" position="attributes">
+                    <attribute name="readonly">is_bom_locked == True</attribute>
+                </xpath>
+                <xpath expr="//field[@name='company_id']" position="attributes">
+                    <attribute name="readonly">is_bom_locked == True</attribute>
+                </xpath>
+                <xpath expr="//field[@name='byproduct_ids']" position="attributes">
+                    <attribute name="readonly">is_bom_locked == True</attribute>
+                </xpath>
+                <xpath expr="//field[@name='ready_to_produce']" position="attributes">
+                    <attribute name="readonly">is_bom_locked == True</attribute>
+                </xpath>
+                <xpath expr="//field[@name='consumption']" position="attributes">
+                    <attribute name="readonly">is_bom_locked == True</attribute>
+                </xpath>
+                <xpath expr="//field[@name='byproduct_ids']" position="attributes">
+                    <attribute name="readonly">is_bom_locked == True</attribute>
+                </xpath>
+                <xpath expr="//field[@name='picking_type_id']" position="attributes">
+                    <attribute name="readonly">is_bom_locked == True</attribute>
+                </xpath>
+                <!-- <xpath expr="//field[@name='analytic_account_id']" position="attributes">
+                    <attribute name="readonly">is_bom_locked == True</attribute>
+                </xpath>  -->
+                <xpath expr="//field[@name='operation_ids']" position="attributes">
+                    <attribute name="readonly">is_bom_locked == True</attribute>
+                </xpath>
+                <xpath expr="//sheet/div" position="after">
+                    <widget name="web_ribbon" bg_color="bg-danger" title="Locked" invisible="is_bom_locked == False"/>
+                </xpath>
+            </field>
+        </record>
+        <record id="mrp_bom_line_view_form" model="ir.ui.view">
+            <field name="name">mrp.bom.line.view.form</field>
+            <field name="model">mrp.bom.line</field>
+            <field name="inherit_id" ref="mrp.mrp_bom_line_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form" position="replace">
+                    <form string="Bill of Material line" create="0">
+                        <sheet>
+                            <notebook>
+                                <page string="Estimate Details">
+                                    <group>
+                                        <group>
+                                            <field name="detail_no" required="1"/>
+                                            <field name="revision_type" required="parent.bom_details == 'engineering'" invisible="parent.bom_details == 'estimated'"/>
+                                            <field name="revision_description" required="parent.bom_details == 'engineering'" invisible="parent.bom_details == 'estimated'"/>
+                                            <label for="unit_quantity"/>
+                                            <div class="o_row">
+                                                <field name="unit_quantity" required="1"/>
+                                                <field name="units_uom_id" options="{'no_open':True,'no_create':True}" readonly="1"/>
+                                            </div>
+                                            <label for="product_qty"/>
+                                            <div class="o_row">
+                                                <field name="product_qty" required="1"/>
+                                                <field name="units_uom_id" options="{'no_open':True,'no_create':True}" readonly="1"/>
+                                            </div>
+                                        </group>
+                                        <group>
+                                            <field name="component_image" widget="image" class="oe_avatar" options="{'preview_image':'image_128'}"/>
+                                        </group>
+                                        <separator/>
+                                        <group colspan="6" name="all_measure">
+                                            <field name="material_type" widget="radio" options="{'horizontal': true}"/>
+                                            <field name="from_component_id" string="Raw Material" domain="[('is_intermediate_product','=',False),('categ_id.type','=','rm')]" context="{'default_categ_id_type': 'rm','default_type': 'consu','default_is_storable':True}" required="material_type == 'prep_material'" invisible="material_type =='raw_material'"/>
+                                            <label for="bom_length"/>
+                                            <div>
+                                                <field name="bom_length" class="oe_inline" required="1"/>
+                                                    IN
+                                                <field name="bom_length_mm" class="oe_inline" required="1" style="margin-left:35px;" readonly="1"/>
+                                            </div>
+                                            <label for="bom_width"/>
+                                            <div>
+                                                <field name="bom_width" class="oe_inline" required="1"/>
+                                                    IN
+                                                <field name="bom_width_mm" class="oe_inline" required="1" style="margin-left:35px;" readonly="1"/>
+                                            </div>
+                                            <label for="stock_length" invisible="material_type == 'raw_material'"/>
+                                            <div invisible="material_type == 'raw_material'">
+                                                <field name="stock_length" required="material_type == 'prep_material'" invisible="material_type =='raw_material'" class="oe_inline"/>
+                                                    IN
+                                                <field name="stock_length_mm" required="material_type == 'prep_material'" invisible="material_type == 'raw_material'" class="oe_inline" style="margin-left:35px;" readonly="1"/>
+                                            </div>
+                                            <label for="stock_width" invisible="material_type == 'raw_material'"/>
+                                            <div invisible="material_type == 'raw_material'">
+                                                <field name="stock_width" required="material_type == 'prep_material'" invisible="material_type =='raw_material'" class="oe_inline"/>
+                                                    IN
+                                                <field name="stock_width_mm" required="material_type == 'prep_material'" invisible="material_type == 'raw_material'" class="oe_inline" style="margin-left:35px;" readonly="1"/>
+                                            </div>
+                                            <field name="from_qty" required="material_type =='prep_material'" invisible="material_type == 'raw_material'"/>
+                                            <label for="is_create_product" invisible="material_type == 'raw_material'"/>
+                                            <div class="o_row" invisible="material_type == 'raw_material'">
+                                                <field name="is_create_product" readonly="product_id != False"/>
+                                            </div>
+                                            <field name="product_id" string="Raw Material" domain="[('is_intermediate_product','=',False),('categ_id.type','=','rm')]" context="{'default_categ_id_type': 'rm','default_type': 'product','default_is_storable':True}" invisible="material_type == 'prep_material'" required='1'/>
+                                            <field name="product_id" string="Component" domin="[('is_intermediate_product','=',False),('categ_id.type','=','sg')]" context="{'default_categ_id_type': 'sg','default_type': 'product','default_is_storable':True}" invisible="material_type =='raw_material'" required='1'/>
+                                        </group>
+                                        <separator/>
+                                        <group>
+                                            <field name="is_optimize_yield"/>
+                                            <field name="yield_value"/>
+                                            <field name="total_pieces"/>
+                                            <label for="lead_time"/>
+                                            <div class="o_row">
+                                                <field name="lead_time"/>
+                                                <field name="time_uom_id" options="{'no_open':True,'no_create':True}" readonly="1"/>
+                                            </div>
+                                            <field name="product_uom_category_id" invisible="1"/>
+                                            <field name="product_uom_id" string="UOM"/>
+                                            <field name="formula_type_id" required="material_type == 'prep_material'"/>
+                                            <field name="material_notes"/>
+                                            <label for="is_reverse_create"/>
+                                            <div class="o_row">
+                                                <field name="is_reverse_create"/>
+                                                <label for="is_source_override"/>
+                                                <field name="is_source_override"/>
+                                            </div>
+                                            <field name="partner_id" domain="[('is_company', '=', True)]"/>
+                                        </group>
+                                        <group>
+                                            <label for="rack_weight"/>
+                                            <div class="o_row">
+                                                <field name="rack_weight"/>
+                                                <field name="weight_uom_id" options="{'no_open':True,'no_create':True}" readonly="1"/>
+                                            </div>
+                                            <label for="raw_weight"/>
+                                            <div class="o_row">
+                                                <field name="raw_weight"/>
+                                                <field name="weight_uom_id" options="{'no_open':True,'no_create':True}" readonly="1"/>
+                                            </div>
+                                            <label for="material_weight"/>
+                                            <div class="o_row">
+                                                <field name="material_weight"/>
+                                                <field name="material_weight_uom_id" options="{'no_open':True,'no_create':True}" readonly="1"/>
+                                            </div>
+                                            <label for="total_rack_weight"/>
+                                            <div class="o_row">
+                                                <field name="total_rack_weight"/>
+                                                <field name="weight_uom_id" options="{'no_open':True,'no_create':True}" readonly="1"/>
+                                            </div>
+                                            <label for="drop_weight"/>
+                                            <div class="o_row">
+                                                <field name="drop_weight"/>
+                                                <field name="weight_uom_id" options="{'no_open':True,'no_create':True}" readonly="1"/>
+                                            </div>
+                                            <field name="prep_labour" invisible="material_type == 'raw_material'"/>
+                                            <field name="prep_operations" invisible="material_type== 'raw_material'"/>
+                                        </group>
+                                        <group>
+                                            <field name="currency_id" force_save="1"/>
+                                            <field name="date_of_price"/>
+                                            <field name="age_of_price"/>
+                                        </group>
+                                        <group>
+                                            <field name="exchange_buy_rate"/>
+                                            <field name="price"/>
+                                            <field name="cad_currency_id" invisible='1'/>
+                                            <field name="price_cad" widget='monetary' options="{'currency_field': 'cad_currency_id'}"/>
+                                        </group>
+                                        <separator/>
+                                        <group>
+                                            <field name="hedge"/>
+                                            <field name="freight_rate"/>
+                                            <field name="no_truck_loads"/>
+                                            <field name="pallet_rate"/>
+                                            <field name="pallet_count"/>
+                                        </group>
+                                        <group>
+                                            <field name="total_cost"/>
+                                            <field name="total_cost_cad" widget='monetary' options="{'currency_field': 'cad_currency_id'}"/>
+                                            <field name="cost_cad_piece" widget='monetary' options="{'currency_field': 'cad_currency_id'}"/>
+                                        </group>
+                                    </group>
+                                </page>
+                                <page string="Prep Labour" invisible="material_type == 'raw_material'">
+                                    <field name="bom_prep_operation_line_ids">
+                                        <list create="0" delete="0" editable="bottom" decoration-danger="prep_sequence &gt; 0" decoration-bf="prep_sequence &gt; 0">
+                                            <field name="name" readonly="1" force_save="1"/>
+                                            <field name="prep_sequence"/>
+                                            <field name="mrp_workcenter_id" readonly="1" force_save="1" optional="hide"/>
+                                            <field name="hit_time"/>
+                                            <field name="no_hits"/>
+                                            <field name="no_men"/>
+                                            <field name="run_time"/>
+                                            <field name="setup_time"/>
+                                            <field name="short_name"/>
+                                            <field name="mrp_bom_line_id" column_invisible="True"/>
+                                        </list>
+                                    </field>
+                                </page>
+                            </notebook>
+                        </sheet>
+                    </form>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="mrp_bom_line_view_tree" model="ir.ui.view">
+            <field name="name">mrp.bom.line.view.tree</field>
+            <field name="model">mrp.bom.line</field>
+            <field name="arch" type="xml">
+                <list create="0" delete="0">
+                    <field name="material_type" column_invisible="True"/>
+                    <field name="detail_no"/>
+                    <field name="unit_quantity"/>
+                    <field name="product_qty"/>
+                    <field name="product_id"/>
+                    <field name="bom_length"/>
+                    <field name="bom_width"/>
+                    <field name="from_component_id"/>
+                    <field name="stock_length"/>
+                    <field name="stock_width"/>
+                    <field name="product_uom_id"/>
+                    <field name="formula_type_id"/>
+                    <field name="partner_id"/>
+                    <field name="currency_id"/>
+                    <field name="total_cost"/>
+                    <field name="total_cost_cad" optional="hide"/>
+                    <field name="cost_cad_piece" optional="hide"/>
+                    <field name="hedge" optional="hide"/>
+                    <field name="freight_rate" optional="hide"/>
+                    <field name="no_truck_loads" optional="hide"/>
+                </list>
+            </field>
+        </record>
+    </data>
+</odoo>

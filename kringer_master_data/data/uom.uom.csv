@@ -1,0 +1,8 @@
+id,name,uom_type,category_id/id,factor,rounding,essex_code
+kringer_master_data.pdf_1,C,Reference Unit of Measure for this category,kringer_master_data.uom_category_19,1,0.01,45
+kringer_master_data.pdf_2,CFT,Smaller than the reference Unit of Measure,kringer_master_data.uom_category_19,1,0.01,46
+kringer_master_data.pdf_3,CWT,Smaller than the reference Unit of Measure,kringer_master_data.uom_category_19,1,0.01,47
+kringer_master_data.pdf_4,EACH,Smaller than the reference Unit of Measure,kringer_master_data.uom_category_19,1,0.01,48
+kringer_master_data.pdf_5,FOOT,Smaller than the reference Unit of Measure,kringer_master_data.uom_category_19,1,0.01,49
+kringer_master_data.pdf_6,GAL,Smaller than the reference Unit of Measure,kringer_master_data.uom_category_19,1,0.01,50
+kringer_master_data.pdf_7,INCH,Smaller than the reference Unit of Measure,kringer_master_data.uom_category_19,1,0.01,51

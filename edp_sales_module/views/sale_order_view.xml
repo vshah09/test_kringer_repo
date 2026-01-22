@@ -1,0 +1,227 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <record id="view_order_form" model="ir.ui.view">
+            <field name="name">sale.order.form</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <!-- Added context to show only the name -->
+                <xpath expr="//field[@name='engineer_id']" position="attributes">
+                    <attribute name="context">{'show_name_only':1}</attribute>
+                    <!-- company_id -->
+                    <attribute name="domain">[('parent_id','=',partner_id),('type','=','contact')]</attribute>
+                    <!--TODO: Result from 'attrs' -> 'invisible' conversion without also overriding 'states' attribute
+                         Check if this field tag contained a states attribute in any of the parent views, in which case it should be combined into this 'invisible' attribute
+                         (If any states attributes existed in parent views, they'll also be marked with a TODO)-->
+                    <attribute name="invisible">not partner_id</attribute>
+                    <attribute name="readonly">state not in ['draft', 'sent']</attribute>
+                    <!--TODO: Result from converting 'attrs' attribute override without options for ['required', 'column_invisible'] to separate attributes
+                         Remove redundant empty tags below for any of those attributes that are not present in the field tag in any of the parent views
+                         If someone later adds one of these attributes in the parent views, they would likely be unaware it's still overridden in this view, resulting in unexpected behaviour, which should be avoided-->
+                    <attribute name="required"/>
+                    <attribute name="column_invisible"/>
+                    <attribute name="widget">res_partner_many2one</attribute>
+                    <attribute name="options">{'no_create': True}</attribute>
+                </xpath>
+                
+                <xpath expr="//field[@name='currency_id']" position="before">
+                    <field name="quote_sent_date" readonly="1"/>
+                    <field name="due_date"/>
+                </xpath>
+
+                <xpath expr="//group[@name='sales_person']" position="inside">
+
+                    <field name="quote_note" widget="html"></field>
+                   
+                </xpath>
+                <xpath expr="//field[@name='rack_code']" position="attributes">
+                    <attribute name="readonly">state not in ['draft', 'sent']</attribute>
+                    <!--TODO: Result from converting 'attrs' attribute override without options for ['invisible', 'required', 'column_invisible'] to separate attributes
+                         Remove redundant empty tags below for any of those attributes that are not present in the field tag in any of the parent views
+                         If someone later adds one of these attributes in the parent views, they would likely be unaware it's still overridden in this view, resulting in unexpected behaviour, which should be avoided-->
+                    <!--TODO: Result from 'attrs' -> 'invisible' conversion without also overriding 'states' attribute
+                         Check if this field tag contained a states attribute in any of the parent views, that should be combined into this 'invisible' attribute
+                         (If any states attributes existed in parent views, they'll also be marked with a TODO)-->
+                    <attribute name="invisible"/>
+                    <attribute name="required"/>
+                    <attribute name="column_invisible"/>
+                </xpath>
+                <xpath expr="//field[@name='rack_description']" position="attributes">
+                    <attribute name="readonly">state not in ['draft', 'sent']</attribute>
+                    <!--TODO: Result from converting 'attrs' attribute override without options for ['invisible', 'required', 'column_invisible'] to separate attributes
+                         Remove redundant empty tags below for any of those attributes that are not present in the field tag in any of the parent views
+                         If someone later adds one of these attributes in the parent views, they would likely be unaware it's still overridden in this view, resulting in unexpected behaviour, which should be avoided-->
+                    <!--TODO: Result from 'attrs' -> 'invisible' conversion without also overriding 'states' attribute
+                         Check if this field tag contained a states attribute in any of the parent views, that should be combined into this 'invisible' attribute
+                         (If any states attributes existed in parent views, they'll also be marked with a TODO)-->
+                    <attribute name="invisible"/>
+                    <attribute name="required"/>
+                    <attribute name="column_invisible"/>
+                </xpath>
+                <xpath expr="//field[@name='payment_term_id']" position="attributes">
+                    <attribute name="readonly">state not in ['draft', 'sent']</attribute>
+                    <!--TODO: Result from converting 'attrs' attribute override without options for ['invisible', 'required', 'column_invisible'] to separate attributes
+                         Remove redundant empty tags below for any of those attributes that are not present in the field tag in any of the parent views
+                         If someone later adds one of these attributes in the parent views, they would likely be unaware it's still overridden in this view, resulting in unexpected behaviour, which should be avoided-->
+                    <!--TODO: Result from 'attrs' -> 'invisible' conversion without also overriding 'states' attribute
+                         Check if this field tag contained a states attribute in any of the parent views, that should be combined into this 'invisible' attribute
+                         (If any states attributes existed in parent views, they'll also be marked with a TODO)-->
+                    <attribute name="invisible"/>
+                    <attribute name="required"/>
+                    <attribute name="column_invisible"/>
+                </xpath>
+
+                 <xpath expr="//field[@name='currency_id']" position="replace">
+                     <field name="currency_id" readonly="False or (state not in ('draft', 'sent'))"/>
+                </xpath>
+                 <xpath expr="//field[@name='user_id']" position="after">
+                     <field name="programer_id" required="1" options="{'no_create': True}" string="Program Manager" readonly="state not in ('draft', 'sent')"/>
+                </xpath>
+                <xpath expr="//field[@name='partner_id']" position="attributes">
+                    <attribute name="domain">[('customer_rank','&gt;', 0),('is_company', '=', True)]</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='product_template_id']" position="attributes">
+                    <attribute name="domain">[('categ_id.type','=','fg')]</attribute>
+                </xpath>
+
+                 <xpath expr="//field[@name='user_id']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <field name="programer_id" position="before">
+                    <field name="user_id" string="Estimator" options="{'no_create': True}" condition="{'readonly':[('state','not in',('draft','sent'))]}"/>
+                </field>
+              
+                <!-- There are two confirm action buttons in sale order form with the same name. We would add a confirmation dialogue which would ask for second approval before confirmation of sales order-->
+
+                <!-- This button is only visible when the sale order's Quotation has been sent -->
+                <xpath expr="//button[@name='action_confirm'][1]" position="attributes">
+                    <attribute name="confirm">Are you sure you want to confirm the quotation ? This action can't be undone.</attribute>
+                </xpath>
+
+                <!-- This button is only visible when the sale order is in draft sent -->
+                <xpath expr="//button[@name='action_confirm'][2]" position="attributes">
+                    <attribute name="confirm">Are you sure you want to confirm the quotation ? This action can't be undone.</attribute>
+                </xpath>
+
+                <xpath expr="//button[@name='action_confirm'][1]" position="after">
+                    <button name="action_quotation_sent" invisible="state in ['sent', 'sale']"  class="oe_highlight, btn-primary" type="object" string="Quotation Sent"/>
+                </xpath>
+
+
+                <!-- It will ask user to confirm the if they still want to cancel the sale order -->
+                <xpath expr="//button[@name='action_cancel']" position="attributes">
+                    <attribute name="confirm">Are you sure you want to cancel the sale order ? This action can't be undone.</attribute>
+                </xpath>
+
+                 <xpath expr="//field[@name='payment_term_id']" position="after">
+                    <field name="fob_selection" String="F.O.B Select"/>
+                    <field name="fob_field" String="F.O.B"/>
+                    <field name="commitment_date" String="Delivery Date"/>
+                        
+                </xpath>
+                
+
+                 <xpath expr="//field[@name='date_order' and @nolabel='1'][2]" position="attributes">
+                    <attribute name="condition">{'readonly': False,'invisible': []}</attribute>
+                </xpath>
+
+                 <xpath expr="//div[label[@for='date_order']][2]" position="attributes">
+                    <attribute name="condition">{'invisible': []}</attribute>
+                </xpath>
+
+                <xpath expr="//div[label[@for='date_order']][1]" position="attributes">
+                    <attribute name="condition">{'invisible': []}</attribute>
+                </xpath>
+                 <xpath expr="//field[@name='date_order' and @nolabel='1'][1]" position="attributes">
+                    <attribute name="condition">{'readonly': False,'invisible': []}</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Added Rack Description After Customer Field -->
+        <record id="view_order_tree_inherited" model="ir.ui.view">
+            <field name="name">sale.order.tree.inherited</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_tree"/>
+            <field name="arch" type="xml">
+                <field name="partner_id" position="after">
+                    <field name="rack_code" optional="hide"/>
+                    <field name="rack_description" optional="hide"/>
+                </field>
+                <field name="date_order" position="after">
+                    <field name="due_date" optional="show"/>
+                </field>
+            </field>
+        </record>
+
+        <!-- Added Rack Description After Customer Field -->
+        <record id="view_quotation_tree_inherited" model="ir.ui.view">
+            <field name="name">sale.order.quotation.tree.inherited</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_quotation_tree"/>
+            <field name="arch" type="xml">
+                <field name="partner_id" position="after">
+                    <field name="rack_code" optional="hide"/>
+                    <field name="rack_description" optional="hide"/>
+                </field>
+                <field name="create_date" position="after">
+                    <field name="due_date" optional="show"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="view_order_tree" model="ir.ui.view">
+            <field name="name">sale.order.tree.inherited</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_tree"/>
+            <field name="arch" type="xml">
+                <field name="user_id" position="after">
+                    <field name="programer_id" string="Program Manager"/>
+                </field>
+                <xpath expr="//field[@name='user_id']" position="attributes">
+                    <attribute name="string">Estimator</attribute>
+                </xpath>
+
+            </field>
+        </record>
+
+    <record id="view_quotation_tree_with_onboarding" model="ir.ui.view">
+        <field name="name">sale.order.tree</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree_with_onboarding"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="programer_id" string="Program Manager" widget="many2one_avatar_user"/>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                    <attribute name="string">Estimator</attribute>
+            </xpath>
+            <field name="partner_id" position="after">
+                    <field name="job_order_id"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="sale_order_view_search_inherit_quotation_inherited_2" model="ir.ui.view">
+        <field name="name">sale.order.search.inherit.quotation</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_view_search_inherit_quotation"/>
+        <field name="arch" type="xml">
+             <field name="name" position="after">
+                <field name="rack_code" filter_domain="[('rack_code','ilike',self)]"/>
+                <field name="rack_description" filter_domain="[('rack_description','ilike',self)]"/>
+            </field>
+        </field>
+    </record>
+
+   
+
+
+
+    
+
+        
+    </data>
+</odoo>

@@ -1,0 +1,212 @@
+<!-- job_costing_view.xml -->
+
+<odoo>
+    <data>
+    
+        <record id="action_report_job_costing" model="ir.actions.client">
+            <field name="name">Job Cost Overview</field>
+            <field name="tag">job_cost_report</field>
+            <field name="context" eval="{'model': 'job_costing'}" />
+        </record>
+
+        <!-- Tree View -->
+        <record id="view_job_costing_tree" model="ir.ui.view">
+            <field name="name">job.costing.tree</field>
+            <field name="model">job.costing</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="job_order_id"/>
+                    <field name="sale_order_id"/>
+                    <field name="create_date"/>
+                    <field name="currency_id" column_invisible="True"/>
+                    <field name="partner_id"/>
+                    <field name="estimated_job_cost" string="Estimated Cost(CAD)"/>
+                    <field name="actual_job_cost" string="Actual Cost(CAD)"/>
+                    <field name="job_revenue"/>
+                    <field name="job_cost_variance"/>
+                    <field name="job_status" decoration-success="job_status == 'done' or job_status == 'invoice'"
+                         decoration-danger="job_status == 'cancelled'"
+                         decoration-muted="job_status == 'draft'"
+                         decoration-info="job_status == 'in_progress'"
+                         decoration-primary="job_status == 'confirmed'"
+                        widget="badge" class="text-dark"/>
+                    
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_job_costing_form" model="ir.ui.view">
+            <field name="name">job.costing.form</field>
+            <field name="model">job.costing</field>
+            <field name="arch" type="xml">
+            
+                <form>
+                <header>
+                   
+                    <field name="job_status" widget="statusbar"
+                           statusbar_visible="draft,confirmed,in_progress,invoice,done,cancel"/>
+                </header>
+                    <sheet>
+                    <div class="wide-sheet" colspan="6">
+                        <div class="oe_button_box" name="button_box">
+                            <button type="object" name="action_view_material_cost" class="oe_stat_button"  icon="fa-calculator" string="Material Cost"/>
+                            <button type="object" name="action_view_support_task_cost" class="oe_stat_button"  icon="fa-calculator" string="Support Task Cost"/>
+                            <button type="object" name="action_view_manufacturing_cost" class="oe_stat_button"  icon="fa-calculator" string="Manufacturing Cost"/>
+                            <button type="object" name="update_details" class="oe_stat_button"  icon="fa-refresh" string="Update"/>
+                            <button type="object" name="open_job_costing_simulator" class="oe_stat_button"  icon="fa-cogs" string="Simulator"/> 
+                            <!-- <button name="%(action_report_job_costing)d" type="action" class="oe_stat_button" icon="fa-bars" string="Overview"/> -->
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="job_order_id" readonly="1" onload="update_details()"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name" invisible='1'/>
+                                <field name="sale_order_id"/>
+                                <field name="partner_id"/>
+                                <field name="currency_id"/>
+                                <field name="product_ids" widget='many2many_tags'/>
+
+                            </group>
+                            <group>
+                                <field name="estimated_job_cost"/>
+                                <field name="actual_job_cost"/>
+                                <field name="job_revenue"/>
+                                <field name="job_cost_variance"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Relase Orders">
+                                <group>
+                                    <group>
+                                        <field name="product_id" options="{'no_create': True, 'no_create_edit':True}" placeholder="Select Product from the list"/>
+                                    </group>
+                                    <group>
+                                        <field name="show_all"/>
+                                    </group>
+
+                                </group>
+                                <field name='job_costing_line_ids' invisible="1"/>
+                                <field name="filtered_job_costing_line_ids" mode="list" domain="[('product_id', '=', product_id)]">
+                                    <list editable="bottom" create="0" multi_edit="1">
+                                        <field name="release_order_id"/>
+                                        <field name="product_id" optional="hide"/>
+                                        <field name="product_quantity" optional="show"/>
+                                        <field name="scrap_qty" optional="show"/>
+                                        <field name="estimated_material_cost" sum="total"/>
+                                        <field name="currency_id" column_invisible="True"/>
+                                        <field name="actual_material_cost" sum="total"/>
+                                        <field name="estimated_support_task_cost" sum="total"/>
+                                        <field name="actual_support_task_cost" sum="total"/>
+                                        <field name="estimated_manufacturing_cost" sum="total"/>
+                                        <field name="actual_manufacturing_cost" sum="total"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                      </div>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_job_cost_line_form" model="ir.ui.view">
+            <field name="name">job.cost.lines.form</field>
+            <field name="model">job.cost.lines</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group string="Basic Information">
+                            <group>
+                                <field name="job_costing_id"/>
+                                <field name="job_order_id"/>
+                                <field name="release_order_id"/>
+                            </group>
+                            <group>
+                                <field name="sale_order_id"/>
+                                <field name="product_id"/>
+                                <field name="product_quantity"/>
+                                <field name="currency_id"/>
+                            </group>
+                        </group>
+                        <group string="Costing Information">
+                            <group string="Matetrial Cost">
+                                <field name="estimated_material_cost"/>
+                                <label for="actual_material_cost" />
+                                <div>
+                                    <field name="actual_material_cost" class="oe_inline"/>
+                                    <button name="action_view_material_cost" type="object"  class="fa fa-external-link btn btn-secondary"/>
+                                </div>  
+                                
+                            </group>
+                            <group string="Support Task Cost">
+                                <field name="estimated_support_task_cost"/>
+                                <label for="actual_support_task_cost" />
+                                <div>
+                                    <field name="actual_support_task_cost" class="oe_inline"/>
+                                    <button name="action_view_support_task_cost" type="object"  class="fa fa-external-link btn btn-secondary"/>
+                                </div>
+                            </group>
+                            <group string="Manufacturing Cost">
+                                <field name="estimated_manufacturing_cost"/>
+                                <label for="actual_manufacturing_cost" />
+                                <div>
+                                    <field name="actual_manufacturing_cost" class="oe_inline"/>
+                                    <button name="action_view_manufacturing_cost" type="object"  class="fa fa-external-link btn btn-secondary"/>
+                                </div>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="job_costing_search_view" model="ir.ui.view">
+            <field name="name">job.costing.search.view</field>
+            <field name="model">job.costing</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="job_order_id" string="Job Order" filter_domain="[('job_order_id', 'ilike', self)]"/>
+                    <field name="partner_id" string="Customer" filter_domain="[('partner_id', 'ilike', self)]"/>
+                    <field name="job_status" string="Job status" filter_domain="[('job_status', 'ilike', self)]"/>
+                    <filter name="filter_date_create" string="Create Date" date="create_date"/>
+                    <filter string="Name" name="filter_name" domain="[]" context="{'group_by': 'name'}"/>
+                    <searchpanel class="o_documents_search_panel">
+                        <field name="partner_id"/>
+                        <!-- <field name="name" select="multi" string="Name" icon="fa-file-text" color="#338FFC" enable_counters="1"/> -->
+                    </searchpanel>
+                    <group expand="0" string="Group By..." >
+                        <!-- Existing group filters... -->
+                        <filter string="Job Status" name="job_status" domain="[]" context="{'group_by': 'job_status'}"/>
+                        
+                    </group>
+                   
+                </search>
+            
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_job_costing" model="ir.actions.act_window">
+            <field name="name">Job Costing</field>
+            <field name="res_model">job.costing</field>
+            <field name="view_mode">list,form,graph</field>
+        </record>
+
+         
+
+        <record id="action_generate_excel_report" model="ir.actions.server">
+            <field name="name">Generate Costing Report</field>
+            <field name="model_id" ref="model_job_costing"/>
+            <field name="binding_model_id" ref="model_job_costing" />
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">action = records.generate_excel_report()</field>
+    </record>
+
+    </data>
+</odoo>
