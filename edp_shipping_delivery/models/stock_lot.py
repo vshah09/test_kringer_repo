@@ -82,7 +82,19 @@ class StockLot(models.Model):
         print(jobs)
         return list(jobs)
     
-    def print_barcode(self,printer_code=1):
+    def print_barcode(self,print_code=1):
+        for rec in self:
+            try:
+                files = self.generate_ftp_file_data(print_code)
+                if files==[]:
+                    return
+                edp_print_barcode_id = self.env['edp.print.barcode'].create({})
+                edp_print_barcode_id.print_barcode(files ,type_of_barcode='lot_print_barcode',directory='Odoo16_Kringer_Incoming')
+            
+            except Exception as e:
+                raise UserError(_("Barcode not printed as the required files could not be generated.\nException: %s") % str(e))
+
+    def old_print_barcode(self,printer_code=1):
         HOSTNAME = "50.115.179.154"
         # USERNAME = "btftp"
         # PASSWORD = "weld706Trw"
