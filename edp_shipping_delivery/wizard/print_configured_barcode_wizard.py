@@ -46,8 +46,19 @@ class PrintConfiguredBarcodeWizard(models.TransientModel):
             'dict':dump_dict
         })
 
-
     def print_configured_barcode(self):
+
+        try:
+            files = self.generate_ftp_file_data()
+            if files==[]:
+                return
+            edp_print_barcode_id = self.env['edp.print.barcode'].print_barcode(files)
+            edp_print_barcode_id.print_barcode(files,directory='Incoming')
+        
+        except Exception as e:
+            raise UserError(_("Barcode not printed as the required files could not be generated.\nException: %s") % str(e))
+
+    def old_print_configured_barcode(self):
         HOSTNAME = "50.115.179.154"
         # USERNAME = "btftp"
         # PASSWORD = "weld706Trw"
