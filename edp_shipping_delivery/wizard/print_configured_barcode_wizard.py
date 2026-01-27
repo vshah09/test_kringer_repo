@@ -164,7 +164,7 @@ class PrintConfiguredBarcodeWizard(models.TransientModel):
                 file_content+= str(print_barcode_no)+'^'+str(print_job_no)+'^^'+lot_selection_type+'^'+str(self.pallet_name)
                 file_content+= '^<body style="font-family:Calibri; font-size:10px;"><table style="width:100%;"border="1"><tr align="center"><td width="35%"><b>Detail No</b></td><td width="10%"><b>Unit Qty</b></td><td width="35%"colspan="2"><b>Description</b></td><td width="10%"><b>Ops</b></td><td width="10%"><b>Total Qty</b></td></tr>'+str(print_container_details)+'</table></body>^('+str(current_page_index)+'/'+str(total_pages)+')'
                 ftp_filename   = "KR_Prep_Print{printer_code}_{pallet_name}_{job_order_id}_{current_page}_{total_page}.txt".format(printer_code=printer_code,pallet_name=str(self.pallet_name),job_order_id=str(print_job_no),current_page=str(current_page_index),total_page=str(total_pages))
-                files.append([file_content,ftp_filename])
+                files.append((file_content,ftp_filename))
         
         return files
    
