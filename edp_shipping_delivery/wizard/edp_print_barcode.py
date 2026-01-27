@@ -8,11 +8,11 @@ class EdpPrintBarcode(models.TransientModel):
     _name = "edp.print.barcode"
     _description = "One method to print barcodes"
 
-    def print_barcode(self, files , directory='Incoming'):
+    def print_barcode(self, files ,type_of_barcode, directory='Incoming'):
         try:
             ftp = self.ftp_connect()
             self.ensure_directory(ftp, directory)
-            self.upload_files(ftp, files)
+            self.upload_files(ftp, files , type_of_barcode)
             ftp.quit()
         except UserError:
             # Raise UserError directly
@@ -43,9 +43,14 @@ class EdpPrintBarcode(models.TransientModel):
         except error_perm:
             raise UserError(f"Failed to find directory on ftp server '{dir_name}'")
 
-    def upload_files(self, ftp, files):
+    def upload_files(self, ftp, files , type_of_barcode):
         # ---------- UPLOAD ----------
-        for filecontent, ftp_filename in files:
+        for file_data in files:
+            if type_of_barcode =='product_shipping_label':
+                filecontent, ftp_filename, label_qty = file_data[0],file_data[1] ,file_data[2]
+            else:
+                filecontent, ftp_filename = file_data
+
             try:
                 if isinstance(filecontent, str):
                     data = filecontent.encode('utf-8')
@@ -53,7 +58,12 @@ class EdpPrintBarcode(models.TransientModel):
                     data = filecontent
 
                 bio = io.BytesIO(data)
-                ftp.storbinary(f"STOR {ftp_filename}", bio)
+                if type_of_barcode == 'product_shipping_label':
+                    for file_no in range(label_qty):
+                        ftp_filename = f"{ftp_filename}_{file_no}.txt"
+                        ftp.storbinary(f"STOR {ftp_filename}", bio)
+                else:
+                    ftp.storbinary(f"STOR {ftp_filename}", bio)
 
             except Exception as e:
                 # provide the file content as string with file name in the error message for better debugging
