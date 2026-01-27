@@ -209,7 +209,7 @@ class HrAttendance(models.Model):
             
             allowed_ip = self.env['ir.config_parameter'].sudo().get_param('allowed_ip_address', '72.38.233.58')
 
-            if public_ip != allowed_ip and not self.env.user.has_groups('base.group_erp_manager,base_user_role.group_hr'):
+            if public_ip not in allowed_ip and not self.env.user.has_groups('base.group_erp_manager,base_user_role.group_hr'):
                 raise exceptions.ValidationError("You can only check-in/out from the Kringer office"+public_ip)
 
 
@@ -247,7 +247,7 @@ class HrAttendance(models.Model):
         
             allowed_ip = self.env['ir.config_parameter'].sudo().get_param('allowed_ip_address', '72.38.233.58')
 
-            if public_ip != allowed_ip and not self.env.user.has_groups('base.group_erp_manager,base_user_role.group_hr'):
+            if public_ip not in allowed_ip and not self.env.user.has_groups('base.group_erp_manager,base_user_role.group_hr'):
               raise exceptions.ValidationError("You can only check-in/out from the Kringer office "+public_ip)
 
             if 'check_out' in vals:
