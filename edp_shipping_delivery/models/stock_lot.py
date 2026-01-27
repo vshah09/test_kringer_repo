@@ -1,7 +1,11 @@
 from odoo import api, fields, models, _ , api
 from odoo.exceptions import UserError
-from ftplib import FTP
+from ftplib import FTP, all_errors
 import socket
+import io
+import logging
+
+_logger = logging.getLogger(__name__)
 
 class StockLot(models.Model):
     _inherit = 'stock.lot'
@@ -108,19 +112,18 @@ class StockLot(models.Model):
         # print(rec)
         # print("barcode is done")
             # filecontent , ftp_filename = self.generate_ftp_file_data()
-            # local_filename = "temp_barcode.txt"
 
             #     #writing the content into file
-            # local_file_pointer = open(local_filename, 'w+') 
-            # local_file_pointer.write(filecontent)
-            # local_file_pointer.close()
             
         try:
             print("We will try to connect with ftp")
             # Trying to connect to the server
-            ftp = FTP(HOSTNAME, USERNAME, PASSWORD)
+            ftp = FTP()
+            ftp.connect(host=HOSTNAME, port=21, timeout=15)
+            ftp.login(user=USERNAME, passwd=PASSWORD)
             # force UTF-8 encoding
             ftp.encoding = "utf-8"
+            ftp.set_pasv(True)
 
             ftp.cwd('Odoo16_Kringer_Incoming')
             for rec in self:
@@ -135,23 +138,16 @@ class StockLot(models.Model):
                     filecontent , ftp_filename = file[0],file[1]  
                     print(ftp_filename)  
                     print(filecontent)
-                    local_filename = "temp_barcode.txt"
-
-                    #writing the content into file
-                    local_file_pointer = open(local_filename, 'w+') 
-                    local_file_pointer.write(filecontent)
-                    local_file_pointer.close()
-
-                    # Read file in binary mode
-                    
-                    with open(local_filename, "rb") as file:
-                        # Command for Uploading the file "STOR filename"
-                        cmd = "STOR "+str(ftp_filename)
-                        ftp.storbinary(cmd, file)
+                    # Upload directly from memory (avoid writing temp files on the Odoo server)
+                    cmd = "STOR "+str(ftp_filename)
+                    data = (filecontent or '').encode('utf-8')
+                    bio = io.BytesIO(data)
+                    ftp.storbinary(cmd, bio)
                     print(ftp.dir())
             ftp.quit()
-        except:
-            raise UserError(_("Barcode not printed\nException: Unable to store the file to ftp server"))
+        except Exception as e:
+            _logger.exception('FTP upload failed')
+            raise UserError(_("Barcode not printed\nFTP failure: %s") % (repr(e),))
             # print("Exception: Unable to store the file to ftp server")
             
     def generate_ftp_file_data(self,printer_code=1):

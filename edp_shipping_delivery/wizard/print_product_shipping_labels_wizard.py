@@ -1,8 +1,12 @@
 from odoo import api,fields,models,_ 
 import json
 from odoo.exceptions import UserError
-from ftplib import FTP
+from ftplib import FTP, all_errors
+import io
+import logging
 import os
+
+_logger = logging.getLogger(__name__)
 
 class PrintBarcodeWizard(models.TransientModel):
     _name= "print.product.shipping.label.wizard"
@@ -107,8 +111,11 @@ class PrintBarcodeWizard(models.TransientModel):
                 
 
         try:
-            ftp = FTP(HOSTNAME, USERNAME, PASSWORD)
+            ftp = FTP()
+            ftp.connect(host=HOSTNAME, port=21, timeout=15)
+            ftp.login(user=USERNAME, passwd=PASSWORD)
             ftp.encoding = "utf-8"
+            ftp.set_pasv(True)
             ftp.cwd('Incoming')
             files = self.generate_ftp_file_data()
             if files==[]:
@@ -120,19 +127,15 @@ class PrintBarcodeWizard(models.TransientModel):
 
                 for file_no in range(label_qty):
                     # local_filename = 'C:\\Users\\jinal.godhani\\source\\repos\\kringer_industrial\\edp_shipping_delivery\\views\\barcode.txt'
-                    local_filename = "temp_barcode.txt"
-
-                    local_file_pointer = open(local_filename, 'w+') 
-                    local_file_pointer.write(filecontent)
-                    local_file_pointer.close()
-
+                    # Upload directly from memory (avoid writing temp files on the Odoo server)
                     cmd = "STOR "+str(ftp_filename+'_'+str(file_no)+'.txt')
-
-                    with open(local_filename, "rb") as file:
-                        ftp.storbinary(cmd, file) 
+                    data = (filecontent or '').encode('utf-8')
+                    bio = io.BytesIO(data)
+                    ftp.storbinary(cmd, bio)
             ftp.quit()
-        except:
-            raise UserError(_("Labels not printed\nException: Unable to store the file to ftp server"))
+        except Exception as e:
+            _logger.exception('FTP upload failed')
+            raise UserError(_('Labels not printed\nFTP failure: %s') % (repr(e),))
 
     def generate_ftp_file_data(self):
         files=[]
