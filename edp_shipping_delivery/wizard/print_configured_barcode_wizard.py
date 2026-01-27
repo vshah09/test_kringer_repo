@@ -52,7 +52,7 @@ class PrintConfiguredBarcodeWizard(models.TransientModel):
             files = self.generate_ftp_file_data()
             if files==[]:
                 return
-            edp_print_barcode_id = self.env['edp.print.barcode'].print_barcode(files)
+            edp_print_barcode_id = self.env['edp.print.barcode'].create()
             edp_print_barcode_id.print_barcode(files,directory='Incoming')
         
         except Exception as e:
