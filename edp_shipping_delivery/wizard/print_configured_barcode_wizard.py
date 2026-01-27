@@ -53,7 +53,7 @@ class PrintConfiguredBarcodeWizard(models.TransientModel):
             if files==[]:
                 return
             edp_print_barcode_id = self.env['edp.print.barcode'].create({})
-            edp_print_barcode_id.print_barcode(files ,type_of_barcode='configurable_print_barcode',directory='Incoming')
+            edp_print_barcode_id.print_barcode(files ,type_of_barcode='configurable_print_barcode',directory='Odoo16_Kringer_Incoming')
         
         except Exception as e:
             raise UserError(_("Barcode not printed as the required files could not be generated.\nException: %s") % str(e))
