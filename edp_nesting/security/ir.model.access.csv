@@ -3,4 +3,5 @@ access_material_nesting_calculator,Material Nesting Calculator,model_material_ne
 access_material_nesting_line,Cut Length Line,model_material_nesting_line,,1,1,1,1
 access_material_nesting_result,Nesting Results,model_material_nesting_result,,1,1,1,1
 access_material_nesting_bar_result,Nesting Results bar,model_material_nesting_bar_result,,1,1,1,1
-
+access_material_nesting_sequence_result,Nesting Sequence Results,model_material_nesting_sequence_result,,1,1,1,1
+access_material_nesting_sequence_line,Cut Length Sequence Line,model_material_nesting_sequence_line,,1,1,1,1
