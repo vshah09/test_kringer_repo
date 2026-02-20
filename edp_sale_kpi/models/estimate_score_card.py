@@ -178,7 +178,7 @@ class Qscorencard(models.Model):
                     return quote.due_date >= submit_date
                 return False
 
-            total_quotes_on_time = total_quotes.filtered(is_on_time)
+            total_quotes_on_time = total_due_quotes.filtered(is_on_time)
             total_quotes_with_job_order = total_quotes.filtered(lambda q: q.job_order_id)
             total_quotes_submitted = total_quotes.filtered(lambda q: q.state == 'sent')
 
