@@ -66,16 +66,13 @@
                      <attribute name="groups">base_user_role.group_esatimator,base_user_role.group_job_super_user,base.group_erp_manager</attribute>
                 </xpath>
 
-                
-               
                 <xpath expr="//form//sheet/group/group[1]" position="after">
-                <group name="rack_description">
-                    <field name="rack_code"/>
-                    <field name="rack_description" readonly="0" widget="text" />
-                </group>
-                    
-                    
+                    <group name="rack_description">
+                        <field name="rack_code" readonly="0"/>
+                        <field name="rack_description" readonly="0" widget="text" />
+                    </group>                                        
                 </xpath>
+
             </field>
         </record>
 

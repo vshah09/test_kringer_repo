@@ -81,8 +81,8 @@
                         <field name="hours_week_us" width="60px" sum="total" decoration-danger="sc_hours_week_us &gt;= 10"  decoration-success="sc_hours_week_us &lt;= 0" decoration-warning="sc_hours_week_us &gt; 0 and sc_hours_week_us &lt; 10"/>
 
                         <field name="quote_submited_ontime_count" width="60px" sum="Total"/>
-
-                        <field name="all_quote_submited_count" sum="Total"/>
+                        <field name="total_due_quotes_count" sum="Total"/>
+                        <field name="all_quote_submited_count" sum="Total"/>                        
 
                         <field name="quotes_submitted_on_time" sum="Total" decoration-danger="sc_quotes_submitted_on_time &gt;= 10"  decoration-success="sc_quotes_submitted_on_time &lt;= 0" decoration-warning="sc_quotes_submitted_on_time &gt; 0 and sc_quotes_submitted_on_time &lt; 10"/>
 

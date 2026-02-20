@@ -117,14 +117,23 @@ class Qscorencard(models.Model):
 
 
             domain = [('due_date', '!=', False),('user_id', '=', self.estimator_id.id)]
+            total_due_quotes_domain = [('due_date', '!=', False),('user_id', '=', self.estimator_id.id)]
         
             if week_start:
                 domain.append(('create_date', '>=', fields.Date.to_string(week_start)))
+                total_due_quotes_domain.append(('due_date', '>=', fields.Date.to_string(week_start)))
             if week_end:
                 domain.append(('create_date', '<=', fields.Date.to_string(week_end)))
-            
+                total_due_quotes_domain.append(('due_date', '<=', fields.Date.to_string(week_end)))
 
             total_quotes = self.env['sale.order'].search(domain)
+            print(domain)
+            print(total_quotes)
+
+            total_due_quotes = self.env['sale.order'].search(total_due_quotes_domain)
+            print(total_due_quotes_domain)
+            print(total_due_quotes)
+            
             # domain.append(('job_order_id', '=', False))
             total_quotes_without_job = self.env['sale.order'].search(domain)
             
@@ -148,14 +157,28 @@ class Qscorencard(models.Model):
 
 
 
-            def is_on_time(quote):
-                if quote.quote_sent_date and quote.due_date:
-                    submit_date = quote.quote_sent_date  # already a date
+            # def is_on_time(quote):
+            #     if quote.quote_sent_date and quote.due_date:
+            #         submit_date = quote.quote_sent_date  # already a date
 
+            #         return quote.due_date >= submit_date
+            #     return False
+
+            # total_quotes_on_time = total_quotes.filtered(is_on_time)
+
+            def is_on_time(quote):
+                if quote.quote_sent_date :
+                    submit_date = quote.quote_sent_date  # already a date
+                elif quote.job_order_id and quote.job_order_id.create_date:
+                    submit_date = quote.job_order_id.create_date.date()  # Convert to date
+                else:
+                    return False  # No submit date available, consider it not on time
+                    
+                if quote.due_date and submit_date:
                     return quote.due_date >= submit_date
                 return False
 
-            total_quotes_on_time = total_quotes.filtered(is_on_time)
+            total_quotes_on_time = total_due_quotes.filtered(is_on_time)
             total_quotes_with_job_order = total_quotes.filtered(lambda q: q.job_order_id)
             total_quotes_submitted = total_quotes.filtered(lambda q: q.state == 'sent')
 
@@ -165,8 +188,8 @@ class Qscorencard(models.Model):
             percentage_not_submmited_on_time = 0
             
             if quotes_submitted > 0:
-                percentage_quote_submmited_on_time = (len(total_quotes_on_time) / quotes_submitted) * 100
-                not_submit = quotes_submitted - len(total_quotes_on_time)
+                percentage_quote_submmited_on_time = (len(total_quotes_on_time) / len(total_due_quotes)) * 100
+                not_submit = len(total_due_quotes) - len(total_quotes_on_time)
                 percentage_not_submmited_on_time = (not_submit / quotes_submitted) * 100
             else:
                 percentage_quote_submmited_on_time = 0
@@ -225,6 +248,7 @@ class Qscorencard(models.Model):
                 'quotes_submitted_on_time': percentage_quote_submmited_on_time,
                 'quote_submited_ontime_count': len(total_quotes_on_time),
                 'all_quote_submited_count': quotes_submitted,
+                'total_due_quotes_count': len(total_due_quotes),
                 'year_average_hit_rate': year_average_hit_rate,
                 'new_customer_quotes_hours': new_cust_total_hours_quoted,
                 'new_customer_quotes_count':new_cust_total_count_quoted,
@@ -261,8 +285,8 @@ class EstimateScoreCardLine(models.Model):
     formatted_date = fields.Char(string="Formatted Date", compute="_compute_formatted_date")
     quote_submited_ontime_count = fields.Float(string="Quote On-Time(NO.)") 
     all_quote_submited_count = fields.Float(string="Total Quotes(NO.)") 
+    total_due_quotes_count = fields.Float(string="Total Due Quotes(NO.)")
 
-    
     hours_week = fields.Float(string="Total/Week(Hrs)")
     hours_week_cad = fields.Float(string="CAD(Hrs)")
     hours_week_us = fields.Float(string="US(Hrs)")

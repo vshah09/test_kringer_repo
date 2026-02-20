@@ -35,11 +35,10 @@ class MaterialNestingCalculator(models.Model):
     excel_file = fields.Binary(string="Download Excel File", readonly=True)
     excel_filename = fields.Char(string="Excel Filename", default="NestingResults.xlsx")
 
-
     result_dhara = fields.Text()
     result_string = fields.Char(string="Result String")
 
-
+    total_scrap_tolerance = fields.Float(string="Total Scrap Tolerance", default=0.0,digits=(10, 2),copy=True)
 
     @api.depends('result_ids.bar_number', 'result_ids.total_scrap')
     def _compute_totals(self):
@@ -388,8 +387,226 @@ class MaterialNestingCalculator(models.Model):
             required_cuts = [(line.length + record.scrap_allowance, line.total_quantity, line.detail_name) for line in record.cut_length_ids]
             
             record.common_calculation_for_nesting(record,required_cuts,"Advanced Result")
+
+    ############### SEQ START #################################
+
+    # Add the relationship to the new sequence table
+    sequence_result_ids = fields.One2many(
+        'material.nesting.sequence.result', 
+        'plan_id', 
+        string="Setup Optimized Results"
+    )
+
+    def action_calculate_optimized_setup_nesting(self):
+        self.ensure_one()
+        self.env['material.nesting.sequence.result'].search([('plan_id', '=', self.id)]).unlink()
+
+        stock_len = self.stock_length
+        scrap_adj = self.scrap_allowance
+
+        # 1. Map requirements
+        rem_cuts = []
+        for line in self.cut_length_ids:
+            rem_cuts.append({
+                'length': line.length + scrap_adj,
+                'qty': line.total_quantity,
+                'name': line.detail_name
+            })
+
+        setup_count = 0
+        while any(c['qty'] > 0 for c in rem_cuts):
+            active_reqs = [c for c in rem_cuts if c['qty'] > 0]
+            if not active_reqs:
+                break
+
+            # 2. GENERATE CANDIDATE PATTERNS (MEMORY SAFE)
+            # Instead of ALL, we find high-repetition candidates
+            best_pattern = None
+            max_repeats = -1
             
+            # Sort lengths by abundance to prioritize them
+            sorted_unique_reqs = sorted(active_reqs, key=lambda x: x['qty'], reverse=True)
             
+            # Strategy: For each unique length, try building a 'Master Pattern' 
+            # where that length is the priority, then fill the rest.
+            for root_req in sorted_unique_reqs:
+                current_pattern = []
+                temp_stock = stock_len
+                
+                # How many of this 'root' item can we fit?
+                # We try to fit as many as we have available or what fits in the bar
+                num_root = min(int(temp_stock // root_req['length']), int(root_req['qty']))
+                if num_root > 0:
+                    current_pattern.extend([root_req['length']] * num_root)
+                    temp_stock -= (root_req['length'] * num_root)
+                
+                # Fill the remaining space with other abundant items
+                for other_req in sorted_unique_reqs:
+                    if temp_stock <= 0: break
+                    if other_req['length'] == root_req['length']: continue # Already handled
+                    
+                    num_other = min(int(temp_stock // other_req['length']), int(other_req['qty']))
+                    if num_other > 0:
+                        current_pattern.extend([other_req['length']] * num_other)
+                        temp_stock -= (other_req['length'] * num_other)
+                
+                # Evaluate this candidate
+                if current_pattern:
+                    p_counts = Counter(current_pattern)
+                    possible_repeats = 999999
+                    for p_len, p_qty in p_counts.items():
+                        total_avail = sum(c['qty'] for c in active_reqs if c['length'] == p_len)
+                        possible_repeats = min(possible_repeats, total_avail // p_qty)
+                    
+                    if possible_repeats > max_repeats:
+                        max_repeats = possible_repeats
+                        best_pattern = current_pattern
+                    elif possible_repeats == max_repeats and best_pattern:
+                        if sum(current_pattern) > sum(best_pattern):
+                            best_pattern = current_pattern
+
+            # 3. CREATE RESULT RECORDS
+            if not best_pattern: break
+            
+            setup_count += 1
+            pattern_map = Counter(best_pattern)
+            setup_rec = self.env['material.nesting.sequence.result'].create({
+                'plan_id': self.id,
+                'sequence_number': setup_count,
+                'pattern_repeat_qty': max_repeats,
+                'total_scrap_per_bar': stock_len - sum(best_pattern),
+                'cut_list_display': self._format_pattern_display(pattern_map, rem_cuts, scrap_adj)
+            })
+
+            # 4. DEDUCT AND LOG LINES
+            self._process_deductions_and_lines(setup_rec, pattern_map, max_repeats, rem_cuts, scrap_adj)
+
+        self.result_string = "Setup Optimized Result (Memory Safe)"
+
+    # def action_calculate_optimized_setup_nesting(self):
+    #     """
+    #     Global Setup Optimizer: Finds the pattern that can be repeated the 
+    #     most times across the entire requirement set.
+    #     """
+    #     self.ensure_one()
+    #     # Cleanup previous results
+    #     self.env['material.nesting.sequence.result'].search([('plan_id', '=', self.id)]).unlink()
+
+    #     stock_len = self.stock_length
+    #     scrap_adj = self.scrap_allowance
+
+    #     # 1. Map requirements
+    #     rem_cuts = []
+    #     for line in self.cut_length_ids:
+    #         rem_cuts.append({
+    #             'length': line.length + scrap_adj,
+    #             'qty': line.total_quantity,
+    #             'name': line.detail_name
+    #         })
+
+    #     setup_count = 0
+    #     while any(c['qty'] > 0 for c in rem_cuts):
+    #         active_reqs = [c for c in rem_cuts if c['qty'] > 0]
+    #         if not active_reqs:
+    #             break
+
+    #         # 2. GENERATE ALL POSSIBLE VALID PATTERNS
+    #         all_possible_patterns = self._get_all_valid_patterns(active_reqs, stock_len)
+
+    #         # 3. SELECT PATTERN WITH HIGHEST GLOBAL REPETITION
+    #         best_pattern = None
+    #         max_repeats = -1
+            
+    #         for pattern in all_possible_patterns:
+    #             p_counts = Counter(pattern)
+    #             # Calculate repeat potential for this pattern
+    #             possible_repeats = 999999
+    #             for p_len, p_qty in p_counts.items():
+    #                 total_avail = sum(c['qty'] for c in active_reqs if c['length'] == p_len)
+    #                 possible_repeats = min(possible_repeats, total_avail // p_qty)
+                
+    #             # Selection Criteria: 
+    #             # Primary: Max repetitions
+    #             # Secondary: Minimal scrap (sum of lengths)
+    #             if possible_repeats > max_repeats:
+    #                 max_repeats = possible_repeats
+    #                 best_pattern = pattern
+    #             elif possible_repeats == max_repeats and best_pattern:
+    #                 if sum(pattern) > sum(best_pattern):
+    #                     best_pattern = pattern
+
+    #         if not best_pattern or max_repeats <= 0:
+    #             # If no pattern can repeat (remainders), pick the first valid one
+    #             best_pattern = all_possible_patterns[0]
+    #             max_repeats = 1
+
+    #         # 4. CREATE RESULT RECORDS
+    #         setup_count += 1
+    #         pattern_map = Counter(best_pattern)
+            
+    #         setup_rec = self.env['material.nesting.sequence.result'].create({
+    #             'plan_id': self.id,
+    #             'sequence_number': setup_count,
+    #             'pattern_repeat_qty': max_repeats,
+    #             'total_scrap_per_bar': stock_len - sum(best_pattern),
+    #             'cut_list_display': self._format_pattern_display(pattern_map, rem_cuts, scrap_adj)
+    #         })
+
+    #         # 5. DEDUCT AND LOG LINES
+    #         self._process_deductions_and_lines(setup_rec, pattern_map, max_repeats, rem_cuts, scrap_adj)
+
+    #     self.result_string = "Global Setup Optimization Complete"
+
+    def _get_all_valid_patterns(self, active_reqs, stock_len):
+        """ Recursive search for all unique combinations fitting stock_len. """
+        unique_lengths = sorted(list(set([r['length'] for r in active_reqs])), reverse=True)
+        results = []
+
+        def find_combos(remaining_len, current_combo, start_index):
+            if current_combo:
+                results.append(tuple(sorted(current_combo)))
+            
+            for i in range(start_index, len(unique_lengths)):
+                l = unique_lengths[i]
+                if l <= remaining_len:
+                    current_combo.append(l)
+                    find_combos(remaining_len - l, current_combo, i)
+                    current_combo.pop()
+
+        find_combos(stock_len, [], 0)
+        return list(set(results))
+
+    def _format_pattern_display(self, pattern_map, rem_cuts, scrap_adj):
+        """ Fixes the 'missing attribute' error by providing HTML formatting. """
+        display_parts = []
+        for p_len, p_qty in pattern_map.items():
+            # Get names associated with this specific length
+            names = "/".join(list(set([c['name'] for c in rem_cuts if c['length'] == p_len])))
+            display_parts.append(f"<b>{names}</b>: {p_len - scrap_adj}\" (x{p_qty})")
+        return Markup("<br/>".join(display_parts))
+
+    def _process_deductions_and_lines(self, setup_rec, pattern_map, repeat_count, rem_cuts, scrap_adj):
+        """ Handles database persistence and requirement deduction. """
+        for p_len, p_qty in pattern_map.items():
+            total_to_deduct = p_qty * repeat_count
+            
+            self.env['material.nesting.sequence.line'].create({
+                'sequence_result_id': setup_rec.id,
+                'cut_length': p_len - scrap_adj,
+                'qty_per_bar': p_qty,
+                'cut_name': "/".join(list(set([c['name'] for c in rem_cuts if c['length'] == p_len])))
+            })
+
+            # Deduct from logic memory
+            for c in rem_cuts:
+                if c['length'] == p_len and total_to_deduct > 0:
+                    take = min(c['qty'], total_to_deduct)
+                    c['qty'] -= take
+                    total_to_deduct -= take
+
+    ############### SEQ END #################################
+
+
     # Same length' Group Calculation 
     def action_calculate_grouped_nesting(self):
         for record in self:
@@ -833,4 +1050,28 @@ class MaterialNestingBarResult(models.Model):
     cut_length = fields.Float(string="Cut Length (inches)",digits=(10, 3))  # Length of the cut
     quantity = fields.Integer(string="Quantity")  # Quantity of cuts for this size
 
+class MaterialNestingSequenceResult(models.Model):
+    _name = 'material.nesting.sequence.result'
+    _description = 'Setup Optimized Nesting Results'
+    _order = 'sequence_number'
 
+    plan_id = fields.Many2one('material.nesting.calculator', ondelete='cascade')
+    sequence_number = fields.Integer(string="Setup #")
+    pattern_repeat_qty = fields.Integer(string="Number of Bars to Cut")
+    cut_list_display = fields.Html(string="Pattern Layout")
+    total_scrap_per_bar = fields.Float(string="Scrap/Bar", digits=(10, 3))
+    
+    sequence_line_ids = fields.One2many(
+        'material.nesting.sequence.line', 
+        'sequence_result_id', 
+        string="Detailed Cuts"
+    )
+
+class MaterialNestingSequenceLine(models.Model):
+    _name = 'material.nesting.sequence.line'
+    _description = 'Detailed Cuts in Sequence'
+
+    sequence_result_id = fields.Many2one('material.nesting.sequence.result', ondelete='cascade')
+    cut_name = fields.Char(string="Detail Name")
+    cut_length = fields.Float(string="Length", digits=(10, 3))
+    qty_per_bar = fields.Integer(string="Qty per Bar")

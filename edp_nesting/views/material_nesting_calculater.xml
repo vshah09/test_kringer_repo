@@ -75,9 +75,15 @@
                                 <button name="action_calculate_nesting" type="object" string="Calculate (ADVANCED)" class="btn-primary btn-block"/>
                              </group> 
 
-                            <group>
+                            <!-- <group>
                                 <button name="action_calculate_grouped_nesting" type="object" string="Calculate (Length Nesting)" class="btn-primary btn-block"/>
-                            </group>                          
+                            </group>          -->
+                            <!-- <group>
+                                <field name="total_scrap_tolerance" string="Total Scrap Tolerance" class="oe_inline"/>
+                            </group> -->
+                            <!-- <group>
+                                <button name="action_calculate_optimized_setup_nesting" type="object" string="Calculate (Optimized Sequence)" class="btn-primary btn-block"/>
+                            </group>                           -->
                              <group>
                                 <button name="generate_sectioned_excel" type="object" string="Export to Excel" class="btn-primary btn-block" invisible="not result_ids or not result_ids"/>
                                  </group>
@@ -184,6 +190,16 @@
                                     </list>
                                 </field>
                             </page>
+                            <!-- <page string="Setup Optimized Sequences">
+                                <field name="sequence_result_ids" readonly="1">
+                                    <list>
+                                        <field name="sequence_number" />
+                                        <field name="pattern_repeat_qty" />
+                                        <field name="cut_list_display" />
+                                        <field name="total_scrap_per_bar" />
+                                    </list>
+                                </field>
+                            </page> -->
                             <!-- Section to display output -->
                             <!-- <page string="Result2">
                                 <field name="result_dhara"/>
@@ -191,8 +207,7 @@
                         </notebook>
                     </group>
                 </sheet>
-                <footer>
-                   
+                <footer>                   
                     <button string="Cancel" class="btn-secondary" special="cancel"/>
                 </footer>
             </form>
