@@ -269,11 +269,11 @@ class EdpTimesheetAttendance(models.Model):
 
             # Assuming self.date represents the record's relevant date (like attendance/timesheet date)
             if self.record_date >= start_of_week:  
-                if (self.timesheet_hours + self.workorder_hours) < self.attendance_hours:            
+                one_min_allowance = 1/60 #1 min attendance allowance
+                if (self.timesheet_hours + self.workorder_hours + one_min_allowance) < self.attendance_hours:            
                     if display_message:
                         raise ValidationError(_('Please report timesheet to submit.workorder Hours should be equal or more than Attendance hours.'))
                     return False
-                
         return True
     
     @api.depends('hr_attendance_ids')
