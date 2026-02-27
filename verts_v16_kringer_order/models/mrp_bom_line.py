@@ -213,8 +213,8 @@ class MrpBomLine(models.Model):
                 rec.total_cost = (rec.price * (1 + float(rec.hedge) / 100)) * rec.total_pieces
             else:
                 rec.total_cost = 0
-            total_cost_with_freight = rec.total_cost + (rec.freight_rate * rec.no_truck_loads)+(rec.pallet_rate * rec.pallet_count)
-            rec.total_cost = total_cost_with_freight
+            # total_cost_with_freight = rec.total_cost + (rec.freight_rate * rec.no_truck_loads)+(rec.pallet_rate * rec.pallet_count)
+            # rec.total_cost = total_cost_with_freight
 
     @api.depends('total_cost', 'exchange_buy_rate')
     def compute_total_cost_cad(self):

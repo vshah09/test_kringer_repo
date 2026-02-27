@@ -155,6 +155,8 @@ class PrepLabourCalculation(models.TransientModel):
             }
             material_cost = mrp_bom_line.total_cost_cad / mrp_bom_id.product_qty
             material_cost_lines.append((0,0,material_cost_vals))
+            
+            bom_line_freight_cost = (mrp_bom_line.freight_rate * mrp_bom_line.no_truck_loads) + (mrp_bom_line.pallet_rate * mrp_bom_line.pallet_count)
 
             # Material Markup Cost calculation
             material_markup_cost = material_cost * res['material_markup'] / 100
@@ -193,6 +195,7 @@ class PrepLabourCalculation(models.TransientModel):
             res['mateiral_markup_cost_total'] += material_markup_cost
             res['labour_markup_cost_total'] += labour_markup_cost
             res['commission_cost_total'] += commission_cost
+            res['freight_cost'] += bom_line_freight_cost
 
         prep_vals_total = Counter()
         for operation in prep_lines_dict:

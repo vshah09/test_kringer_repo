@@ -493,13 +493,14 @@ class MrpBomLine(models.Model):
                 
                 # rec.total_cost = (rec.price*rec.bom_length*math.ceil(rec.bom_width/6)*6*(rec.component_thickness if rec.component_thickness!=0 else 1)*(1 + float(rec.hedge) / 100))
 
-                total_cost_with_freight = rec.total_cost + (rec.freight_rate * rec.no_truck_loads) + (rec.pallet_rate * rec.pallet_count)
-                    # total_cost_with_freight = rec.total_cost
-                rec.total_cost = total_cost_with_freight
+                # total_cost_with_freight = rec.total_cost + (rec.freight_rate * rec.no_truck_loads) + (rec.pallet_rate * rec.pallet_count)
+                #     # total_cost_with_freight = rec.total_cost
+                # rec.total_cost = total_cost_with_freight
             if rec.liquid_selection in ['URETHANE','ELASTOMER'] and rec.formula_type_id_code =='8':
                 rec.total_cost = ((rec.price * (1 + float(rec.hedge) / 100))) * rec.bom_id.product_qty
-                total_cost_with_freight = rec.total_cost + (rec.freight_rate * rec.no_truck_loads) + (rec.pallet_rate * rec.pallet_count)
-                rec.total_cost = total_cost_with_freight
+                
+                # total_cost_with_freight = rec.total_cost + (rec.freight_rate * rec.no_truck_loads) + (rec.pallet_rate * rec.pallet_count)
+                # rec.total_cost = total_cost_with_freight
             rec.total_cost += rec.die_cut_cost
         return res
     
