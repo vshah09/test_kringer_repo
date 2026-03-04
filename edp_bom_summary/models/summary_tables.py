@@ -645,8 +645,9 @@ class SummaryDetailTable(models.Model):
         bom_total_cost_cad=0
 
         for line in bom.bom_line_ids:
-            bom_total_cost_cad+=line.total_cost_cad
-
+            # Adding bom_line_freight_cost            
+            bom_line_freight_cost = ((line.freight_rate * line.no_truck_loads) + (line.pallet_rate * line.pallet_count)) * line.exchange_buy_rate
+            bom_total_cost_cad += (line.total_cost_cad - bom_line_freight_cost)
 
         if usd_sale_rate and mxn_sale_rate  > 0 :
             material_cost.write({'cad_cost': bom_total_cost_cad / bom.product_qty,
@@ -779,6 +780,10 @@ class SummaryDetailTable(models.Model):
 
 
         cad_cost = (actual_freight.rate * total_truck_loads.rate) / product_qty
+        bom_line_freight_cost = 0
+        for line in bom.bom_line_ids:
+            bom_line_freight_cost += ((line.freight_rate * line.no_truck_loads) + (line.pallet_rate * line.pallet_count)) * line.exchange_buy_rate
+        cad_cost += (bom_line_freight_cost / product_qty)
         usd_cost = cad_cost / usd_currency_sale_rate
         mxn_cost = cad_cost / mxn_currency_sale_rate
 

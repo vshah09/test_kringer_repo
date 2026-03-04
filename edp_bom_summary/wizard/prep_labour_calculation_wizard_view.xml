@@ -63,6 +63,7 @@
                                         <field name="name" string="Detail No"/>
                                         <field name="total_cost" string="Total Cost"/>
                                         <field name="exchange_buy_rate" string="Exchange Buy Rate"/>
+                                        <!-- <field name="freight_cost_allocation" string="Freight Cost" sum="Total"/> -->
                                         <field name="total_cost_cad" string="Total Cost Cad/Detail" sum="Total"/>
                                         <field name="cad_cost" string="Cost/Product" sum="Total"/>
                                     </list>
