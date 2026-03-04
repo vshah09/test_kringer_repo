@@ -95,6 +95,7 @@ class PurchaseScorecard(models.Model):
                 job_had_purchasing_this_week = False
                 total_days_in_purchasing = 0
 
+                unique_purchasing_business_dates = set()
                 for release in job.release_order_ids:
                     # --- Get enter message (Purchasing)
                     enter_msg = Tracking.search([
@@ -137,10 +138,14 @@ class PurchaseScorecard(models.Model):
                                 day = start_date + timedelta(days=i)
                                 if day.weekday() < 5:  # Monday=0, Sunday=6
                                     count += 1
+                                    current_day = (start_date + timedelta(days=i)).date()
+                                    unique_purchasing_business_dates.add(current_day)
                             return count
-                     
-                        delta_days = business_days(purchase_start, purchase_end)
-                        total_days_in_purchasing += max(delta_days, 0)  # Avoid negatives
+                        
+                        business_days(purchase_start, purchase_end)
+                        # total_days_in_purchasing += max(delta_days, 0)  # Avoid negatives
+                
+                total_days_in_purchasing += len(unique_purchasing_business_dates)
 
                 if job_had_purchasing_this_week:
                     jobs_with_purchasing.add(job.id)
