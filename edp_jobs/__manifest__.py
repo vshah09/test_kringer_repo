@@ -26,8 +26,8 @@
     ],    
     'assets': {
         'web.assets_backend': [
-                'edp_jobs/static/src/js/background_color.js',
-                'edp_jobs/static/src/css/background_css.js',
+                # 'edp_jobs/static/src/js/background_color.js',
+                # 'edp_jobs/static/src/css/background_css.js',
         ],
     },
     'license': 'LGPL-3',

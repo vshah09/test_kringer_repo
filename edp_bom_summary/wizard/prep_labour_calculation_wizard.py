@@ -145,13 +145,17 @@ class PrepLabourCalculation(models.TransientModel):
                 } 
             assembly_lines.append((0,0,assembly_vals))
 
+            bom_line_freight_cost = (mrp_bom_line.freight_rate * mrp_bom_line.no_truck_loads) + (mrp_bom_line.pallet_rate * mrp_bom_line.pallet_count)
+
             # Material cost values
             material_cost_vals={
                 'name': mrp_bom_line.detail_no,
                 'total_cost' : mrp_bom_line.total_cost,
                 'exchange_buy_rate' : mrp_bom_line.exchange_buy_rate,
                 'total_cost_cad' : mrp_bom_line.total_cost_cad,
-                'cad_cost': mrp_bom_line.total_cost_cad / mrp_bom_id.product_qty
+                'cad_cost': mrp_bom_line.total_cost_cad / mrp_bom_id.product_qty,
+                # 'cad_cost': mrp_bom_line.cost_cad_piece #Without Freight Cost Allocation
+                'freight_cost_allocation': bom_line_freight_cost
             }
             material_cost = mrp_bom_line.total_cost_cad / mrp_bom_id.product_qty
             material_cost_lines.append((0,0,material_cost_vals))
@@ -193,6 +197,7 @@ class PrepLabourCalculation(models.TransientModel):
             res['mateiral_markup_cost_total'] += material_markup_cost
             res['labour_markup_cost_total'] += labour_markup_cost
             res['commission_cost_total'] += commission_cost
+            res['freight_cost'] += bom_line_freight_cost
 
         prep_vals_total = Counter()
         for operation in prep_lines_dict:
@@ -382,6 +387,7 @@ class MateiralCostLines(models.TransientModel):
     exchange_buy_rate = fields.Float(string='Exchnage Buy Rate')
     total_cost_cad = fields.Float(string='total Cost(CAD)')
     cad_cost = fields.Float(string='Cad Cost')
+    freight_cost_allocation = fields.Float(string='Freight Cost Allocation')
 
 class MateiralMarkupCostLines(models.TransientModel):
     _name='material.markup.cost.calculation.lines.wizard'
