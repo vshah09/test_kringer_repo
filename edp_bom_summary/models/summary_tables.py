@@ -664,11 +664,19 @@ class SummaryDetailTable(models.Model):
         mxn_currency_id = bom.currency_configuration_ids.filtered(lambda ccid: ccid.currency_id.name == 'MXN')
         usd_sale_rate = usd_currency_id.sale_rate if usd_currency_id.sale_rate > 0 else 1
         mxn_sale_rate = mxn_currency_id.sale_rate if mxn_currency_id.sale_rate > 0 else 1
+
+        freight_cost = self.filtered(lambda sdtid: sdtid.summary_detail_type == 'freight_cost')
+        bom_line_freight_cost = 0
+        for line in bom.bom_line_ids:
+            bom_line_freight_cost += ((line.freight_rate * line.no_truck_loads) + (line.pallet_rate * line.pallet_count)) * line.exchange_buy_rate
+
+        material_cost_with_freight = material_cost.cad_cost + (bom_line_freight_cost / bom.product_qty)
+
         if usd_sale_rate and mxn_sale_rate  > 0 :
-            material_markup_cost.write({'cad_cost': (material_cost.cad_cost * material_markup.rate) / 100,
-                                    'us_cost': ((material_cost.cad_cost * material_markup.rate) / 100) / usd_sale_rate,
-                                    'mxn_cost': ((material_cost.cad_cost * material_markup.rate) / 100) / mxn_sale_rate,})
-            
+            material_markup_cost.write({'cad_cost': (material_cost_with_freight * material_markup.rate) / 100,
+                                    'us_cost': ((material_cost_with_freight * material_markup.rate) / 100) / usd_sale_rate,
+                                    'mxn_cost': ((material_cost_with_freight * material_markup.rate) / 100) / mxn_sale_rate,})
+
     def compute_labour_markup_cost(self, bom):
         """ To Compute labour Markup line value in Summary Detail Table """
         labour_markup_cost = self.filtered(lambda sdtid: sdtid.summary_detail_type == 'labour_markup_cost')
