@@ -45,4 +45,14 @@ class AddImportDetails(models.Model):
             }
         }
     
+    def _get_product_purchase_description(self, product_lang):        
+        self.ensure_one()
+        if product_lang.product_description:
+            name = product_lang.product_description
+        else:
+            name = product_lang.display_name
+            if product_lang.description_purchase:
+                name += '\n' + product_lang.description_purchase
+        return name
+    
     

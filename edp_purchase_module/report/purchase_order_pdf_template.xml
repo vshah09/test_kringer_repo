@@ -112,7 +112,7 @@
                 <thead style="display: table-row-group">
                     <tr style='background-color:#999999; color: black;'>
                         <th name="th_quantity" style="padding: 4px;"><strong>QTY</strong></th>
-                        <th name="th_product" style="padding: 4px;"><strong>PRODUCT</strong></th>
+                        <!-- <th name="th_product" style="padding: 4px;"><strong>PRODUCT</strong></th> -->
                         <th name="th_description" style="padding: 4px;"><strong>DESCRIPTION</strong></th>
                         <th name="th_detail_no" style="padding: 4px;" class=""><strong>DETAIL NO'S</strong></th>
                         <th name="th_length" style="padding: 4px;" class="text-end"><strong>LENGTH(in.)</strong></th>
@@ -148,9 +148,9 @@
                                     <span t-esc="int(line.product_qty)"/>
                                 </td> -->
                              
-                                <td id="product" style="padding: 4px;" >
+                                <!-- <td id="product" style="padding: 4px;" >
                                     <span t-field="line.product_id.name"/>
-                                </td>
+                                </td> -->
                                 <td id="description" style="padding: 4px;" >
                                     <span t-field="line.name"/>
                                 </td>
