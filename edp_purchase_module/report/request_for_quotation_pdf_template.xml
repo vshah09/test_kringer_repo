@@ -35,7 +35,7 @@
                 <thead style="display: table-row-group">
                     <tr style='background-color:#999999; color: black;'>
                         <th name="th_quantity" ><strong>Qty</strong></th>
-                        <th name="th_product"><strong>Product</strong></th>
+                        <!-- <th name="th_product"><strong>Product</strong></th> -->
                         <th name="th_description"><strong>Description</strong></th>
                         <th name="th_length" ><strong>Length(in.)</strong></th>
                         <th name="th_width" ><strong>Width(in.)</strong></th>
@@ -55,9 +55,9 @@
                                 <td >
                                     <span t-esc="int(line.product_qty)"/>
                                 </td>
-                                <td id="product" >
+                                <!-- <td id="product" >
                                     <span t-field="line.product_id.name"/>
-                                </td>
+                                </td> -->
                                 <td id="description" >
                                     <span t-field="line.name"/>
                                 </td>
