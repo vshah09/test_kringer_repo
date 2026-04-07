@@ -9,6 +9,7 @@
                     <group>
                         <field name="name" readonly="1"/>
                         <field name="code" readonly="1"/>
+                        <field name="active" readonly="1"/>
                     </group>
                     <!-- <div class="oe_chatter">
                 <field name="message_follower_ids" groups="base.group_user"/>
@@ -25,6 +26,7 @@
             <list string="Formula Type">
                 <field name="name" readonly="1"/>
                 <field name="code" readonly="1"/>
+                <field name="active" readonly="1"/>
             </list>
         </field>
     </record>

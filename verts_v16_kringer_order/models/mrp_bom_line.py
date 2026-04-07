@@ -950,7 +950,7 @@ class FormulaType(models.Model):
 
     name = fields.Char('Name',tracking=True)
     code = fields.Char('Code',tracking=True)
-
+    active = fields.Boolean('Active', default=True)
 
 class ProductSupplierinfo(models.Model):
     _inherit = "product.supplierinfo"
