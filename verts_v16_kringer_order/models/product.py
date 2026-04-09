@@ -62,13 +62,14 @@ class ProductTemplate(models.Model):
             self.name = str(
                 self.material_prefix if self.material_prefix else '') + ":" + dimention_name + "-" + " " + str(
                 self.product_description if self.product_description else '')
-
+            
 
 class ProductProduct(models.Model):
     _inherit = 'product.product'
 
     product_sequence = fields.Char()
-    formula_type_id = fields.Many2one('formula.type', 'Formula Type',tracking=True)
+    # formula_type_id = fields.Many2one('formula.type', 'Formula Type',tracking=True)
+    formula_type_id = fields.Many2one(related='product_tmpl_id.formula_type_id',string='Formula Type',tracking=True, store=True)
 
     @api.model_create_multi
     def create(self, vals_list):

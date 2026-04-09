@@ -871,10 +871,11 @@ class MrpBomLine(models.Model):
                         'price': float(supplier.price) if supplier.price else 0.0,
                         'date_of_price': supplier.date_start if supplier.date_start else ''
                     })
-        product_id.product_tmpl_id.update({
-                    'formula_type_id': product_id.formula_type_id.id,         
-                })
-        self.update({'material_weight': product_id.weight, 'formula_type_id': product_id.formula_type_id.id})
+        # product_id.product_tmpl_id.update({
+        #             'formula_type_id': product_id.formula_type_id.id,         
+        #         })
+        formula_type_id = product_id.product_tmpl_id.formula_type_id.id if product_id.product_tmpl_id.formula_type_id else False
+        self.update({'material_weight': product_id.weight, 'formula_type_id': formula_type_id})
 
     @api.onchange('product_id')
     def onchange_product_id(self):
@@ -950,7 +951,7 @@ class FormulaType(models.Model):
 
     name = fields.Char('Name',tracking=True)
     code = fields.Char('Code',tracking=True)
-
+    active = fields.Boolean('Active', default=True, tracking=True)
 
 class ProductSupplierinfo(models.Model):
     _inherit = "product.supplierinfo"
