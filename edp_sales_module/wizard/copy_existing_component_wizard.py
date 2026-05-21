@@ -318,10 +318,18 @@ class CopyExistingComponentsInherited(models.Model):
         }
 
     def action_add_exiting_components(self):
+
+        lines_to_create = []
+
         for copy_line_id in self.copy_line_ids:
-            prep_operation_line_ids = []            
-            for line in copy_line_id.original_bom_line_id.bom_prep_operation_line_ids:
-                prep_operation_line_ids.append([0, 0, {
+            if not copy_line_id.select_component:
+                continue
+
+            original = copy_line_id.original_bom_line_id
+            has_component = bool(copy_line_id.from_component_id)
+
+            prep_operation_line_ids = [
+                (0, 0, {
                     'name': line.name,
                     'mrp_workcenter_id': line.mrp_workcenter_id.id,
                     'hit_time': line.hit_time,
@@ -330,47 +338,52 @@ class CopyExistingComponentsInherited(models.Model):
                     'setup_time': line.setup_time,
                     'short_name': line.short_name,
                     'prep_sequence': line.prep_sequence,
-                    'run_time': line.run_time
-                }])
-            if copy_line_id.select_component:
-                self.env['mrp.bom.line'].create({
-                    'bom_id': self.parent_bom_id.id,
-                    'product_qty': copy_line_id.product_qty,
-                    'product_id': copy_line_id.product_id.id,
-                    'product_uom_id': copy_line_id.product_uom_id.id,
-                    'material_type': copy_line_id.material_type,
-                    'detail_no': copy_line_id.detail_no,
-                    'from_component_id': copy_line_id.from_component_id.id if copy_line_id.from_component_id else '',
-                    'unit_quantity': copy_line_id.unit_quantity if copy_line_id.unit_quantity else '',
-                    'stock_length': copy_line_id.stock_length if copy_line_id.from_component_id else '',
-                    'stock_width': copy_line_id.stock_width if copy_line_id.from_component_id else '',
-                    'stock_length_mm': copy_line_id.stock_length_mm if copy_line_id.from_component_id else '',
-                    'stock_width_mm': copy_line_id.stock_width_mm if copy_line_id.from_component_id else '',
-                    'bom_length': copy_line_id.bom_length,
-                    'bom_length_mm': copy_line_id.bom_length_mm,
-                    'bom_width': copy_line_id.bom_width,
-                    'bom_width_mm': copy_line_id.bom_width_mm,
-                    'component_thickness':copy_line_id.component_thickness,
-                    'from_qty': copy_line_id.from_qty if copy_line_id.from_component_id else '',
-                    'bom_prep_operation_line_ids': prep_operation_line_ids,
-                    'lead_time': copy_line_id.lead_time,
-                    'material_weight': copy_line_id.material_weight,
-                    'material_notes': copy_line_id.material_notes,
-                    'formula_type_id': copy_line_id.formula_type_id.id,
-                    'partner_id': copy_line_id.partner_id.id,
-                    'currency_id': copy_line_id.currency_id.id,
-                    'date_of_price': copy_line_id.date_of_price,
-                    'exchange_buy_rate': copy_line_id.exchange_buy_rate,
-                    'price': copy_line_id.price,
-                    'hedge': copy_line_id.hedge,
-                    'freight_rate': copy_line_id.freight_rate,
-                    'no_truck_loads': copy_line_id.no_truck_loads,
-                    'component_image': copy_line_id.component_image,
-                    'pallet_rate':copy_line_id.pallet_rate,
-                    'pallet_count':copy_line_id.pallet_count,
-                    'die_cut_cost': copy_line_id.original_bom_line_id.die_cut_cost,
-                    # 'liquid_selection': copy_line_id.liquid_selection,
+                    'run_time': line.run_time,
                 })
+                for line in original.bom_prep_operation_line_ids
+            ]
+
+            lines_to_create.append({
+                'bom_id': self.parent_bom_id.id,
+                'product_qty': copy_line_id.product_qty,
+                'product_id': copy_line_id.product_id.id,
+                'product_uom_id': copy_line_id.product_uom_id.id,
+                'material_type': copy_line_id.material_type,
+                'detail_no': copy_line_id.detail_no,
+                'from_component_id': copy_line_id.from_component_id.id if has_component else '',
+                'unit_quantity': copy_line_id.unit_quantity or '',
+                'stock_length': copy_line_id.stock_length if has_component else '',
+                'stock_width': copy_line_id.stock_width if has_component else '',
+                'stock_length_mm': copy_line_id.stock_length_mm if has_component else '',
+                'stock_width_mm': copy_line_id.stock_width_mm if has_component else '',
+                'bom_length': copy_line_id.bom_length,
+                'bom_length_mm': copy_line_id.bom_length_mm,
+                'bom_width': copy_line_id.bom_width,
+                'bom_width_mm': copy_line_id.bom_width_mm,
+                'component_thickness': copy_line_id.component_thickness,
+                'from_qty': copy_line_id.from_qty if has_component else '',
+                'bom_prep_operation_line_ids': prep_operation_line_ids,
+                'lead_time': copy_line_id.lead_time,
+                'material_weight': copy_line_id.material_weight,
+                'material_notes': copy_line_id.material_notes,
+                'formula_type_id': copy_line_id.formula_type_id.id,
+                'partner_id': copy_line_id.partner_id.id,
+                'currency_id': copy_line_id.currency_id.id,
+                'date_of_price': copy_line_id.date_of_price,
+                'exchange_buy_rate': copy_line_id.exchange_buy_rate,
+                'price': copy_line_id.price,
+                'hedge': copy_line_id.hedge,
+                'freight_rate': copy_line_id.freight_rate,
+                'no_truck_loads': copy_line_id.no_truck_loads,
+                'component_image': copy_line_id.component_image,
+                'pallet_rate': copy_line_id.pallet_rate,
+                'pallet_count': copy_line_id.pallet_count,
+                'die_cut_cost': original.die_cut_cost,
+            })
+
+        if lines_to_create:
+            self.env['mrp.bom.line'].create(lines_to_create)
+
         self.parent_bom_id.update({'product_qty':self.parent_bom_id.product_qty})
 
     # def action_add_exiting_components(self):
