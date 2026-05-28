@@ -106,10 +106,10 @@ class SaleOrderLine(models.Model):
                         price_unit = quoted_price.cad_cost
                     else:
                         price_unit = quoted_price.cad_cost
-
-                rec.write({
-                    'price_unit': price_unit,
-                })
+                if rec.price_unit != price_unit:
+                    rec.write({
+                        'price_unit': price_unit,
+                    })
 
 
             

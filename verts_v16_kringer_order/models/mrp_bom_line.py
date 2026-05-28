@@ -386,21 +386,25 @@ class MrpBomLine(models.Model):
     @api.model
     def default_get(self, fields_list):
         result = super(MrpBomLine, self).default_get(fields_list)
-        prep_operations = self.env['prep.operation'].search([])
-        line_value_list = []
-        for prep_operation in prep_operations:
-            record_data = (0, 0, {
-                'name': prep_operation.name,
-                'hit_time': prep_operation.hit_time,
-                'no_hits': prep_operation.no_hits,
-                'no_men': prep_operation.no_men,
-                'setup_time': prep_operation.setup_time,
-                'short_name': prep_operation.short_name,
+        # IMPROVEMENT E — read only the columns we need (avoids loading binary/text
+        # fields from every prep.operation row) and build tuples in one pass.
+        prep_operations = self.env['prep.operation'].search_read(
+            domain=[],
+            fields=['name', 'hit_time', 'no_hits', 'no_men', 'setup_time', 'short_name', 'mrp_workcenter_id'],
+        )
+        result['bom_prep_operation_line_ids'] = [
+            (0, 0, {
+                'name': op['name'],
+                'hit_time': op['hit_time'],
+                'no_hits': op['no_hits'],
+                'no_men': op['no_men'],
+                'setup_time': op['setup_time'],
+                'short_name': op['short_name'],
                 'prep_sequence': 0,
-                'mrp_workcenter_id': prep_operation.mrp_workcenter_id.id if prep_operation.mrp_workcenter_id else False
+                'mrp_workcenter_id': op['mrp_workcenter_id'][0] if op['mrp_workcenter_id'] else False,
             })
-            line_value_list.append(record_data)
-        result['bom_prep_operation_line_ids'] = line_value_list
+            for op in prep_operations
+        ]
         return result
 
     def unlink(self):
@@ -421,25 +425,96 @@ class MrpBomLine(models.Model):
         return super(MrpBomLine, self).unlink()
 
     def write_prep_operations(self):
-        # operation_record = self.env['mrp.routing.workcenter'].search([('bom_id', '=', self.bom_id.id)]).unlink()
-        ops_to_delete = self.env['mrp.routing.workcenter'].search([('bom_id', '=', self.bom_id.id)])
-        # keep urethane, delete others
-        ops_to_delete = ops_to_delete.filtered(lambda op: op.name != 'URETHANE')
+        # IMPROVEMENT D — Diff-based update: skip the full delete+recreate when
+        # only timing/rate values changed (same set of active prep sequences).
+        # This is the most common case (user tweaks run_time or setup_time) and
+        # previously caused O(N) deletes + O(N*3) inserts for every change.
+
+        bom_prep_operation_line_ids = self.bom_prep_operation_line_ids.filtered(
+            lambda r: r.prep_sequence > 0
+        ).sorted(key=lambda r: r.prep_sequence)
+
+        new_by_seq = {op.prep_sequence: op for op in bom_prep_operation_line_ids}
+        new_seqs = frozenset(new_by_seq)
+
+        # ── FAST PATH ── same sequence set, only data changed ──────────────────
+        existing_bop = self.env['bom.prep.operation'].search(
+            [('mrp_bom_line_id', '=', self.id)]
+        )
+        existing_seqs = frozenset(op.prep_sequence for op in existing_bop)
+
+        if new_seqs and new_seqs == existing_seqs:
+            # Load sub-BOMs for this line and map prep_sequence → routing
+            sub_boms = self.env['mrp.bom'].search([
+                ('parent_bom_id', '=', self.bom_id.id),
+                ('mrp_bom_line_id', '=', self.id),
+            ])
+            routing_by_seq = {}
+            for sub_bom in sub_boms:
+                rt = self.env['mrp.routing.workcenter'].search(
+                    [('bom_id', '=', sub_bom.id), ('name', '!=', 'URETHANE')],
+                    limit=1,
+                )
+                if rt and rt.prep_sequence:
+                    routing_by_seq[rt.prep_sequence] = rt
+
+            bop_by_seq = {op.prep_sequence: op for op in existing_bop}
+            unit_qty = self.unit_quantity or 1
+            product_qty = self.bom_id.product_qty or 1
+            prep_ops_str = self.prep_operations
+
+            for seq, op_line in new_by_seq.items():
+                run_time = op_line.run_time * unit_qty
+                setup_time = op_line.setup_time / product_qty
+                time_cycle = round((run_time + setup_time) / unit_qty, 4)
+
+                if seq in routing_by_seq:
+                    routing_by_seq[seq].write({'time_cycle_manual': time_cycle})
+
+                if seq in bop_by_seq:
+                    bop_by_seq[seq].write({
+                        'time_cycle_manual': time_cycle,
+                        'prep_operations': prep_ops_str,
+                    })
+
+            self.bom_id.write({'write_date': fields.Datetime.now()})
+            return  # ← skips all the delete+recreate below
+
+        # ── SLOW PATH ── sequence set changed — full delete + recreate ──────────
+        ops_to_delete = self.env['mrp.routing.workcenter'].search(
+            [('bom_id', '=', self.bom_id.id)]
+        ).filtered(lambda op: op.name != 'URETHANE')
         ops_to_delete.unlink()
-        self.env['bom.prep.operation'].search([('mrp_bom_line_id', '=', self.id)]).unlink()
-        self.env['mrp.bom'].search([('parent_bom_id', '=', self.bom_id.id),('mrp_bom_line_id', '=', self.id)]).unlink()
-        bom_prep_operation_line_ids = self.bom_prep_operation_line_ids.filtered(lambda r: r.prep_sequence > 0).sorted(key=lambda r: r.prep_sequence)
+        self.env['bom.prep.operation'].search(
+            [('mrp_bom_line_id', '=', self.id)]
+        ).unlink()
+        self.env['mrp.bom'].search([
+            ('parent_bom_id', '=', self.bom_id.id),
+            ('mrp_bom_line_id', '=', self.id),
+        ]).unlink()
+
         for bom_prep_operation_line in bom_prep_operation_line_ids:
             if bom_prep_operation_line_ids[-1:].id == bom_prep_operation_line.id:
                 product_tmpl_id = self.product_id.product_tmpl_id
             else:
-                product_tmpl_name = str(self.product_id.product_tmpl_id.name) + '/' + str(
-                    bom_prep_operation_line.name) + '/' + str(self.bom_id.id)+'/'+str(self.detail_no)
-                product_tmpl_id = self.env['product.template'].search([('name', '=', product_tmpl_name)], limit=1)
+                product_tmpl_name = (
+                    str(self.product_id.product_tmpl_id.name) + '/'
+                    + str(bom_prep_operation_line.name) + '/'
+                    + str(self.bom_id.id) + '/' + str(self.detail_no)
+                )
+                product_tmpl_id = self.env['product.template'].search(
+                    [('name', '=', product_tmpl_name)], limit=1
+                )
                 if not product_tmpl_id:
-                    mto = self.env['stock.route'].search([('name', '=', 'Replenish on Order (MTO)')]).id
-                    manufacture = self.env['stock.route'].search([('name', '=', 'Manufacture')]).id
-                    categ_id = self.env['product.category'].search([('type', '=', 'sg')], limit=1)
+                    mto = self.env['stock.route'].search(
+                        [('name', '=', 'Replenish on Order (MTO)')]
+                    ).id
+                    manufacture = self.env['stock.route'].search(
+                        [('name', '=', 'Manufacture')]
+                    ).id
+                    categ_id = self.env['product.category'].search(
+                        [('type', '=', 'sg')], limit=1
+                    )
                     product_tmpl_id = self.env['product.template'].create({
                         'name': product_tmpl_name,
                         'type': 'consu',
@@ -450,26 +525,34 @@ class MrpBomLine(models.Model):
                     })
                     product_tmpl_id.categ_id = categ_id.id if categ_id else False
                     product_tmpl_id.categ_id_type = 'sg'
+
             mrp_bom = self.env['mrp.bom'].create({
                 'product_tmpl_id': product_tmpl_id.id,
                 'product_qty': 1,
                 'mrp_bom_line_id': self.id,
                 'parent_bom_id': self.bom_id.id,
                 'product_uom_id': self.product_id.product_tmpl_id.uom_id.id,
-                'bom_details': self.bom_id.bom_details
+                'bom_details': self.bom_id.bom_details,
             })
+
             if bom_prep_operation_line_ids[:1].id == bom_prep_operation_line.id:
                 product_id = self.from_component_id
             else:
-                product_id = self.env['mrp.bom'].browse([mrp_bom.id - 1]).product_tmpl_id.product_variant_id
-                
-            print("product_id write",product_id.name)
-            print("product_id.id write",product_id.id)
-            print("self.detail_no write",self.detail_no)
-            categ_id = self.env['product.category'].search([('type', '=', 'rm')], limit=1)
+                product_id = self.env['mrp.bom'].browse(
+                    [mrp_bom.id - 1]
+                ).product_tmpl_id.product_variant_id
+
+            categ_id = self.env['product.category'].search(
+                [('type', '=', 'rm')], limit=1
+            )
             unit_qty = 1
             if product_id.categ_id.id == categ_id.id:
-               unit_qty =  self.total_pieces/self.product_qty if self.product_qty!=0 else self.total_pieces
+                unit_qty = (
+                    self.total_pieces / self.product_qty
+                    if self.product_qty != 0
+                    else self.total_pieces
+                )
+
             self.create({
                 'product_id': product_id.id,
                 'bom_id': mrp_bom.id,
@@ -478,31 +561,50 @@ class MrpBomLine(models.Model):
                 'bom_length': self.stock_length,
                 'bom_length_mm': self.stock_length_mm,
                 'bom_width': self.stock_width,
-                'bom_width_mm': self.stock_width_mm, 
-                'material_type': 'raw_material'
+                'bom_width_mm': self.stock_width_mm,
+                'material_type': 'raw_material',
             })
-            # >>>>>>>>> Create Operations >>>>>>>>>
-            # run_time = bom_prep_operation_line.run_time
-            run_time = bom_prep_operation_line.run_time * bom_prep_operation_line.mrp_bom_line_id.unit_quantity
-            set_up_time = bom_prep_operation_line.setup_time / bom_prep_operation_line.mrp_bom_line_id.bom_id.product_qty
+
+            # Create routing workcenter
+            run_time = (
+                bom_prep_operation_line.run_time
+                * bom_prep_operation_line.mrp_bom_line_id.unit_quantity
+            )
+            set_up_time = (
+                bom_prep_operation_line.setup_time
+                / bom_prep_operation_line.mrp_bom_line_id.bom_id.product_qty
+            )
             operation_record = self.env['mrp.routing.workcenter'].create({
                 'bom_id': mrp_bom.id,
                 'name': bom_prep_operation_line.name,
-                'prep_sequence':bom_prep_operation_line.prep_sequence,
-                'workcenter_id': bom_prep_operation_line.mrp_workcenter_id.id if bom_prep_operation_line.mrp_workcenter_id else False,
-                'time_cycle_manual': round((run_time + set_up_time )/ bom_prep_operation_line.mrp_bom_line_id.unit_quantity,4)
+                'prep_sequence': bom_prep_operation_line.prep_sequence,
+                'workcenter_id': (
+                    bom_prep_operation_line.mrp_workcenter_id.id
+                    if bom_prep_operation_line.mrp_workcenter_id
+                    else False
+                ),
+                'time_cycle_manual': round(
+                    (run_time + set_up_time)
+                    / bom_prep_operation_line.mrp_bom_line_id.unit_quantity,
+                    4,
+                ),
             })
-            # >>>>>>>>>> Create Prep Operation >>>>>>>>
+
+            # Create bom.prep.operation
             self.env['bom.prep.operation'].create({
                 'bom_id': bom_prep_operation_line.mrp_bom_line_id.bom_id.id,
                 'name': operation_record.name,
-                'mrp_workcenter_id': operation_record.workcenter_id.id if operation_record.workcenter_id else False,
+                'mrp_workcenter_id': (
+                    operation_record.workcenter_id.id
+                    if operation_record.workcenter_id
+                    else False
+                ),
                 'time_cycle_manual': operation_record.time_cycle_manual,
                 'time_mode': operation_record.time_mode,
                 'prep_operations': self.prep_operations,
                 'detail_no': self.detail_no,
                 'prep_sequence': bom_prep_operation_line.prep_sequence,
-                'mrp_bom_line_id': self.id
+                'mrp_bom_line_id': self.id,
             })
             self.bom_id.write({'write_date': fields.Datetime.now()})
             
@@ -795,7 +897,14 @@ class MrpBomLine(models.Model):
 
     def write(self, vals):
         res = super(MrpBomLine, self).write(vals)
-        if vals.get('revision_type') or vals.get('revision_description'):
+        # PERF: early-out on the common case (no revision / no prep-ops /
+        # no reverse-create) so we skip the rest of the method entirely.
+        has_revision_keys = bool(vals.get('revision_type') or vals.get('revision_description'))
+        has_prep_ops = bool(vals.get('bom_prep_operation_line_ids'))
+        if not has_revision_keys and not has_prep_ops and not any(self.mapped('is_reverse_create')):
+            return res
+
+        if has_revision_keys:
             self.env['revision.control.log'].create({
                 'bom_id': self.bom_id.id,
                 'detail_no': self.detail_no,
@@ -806,42 +915,34 @@ class MrpBomLine(models.Model):
                 'revision_date': fields.Datetime.now(),
                 'job_order_id': self.bom_id.sale_order_id.job_order_id.id if self.bom_id.sale_order_id and self.bom_id.sale_order_id.job_order_id else False
             })
-            self.revision_description = False
-            self.revision_type = False
-        if vals.get("bom_prep_operation_line_ids"):
+            # FIX C — single UPDATE instead of two separate assignments
+            super(MrpBomLine, self).write({'revision_description': False, 'revision_type': False})
+        if has_prep_ops:
             self.write_prep_operations()
-        self.env['mrp.bom'].search(['|', ('product_tmpl_id', '=', self.product_id.product_tmpl_id.id),
-                                          ('byproduct_ids.product_id.product_tmpl_id', '=',
-                                           self.product_id.product_tmpl_id.id)], limit=1)
+        # PERF: removed dead `self.env['mrp.bom'].search(..., limit=1)` whose
+        # result was discarded — it produced one wasted SELECT per write.
         if self.material_type == 'raw_material':
             product_id = self.product_id
         else:
             product_id = self.from_component_id
-        supplier = product_id.variant_seller_ids.filtered(
-            lambda r: r.partner_id.id == self.partner_id.id)
-        if self.is_reverse_create and supplier and self.partner_id:
-            supplier.update({
+        if self.is_reverse_create and self.partner_id:
+            supplier = product_id.variant_seller_ids.filtered(
+                lambda r: r.partner_id.id == self.partner_id.id)
+            common_vals = {
                 'partner_id': self.partner_id.id,
                 'currency_id': self.currency_id.id,
                 'price': self.price,
                 'date_start': self.date_of_price,
-                'date_end': self.date_of_price
-            })
-            self.is_reverse_create = False
-            self.date_of_price = date.today()
-        if self.is_reverse_create and not supplier and self.partner_id:
-            product_id.update({'variant_seller_ids':
-                                   [[0, 0, {
-                                       'partner_id': self.partner_id.id,
-                                       'currency_id': self.currency_id.id,
-                                       'date_start': self.date_of_price,
-                                       'date_end': self.date_of_price,
-                                       'price': self.price,
-                                       'mrp_bom_line_id': self.id
-                                   }]]
-                               })
-            self.is_reverse_create = False
-            self.date_of_price = date.today()
+                'date_end': self.date_of_price,
+            }
+            if supplier:
+                supplier.update(common_vals)
+            else:
+                product_id.update({'variant_seller_ids':
+                                       [[0, 0, dict(common_vals, mrp_bom_line_id=self.id)]]
+                                   })
+            # Single batched reset of the two follow-up fields (was two assignments).
+            self.write({'is_reverse_create': False, 'date_of_price': date.today()})
         return res
 
     @api.onchange('product_id', 'from_component_id')

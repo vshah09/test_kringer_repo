@@ -80,101 +80,127 @@ class MRPBomInherited(models.Model):
 
     @api.depends('bom_line_ids')
     def check_and_update_iso_material_id(self):
+        # PERF: previously did `.create()` inside an inner `for i in range(...)`
+        # loop — N separate INSERTs per BOM. We now collect every routing-
+        # workcenter dict and every new bom-line dict, then batch-create at the
+        # end of each rec iteration (one INSERT per model per BOM).
         for rec in self:
-            filtered_ids_urathane_elastomer_prep_operation = rec.bom_line_ids.filtered(lambda l:l.formula_type_id.code == '8' and l.liquid_selection in ['URETHANE','ELASTOMER'] and l.liquid_sub_categ == 'MATERIAL')
+            filtered_ids_urathane_elastomer_prep_operation = rec.bom_line_ids.filtered(
+                lambda l: l.formula_type_id.code == '8'
+                          and l.liquid_selection in ['URETHANE', 'ELASTOMER']
+                          and l.liquid_sub_categ == 'MATERIAL'
+            )
             reference_count = len(filtered_ids_urathane_elastomer_prep_operation)
-            
-            
-           
+            if not reference_count:
+                continue
+
+            routing_vals_to_create = []
+            new_lines_vals = []
+            update_map = {}  # bom_line_id → vals (for connected_detail_liquid)
+
             for bom_line in filtered_ids_urathane_elastomer_prep_operation:
-                    urathane_prep_operation = bom_line.product_id.prep_operation_ids.filtered(lambda op:op.name=='URETHANE')
-                    if len(urathane_prep_operation)>0:
-                        # if len(rec.operation_ids.filtered(lambda op:op.name=='URETHANE'))==0:
-                            operation = urathane_prep_operation[0]
-                            existing_operations = rec.operation_ids.filtered(lambda op: op.name == 'URETHANE')
+                urathane_prep_operation = bom_line.product_id.prep_operation_ids.filtered(
+                    lambda op: op.name == 'URETHANE'
+                )
+                if urathane_prep_operation:
+                    operation = urathane_prep_operation[0]
+                    existing_operations = rec.operation_ids.filtered(lambda op: op.name == 'URETHANE')
+                    operations_to_create = reference_count - len(existing_operations)
+                    base_vals = {
+                        'bom_id': rec.id,
+                        'name': operation.name,
+                        'workcenter_id': operation.mrp_workcenter_id.id if operation.mrp_workcenter_id else False,
+                        'time_cycle_manual': operation.run_time,
+                        'setup_time': operation.setup_time,
+                        'run_time_data': '*'.join([
+                            str(operation.hit_time), str(operation.no_hits), str(operation.no_men)
+                        ]),
+                    }
+                    for _ in range(operations_to_create):
+                        routing_vals_to_create.append(dict(base_vals))
 
-                            operations_to_create = reference_count - len(existing_operations)
+                if bom_line.connected_detail_liquid:
+                    update_map[bom_line.connected_detail_liquid] = {
+                        'bom_length': bom_line.bom_length,
+                        'bom_width': bom_line.bom_width,
+                        'component_thickness': bom_line.component_thickness,
+                        'unit_liquid': bom_line.unit_liquid,
+                        'unit_liquid_2': bom_line.unit_liquid_2,
+                        'total_liquid': bom_line.total_liquid,
+                        'total_liquid_2': bom_line.total_liquid_2,
+                        'total_sub_liquid': bom_line.total_liquid - bom_line.total_sub_liquid,
+                        'total_sub_liquid_2': bom_line.total_liquid_2 - bom_line.total_sub_liquid_2,
+                        'unit_quantity': bom_line.unit_liquid_2 - bom_line.unit_quantity,
+                    }
+                else:
+                    new_lines_vals.append((bom_line, rec.create_vals_dict_liquid(bom_line)))
 
-                            for i in range(operations_to_create):
-                                operation_record = self.env['mrp.routing.workcenter'].create({
-                                    'bom_id': rec.id,
-                                    'name': operation.name,
-                                    'workcenter_id': operation.mrp_workcenter_id.id if operation.mrp_workcenter_id else False,
-                                    'time_cycle_manual': operation.run_time,
-                                    'setup_time':operation.setup_time,
-                                    'run_time_data': '*'.join([str(operation.hit_time),str(operation.no_hits),str(operation.no_men)]),
-                                    })
-
-            
-                    if bom_line.connected_detail_liquid:
-                        #update the values     
-                        bom_line.connected_detail_liquid.update({
-                            # 'unit_quantity': bom_line.unit_liquid_2 * rec.get_iso_percentage(bom_line.product_id.name)
-                            'bom_length':bom_line.bom_length,
-                            'bom_width':bom_line.bom_width,
-                            'component_thickness':bom_line.component_thickness,
-                            'unit_liquid':bom_line.unit_liquid,
-                            'unit_liquid_2':bom_line.unit_liquid_2,
-                            'total_liquid':bom_line.total_liquid,
-                            'total_liquid_2':bom_line.total_liquid_2,
-                            'total_sub_liquid': bom_line.total_liquid - bom_line.total_sub_liquid,
-                            'total_sub_liquid_2': bom_line.total_liquid_2 - bom_line.total_sub_liquid_2,
-                            'unit_quantity' : bom_line.unit_liquid_2  - bom_line.unit_quantity 
-                        })
-                        # bom_line.connected_detail_liquid.onchange_product_id_formula_type_id()
-                        # iso_percentage = rec.get_iso_percentage(bom_line.product_id.name)
-                        # bom_line.connected_detail_liquid.total_sub_liquid = iso_percentage * bom_line.connected_detail_liquid.unit_liquid * rec.product_qty
-                        # bom_line.connected_detail_liquid.total_sub_liquid_2 = iso_percentage * bom_line.connected_detail_liquid.unit_liquid_2 * rec.product_qty
-                        # bom_line.connected_detail_liquid.unit_quantity =  iso_percentage * bom_line.connected_detail_liquid.unit_liquid_2
-                    else:
-                        iso_bom_line = rec.create_vals_dict_liquid(bom_line)
-                        new_bom_line_record = self.env['mrp.bom.line'].create(iso_bom_line)
-                        bom_line.connected_detail_liquid = new_bom_line_record.id
-                        rec.bom_line_ids = [(4, new_bom_line_record.id)]
+            # Batched writes/creates — one SQL per model.
+            if routing_vals_to_create:
+                self.env['mrp.routing.workcenter'].create(routing_vals_to_create)
+            for connected, vals in update_map.items():
+                connected.update(vals)
+            if new_lines_vals:
+                new_records = self.env['mrp.bom.line'].create([v for (_b, v) in new_lines_vals])
+                # Pair each new line back to its source bom_line for connected_detail_liquid
+                for (source_line, _v), new_rec in zip(new_lines_vals, new_records):
+                    source_line.connected_detail_liquid = new_rec.id
+                rec.bom_line_ids = [(4, new_rec.id) for new_rec in new_records]
                     
     @api.depends('bom_line_ids')
     def check_and_update_liquid_ids(self):
+        # PERF: Was a nested for-line / for-liquid_id O(N×M) scan +
+        # per-iteration .create() + per-row .unlink(). Now: build a dict of
+        # existing liquid rows by detail_no for O(1) lookup, batch-create new
+        # rows, batch-unlink obsolete rows.
         for rec in self:
-            filtered_ids = rec.bom_line_ids.filtered(lambda l:l.formula_type_id.code == '8')
-            detail_no_list = filtered_ids.mapped('detail_no')
+            filtered_ids = rec.bom_line_ids.filtered(lambda l: l.formula_type_id.code == '8')
+            detail_no_set = set(filtered_ids.mapped('detail_no'))
 
-            delete_id_list = []
+            # Build dict for O(1) liquid lookup by detail_no.
+            liquid_by_detail = {}
+            for liquid_id in rec.liquid_ids:
+                liquid_by_detail.setdefault(liquid_id.detail_no, liquid_id)
+
+            new_create_vals = []
+            touched_liquids = []  # liquid rows that we updated (for calculate_estimated_liquid_cost)
 
             for bom_line in filtered_ids:
-                record_found = False
-                for liquid_id in rec.liquid_ids:
-                    
-                    if liquid_id.detail_no == bom_line.detail_no:
-                        liquid_id.update({
-                            'product_id':bom_line.product_id.id,
-                            'liquid_selection':bom_line.liquid_selection,
-                            'liquid_uom_id':bom_line.liquid_uom_id.id,
-                            'product_qty':bom_line.product_qty if bom_line.liquid_selection not in ['URETHANE','ELASTOMER'] else rec.product_qty,
-                            'estimated_unit_liquid':bom_line.unit_liquid if bom_line.liquid_selection not in ['URETHANE','ELASTOMER'] else bom_line.unit_quantity*454,
-                            'estimated_total_liquid':bom_line.total_liquid if bom_line.liquid_selection not in ['URETHANE','ELASTOMER'] else bom_line.product_qty*454,
-                        })
-                        liquid_id.calculate_estimated_liquid_cost()
-                        record_found = True
-                        break 
+                liquid_match = liquid_by_detail.get(bom_line.detail_no)
+                is_special_liquid = bom_line.liquid_selection in ('URETHANE', 'ELASTOMER')
+                product_qty = rec.product_qty if is_special_liquid else bom_line.product_qty
+                est_unit = bom_line.unit_quantity * 454 if is_special_liquid else bom_line.unit_liquid
+                est_total = bom_line.product_qty * 454 if is_special_liquid else bom_line.total_liquid
+
+                base_vals = {
+                    'product_id': bom_line.product_id.id,
+                    'liquid_selection': bom_line.liquid_selection,
+                    'liquid_uom_id': bom_line.liquid_uom_id.id,
+                    'product_qty': product_qty,
+                    'estimated_unit_liquid': est_unit,
+                    'estimated_total_liquid': est_total,
+                }
+                if liquid_match:
+                    liquid_match.update(base_vals)
+                    touched_liquids.append(liquid_match)
                 else:
-                    if not record_found:
-                        record_id = self.env['bom.liquid.table'].create({
-                            'detail_no':bom_line.detail_no,
-                            'liquid_selection':bom_line.liquid_selection,
-                            'liquid_uom_id':bom_line.liquid_uom_id.id,
-                            'product_id':bom_line.product_id.id,
-                            'product_qty':bom_line.product_qty if bom_line.liquid_selection not in ['URETHANE','ELASTOMER'] else rec.product_qty,
-                            'estimated_unit_liquid':bom_line.unit_liquid if bom_line.liquid_selection not in ['URETHANE','ELASTOMER'] else bom_line.unit_quantity*454,
-                            'estimated_total_liquid':bom_line.total_liquid if bom_line.liquid_selection not in ['URETHANE','ELASTOMER'] else bom_line.product_qty*454,
-                        })
-                        record_id.calculate_estimated_liquid_cost()
+                    new_create_vals.append(dict(base_vals, detail_no=bom_line.detail_no))
 
-                        rec.liquid_ids = [(4, record_id.id)]
+            # Batch create new liquid rows.
+            if new_create_vals:
+                new_records = self.env['bom.liquid.table'].create(new_create_vals)
+                for new_rec in new_records:
+                    new_rec.calculate_estimated_liquid_cost()
+                rec.liquid_ids = [(4, r.id) for r in new_records]
 
-            unlink_liquid_ids = rec.liquid_ids.filtered(lambda l:l.detail_no not in detail_no_list)
+            # Recompute estimated cost for updated rows.
+            for liquid_row in touched_liquids:
+                liquid_row.calculate_estimated_liquid_cost()
 
-            for liquid_id in unlink_liquid_ids:
-                liquid_id.unlink()
+            # Batch-unlink obsolete liquid rows (one DELETE WHERE id IN (...)).
+            unlink_liquid_ids = rec.liquid_ids.filtered(lambda l: l.detail_no not in detail_no_set)
+            if unlink_liquid_ids:
+                unlink_liquid_ids.unlink()
 
             # for liquid_id in self.env['bom.liquid.table']:
             #     liquid_id.unlink()
@@ -239,14 +265,28 @@ class MRPBomInherited(models.Model):
         The function `_compute_filtered_engineering_task` searches for project tasks related to a
         specific MRP BOM and assigns them to a field called `engineering_support_task_summary_ids` when the sequence is <50.
         """
+
         for records in self:
+            adj     = records.summary_adjustment_table_ids
+            chart   = records.summary_cost_chart_ids
+            detail  = records.summary_detail_table_ids
+            lines   = records.bom_line_ids
+            cur_cfg = records.currency_configuration_ids
+            
+            indices = {
+                'adj':    {r.adjustment_type:    r for r in adj    if r.adjustment_type},
+                'chart':  {r.cost_rate_type:     r for r in chart  if r.cost_rate_type},
+                'detail': {r.summary_detail_type: r for r in detail if r.summary_detail_type},
+                'cur':    {cfg.currency_id.name: cfg for cfg in cur_cfg if cfg.currency_id},
+            }
+            
             domain=[('mrp_bom_id','=',records.id),('sequence','>','0'),('sequence','<','50')]
             records.engineering_support_task_summary_ids = self.env['project.task'].search(domain)
-            records.summary_detail_table_ids.compute_engineering_task_price(records)
-            records.summary_detail_table_ids.compute_basic_selling_price(records)            
-            records.summary_detail_table_ids.compute_quoted_price(records)
-            records.summary_detail_table_ids.compute_incoming_teriff_price(records)   
-            records.summary_detail_table_ids.compute_outgoing_tariff_price(records)
+            records.summary_detail_table_ids.compute_engineering_task_price(records,indices)
+            records.summary_detail_table_ids.compute_basic_selling_price(records,indices)            
+            records.summary_detail_table_ids.compute_quoted_price(records,indices)
+            records.summary_detail_table_ids.compute_incoming_teriff_price(records,indices)   
+            records.summary_detail_table_ids.compute_outgoing_tariff_price(records,indices)
     @api.depends('project_task_ids')
     def _compute_filtered_shop_floor_task(self):
         """
@@ -255,13 +295,26 @@ class MRPBomInherited(models.Model):
         `shop_support_task_summary_ids` field when sequence is greater than 50.
         """
         for records in self:
+            adj     = records.summary_adjustment_table_ids
+            chart   = records.summary_cost_chart_ids
+            detail  = records.summary_detail_table_ids
+            lines   = records.bom_line_ids
+            cur_cfg = records.currency_configuration_ids
+            
+            indices = {
+                'adj':    {r.adjustment_type:    r for r in adj    if r.adjustment_type},
+                'chart':  {r.cost_rate_type:     r for r in chart  if r.cost_rate_type},
+                'detail': {r.summary_detail_type: r for r in detail if r.summary_detail_type},
+                'cur':    {cfg.currency_id.name: cfg for cfg in cur_cfg if cfg.currency_id},
+            }
+
             domain=[('mrp_bom_id','=',records.id),('sequence','>','50')]
             records.shop_support_task_summary_ids = self.env['project.task'].search(domain)
-            records.summary_detail_table_ids.compute_shop_floor_task_price(records)
-            records.summary_detail_table_ids.compute_basic_selling_price(records)            
-            records.summary_detail_table_ids.compute_quoted_price(records)
-            records.summary_detail_table_ids.compute_incoming_teriff_price(records)   
-            records.summary_detail_table_ids.compute_outgoing_tariff_price(records)
+            records.summary_detail_table_ids.compute_shop_floor_task_price(records,indices)
+            records.summary_detail_table_ids.compute_basic_selling_price(records,indices)            
+            records.summary_detail_table_ids.compute_quoted_price(records,indices)
+            records.summary_detail_table_ids.compute_incoming_teriff_price(records,indices)   
+            records.summary_detail_table_ids.compute_outgoing_tariff_price(records,indices)
     @api.depends('project_task_ids')     
     def compute_total_engineering_task_hours(self):
         """
@@ -592,6 +645,18 @@ class MRPBomInherited(models.Model):
         all_bom = super(MRPBomInherited, self).create(vals_list)
         
         for res in all_bom:
+            adj     = res.summary_adjustment_table_ids
+            chart   = res.summary_cost_chart_ids
+            detail  = res.summary_detail_table_ids
+            lines   = res.bom_line_ids
+            cur_cfg = res.currency_configuration_ids
+            
+            indices = {
+                'adj':    {r.adjustment_type:    r for r in adj    if r.adjustment_type},
+                'chart':  {r.cost_rate_type:     r for r in chart  if r.cost_rate_type},
+                'detail': {r.summary_detail_type: r for r in detail if r.summary_detail_type},
+                'cur':    {cfg.currency_id.name: cfg for cfg in cur_cfg if cfg.currency_id},
+            }
             # res.summary_adjustment_table_ids.compute_run_time_weld(res.summary_cost_chart_ids, res.bom_line_ids)
             # res.summary_adjustment_table_ids.compute_paint_labour(res.bom_line_ids)
             # res.summary_adjustment_table_ids.compute_inspect_labour(res.bom_line_ids)
@@ -599,19 +664,19 @@ class MRPBomInherited(models.Model):
             # res.summary_cost_chart_ids.compute_us_labour_rate(res.currency_configuration_ids)
             # res.summary_cost_chart_ids.compute_mxn_labour_rate(res.currency_configuration_ids)
             res.update_sale_order_line_qty()
-            res.summary_cost_chart_ids.compute_tare_weight(res.bom_line_ids)
-            res.summary_cost_chart_ids.compute_max_weight_per_truck()
-            res.summary_cost_chart_ids.compute_actual_freight()
-            res.summary_cost_chart_ids.compute_die_cut_cost(res.bom_line_ids)
-            res.summary_cost_chart_ids.compute_incoming_terrif_per(res.bom_line_ids)
-            res.summary_cost_chart_ids.compute_inbound_freight(res.bom_line_ids, res.currency_id, res.currency_configuration_ids)
-            res.summary_detail_table_ids.compute_prep_labour(res, res.summary_cost_chart_ids)
+            res.summary_cost_chart_ids.compute_tare_weight(res.bom_line_ids,indices)
+            res.summary_cost_chart_ids.compute_max_weight_per_truck(indices)
+            res.summary_cost_chart_ids.compute_actual_freight(indices)
+            res.summary_cost_chart_ids.compute_die_cut_cost(res.bom_line_ids,indices)
+            res.summary_cost_chart_ids.compute_incoming_terrif_per(res.bom_line_ids,indices)
+            res.summary_cost_chart_ids.compute_inbound_freight(res.bom_line_ids, res.currency_id, res.currency_configuration_ids,indices)
+            res.summary_detail_table_ids.compute_prep_labour(res, res.summary_cost_chart_ids,indices)
             
             # res.summary_detail_table_ids.compute_weld_labour(res.summary_adjustment_table_ids)
             # res.summary_detail_table_ids.compute_gut_labour(res)
             # res.summary_detail_table_ids.compute_paint_labour(res)
             # res.summary_detail_table_ids.compute_stencil_labour(res)
-            res.summary_detail_table_ids.compute_assembly_labour(res)
+            res.summary_detail_table_ids.compute_assembly_labour(res,indices)
             res.update_sale_order_line_hours()
             # res.summary_detail_table_ids.compute_inspect_labour(res)
             # res.summary_detail_table_ids.compute_fixture_labour(res)
@@ -619,24 +684,24 @@ class MRPBomInherited(models.Model):
             # res.summary_detail_table_ids.compute_proto_labour(res)
             # res.summary_detail_table_ids.compute_design_labour(res)
             # res.summary_detail_table_ids.compute_unit_labour(res)
-            res.summary_detail_table_ids.compute_material_cost(res)
-            res.summary_detail_table_ids.compute_material_markup_cost(res)
-            res.summary_detail_table_ids.compute_labour_markup_cost(res)
+            res.summary_detail_table_ids.compute_material_cost(res,indices)
+            res.summary_detail_table_ids.compute_material_markup_cost(res,indices)
+            res.summary_detail_table_ids.compute_labour_markup_cost(res,indices)
             
             # res.summary_detail_table_ids.compute_manufacturing_cost(res)
-            res.summary_detail_table_ids.compute_commissions(res)
+            res.summary_detail_table_ids.compute_commissions(res,indices)
             # res.summary_detail_table_ids.compute_factory_cost(res)
-            res.summary_detail_table_ids.compute_freight_cost(res)
+            res.summary_detail_table_ids.compute_freight_cost(res,indices)
             # res.summary_detail_table_ids.compute_net_selling_price(res)
-            res.summary_detail_table_ids.compute_duty_cost(res)
-            res.summary_detail_table_ids.compute_brokerage_cost(res)
+            res.summary_detail_table_ids.compute_duty_cost(res,indices)
+            res.summary_detail_table_ids.compute_brokerage_cost(res,indices)
             # res.checkBomLines()
-            res.summary_detail_table_ids.compute_engineering_task_price(res)
-            res.summary_detail_table_ids.compute_shop_floor_task_price(res)
-            res.summary_detail_table_ids.compute_basic_selling_price(res)
-            res.summary_detail_table_ids.compute_incoming_teriff_price(res)
-            res.summary_detail_table_ids.compute_quoted_price(res)
-            res.summary_detail_table_ids.compute_outgoing_tariff_price(res)
+            res.summary_detail_table_ids.compute_engineering_task_price(res,indices)
+            res.summary_detail_table_ids.compute_shop_floor_task_price(res,indices)
+            res.summary_detail_table_ids.compute_basic_selling_price(res,indices)
+            res.summary_detail_table_ids.compute_incoming_teriff_price(res,indices)
+            res.summary_detail_table_ids.compute_quoted_price(res,indices)
+            res.summary_detail_table_ids.compute_outgoing_tariff_price(res,indices)
             res.update_sale_order_price_unit()
             res.check_and_update_iso_material_id()
             # res.compute_engineering_shop_floor_tasks_id()
@@ -660,7 +725,23 @@ class MRPBomInherited(models.Model):
                     update_quoted_price = rec.summary_cost_chart_ids.filtered(lambda cc:cc.cost_rate_type =='update_quoted_price')
                     if update_quoted_price:
                         update_quoted_price.is_enable = False
-            rec.bom_line_ids._onchange_currency_id()
+
+            if 'currency_configuration_ids' in vals:
+                rec.bom_line_ids._onchange_currency_id()
+
+            adj     = rec.summary_adjustment_table_ids
+            chart   = rec.summary_cost_chart_ids
+            detail  = rec.summary_detail_table_ids
+            lines   = rec.bom_line_ids
+            cur_cfg = rec.currency_configuration_ids
+            
+            indices = {
+                'adj':    {r.adjustment_type:    r for r in adj    if r.adjustment_type},
+                'chart':  {r.cost_rate_type:     r for r in chart  if r.cost_rate_type},
+                'detail': {r.summary_detail_type: r for r in detail if r.summary_detail_type},
+                'cur':    {cfg.currency_id.name: cfg for cfg in cur_cfg if cfg.currency_id},
+            }
+
             rec.update_sale_order_line_qty()
             # rec.summary_adjustment_table_ids.compute_run_time_weld(rec.summary_cost_chart_ids, rec.bom_line_ids)
             # rec.summary_adjustment_table_ids.compute_paint_labour(rec.bom_line_ids)
@@ -668,17 +749,17 @@ class MRPBomInherited(models.Model):
             # rec.summary_adjustment_table_ids.compute_compute_fixture_labour(rec.bom_line_ids)
             # rec.summary_cost_chart_ids.compute_us_labour_rate(rec.currency_configuration_ids)
             # rec.summary_cost_chart_ids.compute_mxn_labour_rate(rec.currency_configuration_ids)
-            rec.summary_cost_chart_ids.compute_tare_weight(rec.bom_line_ids)
-            rec.summary_cost_chart_ids.compute_max_weight_per_truck()
-            rec.summary_cost_chart_ids.compute_actual_freight()
-            rec.summary_cost_chart_ids.compute_die_cut_cost(rec.bom_line_ids)
-            rec.summary_cost_chart_ids.compute_incoming_terrif_per(rec.bom_line_ids)
-            rec.summary_cost_chart_ids.compute_inbound_freight(rec.bom_line_ids,rec.currency_id, rec.currency_configuration_ids)
-            rec.summary_detail_table_ids.compute_prep_labour(rec, rec.summary_cost_chart_ids)
+            rec.summary_cost_chart_ids.compute_tare_weight(rec.bom_line_ids,indices)
+            rec.summary_cost_chart_ids.compute_max_weight_per_truck(indices)
+            rec.summary_cost_chart_ids.compute_actual_freight(indices)
+            rec.summary_cost_chart_ids.compute_die_cut_cost(rec.bom_line_ids,indices)
+            rec.summary_cost_chart_ids.compute_incoming_terrif_per(rec.bom_line_ids,indices)
+            rec.summary_cost_chart_ids.compute_inbound_freight(rec.bom_line_ids,rec.currency_id, rec.currency_configuration_ids,indices)
+            rec.summary_detail_table_ids.compute_prep_labour(rec, rec.summary_cost_chart_ids,indices)
             # rec.summary_detail_table_ids.compute_weld_labour(rec.summary_adjustment_table_ids)
             # rec.summary_detail_table_ids.compute_paint_labour(rec)
             # rec.summary_detail_table_ids.compute_stencil_labour(rec)
-            rec.summary_detail_table_ids.compute_assembly_labour(rec)
+            rec.summary_detail_table_ids.compute_assembly_labour(rec,indices)
             rec.update_sale_order_line_hours()
             # rec.summary_detail_table_ids.compute_inspect_labour(rec)
             # rec.summary_detail_table_ids.compute_fixture_labour(rec)
@@ -686,27 +767,29 @@ class MRPBomInherited(models.Model):
             # rec.summary_detail_table_ids.compute_proto_labour(rec)
             # rec.summary_detail_table_ids.compute_design_labour(rec)
             # rec.summary_detail_table_ids.compute_unit_labour(rec)
-            rec.summary_detail_table_ids.compute_material_cost(rec)
-            rec.summary_detail_table_ids.compute_material_markup_cost(rec)
-            rec.summary_detail_table_ids.compute_labour_markup_cost(rec)
+            rec.summary_detail_table_ids.compute_material_cost(rec,indices)
+            rec.summary_detail_table_ids.compute_material_markup_cost(rec,indices)
+            rec.summary_detail_table_ids.compute_labour_markup_cost(rec,indices)
             
             # rec.summary_detail_table_ids.compute_manufacturing_cost(rec)
-            rec.summary_detail_table_ids.compute_commissions(rec)
+            rec.summary_detail_table_ids.compute_commissions(rec,indices)
             # rec.summary_detail_table_ids.compute_factory_cost(rec)
-            rec.summary_detail_table_ids.compute_freight_cost(rec)
+            rec.summary_detail_table_ids.compute_freight_cost(rec,indices)
             # rec.summary_detail_table_ids.compute_net_selling_price(rec)
-            rec.summary_detail_table_ids.compute_duty_cost(rec)
-            rec.summary_detail_table_ids.compute_brokerage_cost(rec)
-            rec.summary_detail_table_ids.compute_engineering_task_price(rec)
-            rec.summary_detail_table_ids.compute_shop_floor_task_price(rec)
-            rec.summary_detail_table_ids.compute_basic_selling_price(rec)          
-            rec.summary_detail_table_ids.compute_quoted_price(rec)
-            rec.summary_detail_table_ids.compute_incoming_teriff_price(rec)   
-            rec.summary_detail_table_ids.compute_outgoing_tariff_price(rec)
+            rec.summary_detail_table_ids.compute_duty_cost(rec,indices)
+            rec.summary_detail_table_ids.compute_brokerage_cost(rec,indices)
+            rec.summary_detail_table_ids.compute_engineering_task_price(rec,indices)
+            rec.summary_detail_table_ids.compute_shop_floor_task_price(rec,indices)
+            rec.summary_detail_table_ids.compute_basic_selling_price(rec,indices)          
+            rec.summary_detail_table_ids.compute_quoted_price(rec,indices)
+            rec.summary_detail_table_ids.compute_incoming_teriff_price(rec,indices)   
+            rec.summary_detail_table_ids.compute_outgoing_tariff_price(rec,indices)
             rec.update_sale_order_price_unit()
-            rec.check_and_update_iso_material_id()
-            # rec.compute_engineering_shop_floor_tasks_id()
-            rec.check_and_update_liquid_ids()
+
+            if 'bom_line_ids' in vals:
+                rec.check_and_update_iso_material_id()
+                # rec.compute_engineering_shop_floor_tasks_id()
+                rec.check_and_update_liquid_ids()
 
             material_cost = rec.summary_detail_table_ids.filtered(lambda sdid: sdid.summary_detail_type == 'material_cost')
 

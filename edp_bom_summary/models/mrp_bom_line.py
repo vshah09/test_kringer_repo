@@ -70,7 +70,9 @@ class MrpBomLine(models.Model):
             return 0
         return math.ceil(number / 6) * 6
 
-    @api.onchange('bom_length','bom_width','component_thickness','top_bottom','front_back','side_side')
+    # PERF: dropped duplicate @api.onchange — the @api.depends handler already
+    # fires for the same fields and writes them back through the ORM, so having
+    # both was causing the method to run twice per UI edit.
     @api.depends('bom_length','bom_width','component_thickness','top_bottom','front_back','side_side')
     def _compute_total_inches(self):
           for rec in self:
@@ -145,7 +147,7 @@ class MrpBomLine(models.Model):
 
         # if self.price <= 0.0 and self.liquid_sub_categ!= 'ISO':
            
-    @api.onchange('bom_length','bom_width','component_thickness','bin_id','product_qty')
+    # PERF: dropped duplicate @api.onchange (see _compute_total_inches above).
     @api.depends('bom_length','bom_width','component_thickness','bin_id','product_qty')
     def _compute_bin_qty(self):
         for rec in self:
@@ -231,16 +233,48 @@ class MrpBomLine(models.Model):
         else:
             return 0.4
 
-    @api.onchange('product_id','formula_type_id','product_qty','liquid_selection','bom_length', 'bom_width','component_thickness')
+    # PERF: dropped duplicate @api.onchange — this is a stored compute via the
+    # @api.depends below, so the onchange decorator was making it fire twice per
+    # UI edit (once as onchange, once as a re-compute of the stored fields).
     @api.depends('product_id','formula_type_id','product_qty','liquid_selection','bom_length', 'bom_width','component_thickness')
     def onchange_product_id_formula_type_id(self):
+        # ---------------------------------------------------------------------------
+        # FIX #4 — Cache ir.config_parameter lookups ONCE before the record loop.
+        #           Previously these were fetched inside the loop — 3 SQL SELECTs
+        #           per record.  Now they are fetched at most once per method call.
+        # ---------------------------------------------------------------------------
+        _icp = self.env['ir.config_parameter'].sudo()
+        liquid_default_add_price_1 = float(_icp.get_param('edp_bom_summary.liquid_default_add_price_1', 1.3))
+        liquid_default_add_price_2 = float(_icp.get_param('edp_bom_summary.liquid_default_add_price_2', 3.2))
+        liquid_default_add_price_mold = float(_icp.get_param('edp_bom_summary.liquid_default_add_price_mold', 50.00))
+
+        # ---------------------------------------------------------------------------
+        # PERF: Pre-fetch UoM ids ONCE per method call (was 6+ search() calls per
+        # record). All 4 uom.uom rows we ever need are looked up via a single
+        # search() with an "in" domain, then bucketed by (name, essex_code).
+        # ---------------------------------------------------------------------------
+        Uom = self.env['uom.uom']
+        uom_each_48_id = Uom.search([('name', '=', 'EACH'), ('essex_code', '=', '48')], limit=1).id or False
+        uom_inch_51_id = Uom.search([('name', '=', 'INCH'), ('essex_code', '=', '51')], limit=1).id or False
+        # The remaining ones are keyed by name only.
+        needed_names = ['g', 'lb', 'GAL', 'in³']
+        uom_rows = Uom.search([('name', 'in', needed_names)])
+        # First match per name wins (consistent with the original `search(...).id` semantics).
+        _uom_by_name = {}
+        for u in uom_rows:
+            _uom_by_name.setdefault(u.name, u.id)
+        uom_g_id  = _uom_by_name.get('g')
+        uom_lb_id = _uom_by_name.get('lb')
+        uom_gal_id = _uom_by_name.get('GAL')
+        uom_in3_id = _uom_by_name.get('in³')
+
         for rec in self:
             unit_liquid = 0.0
             unit_liquid_2 = 0.0
 
             total_liquid = 0.0
             total_liquid_2 = 0.0
-            
+
             total_sub_liquid = 0.0
             total_sub_liquid_2 = 0.0
             price = 0.01
@@ -251,7 +285,7 @@ class MrpBomLine(models.Model):
 
             # this is code used for liquid
             if rec.formula_type_id.code == '8':
-                rec.product_uom_id = self.env['uom.uom'].search([('name','=','EACH'),('essex_code','=','48')], limit=1).id
+                rec.product_uom_id = uom_each_48_id
             if rec.formula_type_id.code == '8' and rec.liquid_selection:
 
 
@@ -261,20 +295,18 @@ class MrpBomLine(models.Model):
                 L = rec.bom_length
                 W = rec.bom_width
                 T = product.thickness
-                liquid_default_add_price_1 = self.env['ir.config_parameter'].sudo().get_param('edp_bom_summary.liquid_default_add_price_1',1.3)
-                liquid_default_add_price_2 = self.env['ir.config_parameter'].sudo().get_param('edp_bom_summary.liquid_default_add_price_2',3.2) 
-                liquid_default_add_price_mold = self.env['ir.config_parameter'].sudo().get_param('edp_bom_summary.liquid_default_add_price_mold',50.00)    
+                # (liquid_default_add_price_* are now pre-fetched above the loop)
               
 
                 
                 if rec.liquid_selection == 'URETHANE':
                     T = rec.component_thickness
                     product_qty = rec.bom_id.product_qty
-                    unit_liquid = float(L * W * T * 6) 
-                    unit_liquid_2 = float(float(unit_liquid)/454) 
+                    unit_liquid = float(L * W * T * 6)
+                    unit_liquid_2 = float(float(unit_liquid)/454)
 
-                    liquid_uom_id = self.env['uom.uom'].search([('name','=','g')]).id
-                    liquid_uom_id_2 = self.env['uom.uom'].search([('name','=','lb')]).id
+                    liquid_uom_id = uom_g_id
+                    liquid_uom_id_2 = uom_lb_id
                     
                     if rec.liquid_sub_categ == 'MATERIAL':
                         iso_percentage = rec.get_iso_percentage(product.name) 
@@ -294,10 +326,10 @@ class MrpBomLine(models.Model):
                     T = rec.component_thickness
                     product_qty = rec.bom_id.product_qty
                     unit_liquid = float(L * W * T * 14 )
-                    unit_liquid_2 = float(float(unit_liquid)/454) 
+                    unit_liquid_2 = float(float(unit_liquid)/454)
 
-                    liquid_uom_id = self.env['uom.uom'].search([('name','=','g')]).id
-                    liquid_uom_id_2 = self.env['uom.uom'].search([('name','=','lb')]).id
+                    liquid_uom_id = uom_g_id
+                    liquid_uom_id_2 = uom_lb_id
                     price = float(unit_liquid_2) * float(liquid_default_add_price_1) * float(liquid_default_add_price_2)
 
                     if rec.liquid_sub_categ == 'MATERIAL':
@@ -315,25 +347,25 @@ class MrpBomLine(models.Model):
                         unit_quantity =  iso_percentage * unit_liquid_2
                     
                 elif rec.liquid_selection == 'MOLD':
-                    unit_liquid_2 = float(L+2.5) * float(W+2.5) * float(T+1.25) 
+                    unit_liquid_2 = float(L+2.5) * float(W+2.5) * float(T+1.25)
                     unit_liquid= float(float(unit_liquid_2)/231)  #("This would be main unit") and unit_liquid is primary unit
 
-                    liquid_uom_id = self.env['uom.uom'].search([('name','=','GAL')]).id
-                    liquid_uom_id_2 = self.env['uom.uom'].search([('name','=','in³')]).id
+                    liquid_uom_id = uom_gal_id
+                    liquid_uom_id_2 = uom_in3_id
                     price = float(unit_liquid) * float(liquid_default_add_price_mold)
 
                     
                 elif rec.liquid_selection == 'POLYSPRAY':
                     unit_liquid = 0
 
-                    liquid_uom_id = self.env['uom.uom'].search([('name','=','in³')]).id
-                    liquid_uom_id_2 = self.env['uom.uom'].search([('name','=','in³')]).id
+                    liquid_uom_id = uom_in3_id
+                    liquid_uom_id_2 = uom_in3_id
                     price = rec.price
 
                     #update the yield and also the prep operation which is polayspray modify no_of_hits
 
                     polyspray_operation = rec.bom_prep_operation_line_ids.filtered(lambda op:op.name == 'POLY SPRAY')
-                    
+
                     if polyspray_operation:
                         T = rec.component_thickness
                         polyspray_operation.update({
@@ -342,17 +374,17 @@ class MrpBomLine(models.Model):
                     # if polyspray_operation.prep_sequence == 0:
                     #     polyspray_operation.update({
                     #         'prep_sequence':1
-                    #     })  
+                    #     })
                     rec.update({
-                        'product_uom_id': self.env['uom.uom'].search([('name','=','INCH'),('essex_code','=','51')],limit=1).id
+                        'product_uom_id': uom_inch_51_id,
                     })
 
-                    
+
                 else:
                     unit_liquid = 0
-                    
-                    liquid_uom_id = self.env['uom.uom'].search([('name','=','in³')]).id
-                    liquid_uom_id_2 = self.env['uom.uom'].search([('name','=','in³')]).id
+
+                    liquid_uom_id = uom_in3_id
+                    liquid_uom_id_2 = uom_in3_id
                     price = 0.01
                     
                 
@@ -668,16 +700,24 @@ class MrpBomLine(models.Model):
         }
         
     def get_prep_labour(self):
+        # PERF: cache CAD labour_rate per bom_id (was reading the same Many2one
+        # filter on every call inside the loop body if used as a method on a recordset).
         all_prep_vals = []
-        
-        
-        labour_rate_cad =self.bom_id.currency_configuration_ids.filtered(lambda ccid: ccid.currency_id.name == 'CAD').labour_rate
-
-        
+        cad_rate_cache = {}
 
         for mrp_bom_line in self:
+            bom = mrp_bom_line.bom_id
+            bom_id = bom.id
+            if bom_id not in cad_rate_cache:
+                cad_rate_cache[bom_id] = bom.currency_configuration_ids.filtered(
+                    lambda ccid: ccid.currency_id.name == 'CAD'
+                ).labour_rate
+            labour_rate_cad = cad_rate_cache[bom_id]
+
             unit_quantity = mrp_bom_line.unit_quantity
             total_quantity = mrp_bom_line.product_qty
+            bom_product_qty = bom.product_qty
+            detail_no = mrp_bom_line.detail_no
 
             for prep_operation in mrp_bom_line.bom_prep_operation_line_ids:
                 if prep_operation.prep_sequence == 0:
@@ -685,22 +725,21 @@ class MrpBomLine(models.Model):
 
                 run_time_cal = prep_operation.run_time
                 setup_time_cal = prep_operation.setup_time / total_quantity
-                operation_name = prep_operation.name
+                qty_total = run_time_cal + setup_time_cal
 
-                prep_vals = {
-                    'name': mrp_bom_line.detail_no,
-                    'operation_name': operation_name,
+                all_prep_vals.append({
+                    'name': detail_no,
+                    'operation_name': prep_operation.name,
                     'Unit_Qty': unit_quantity,
                     'run_time': prep_operation.run_time,
                     'effective_run_time': run_time_cal,
                     'setup_time': prep_operation.setup_time,
                     'setup_time_per_piece': setup_time_cal,
-                    'qty_totals': run_time_cal + setup_time_cal,
-                    'total_hours_per_piece': (run_time_cal + setup_time_cal) / 60,
-                    'total_hours': ((run_time_cal + setup_time_cal) * mrp_bom_line.bom_id.product_qty) / 60,
-                    'cad_cost' : ((run_time_cal +  setup_time_cal)/60)*labour_rate_cad
-                }
-                all_prep_vals.append(prep_vals)
+                    'qty_totals': qty_total,
+                    'total_hours_per_piece': qty_total / 60,
+                    'total_hours': (qty_total * bom_product_qty) / 60,
+                    'cad_cost': (qty_total / 60) * labour_rate_cad,
+                })
 
         return all_prep_vals
 
@@ -722,18 +761,19 @@ class MrpBomLine(models.Model):
             result.append((record.id, name))
         return result
 
-    def write(self,vals):
-        res = super(MrpBomLine, self).write(vals)
+    @api.onchange('liquid_selection', 'from_component_id')
+    def _onchange_liquid_selection(self):
         for rec in self:
-            if rec.liquid_selection in ['URETHANE','ELASTOMER'] and rec.material_type != 'raw_material':
+            if rec.liquid_selection in ['URETHANE', 'ELASTOMER'] and rec.material_type != 'raw_material':
                 if rec.from_component_id:
-                    rec.update({
-                        'material_type': 'raw_material',
-                        'product_id' : rec.from_component_id.id,
-                        'bom_length' : rec.bom_length,
-                        'bom_width' : rec.bom_width,
-                    })
-                    bom_prep_operation_line_ids = rec.bom_prep_operation_line_ids.filtered(lambda l:l.prep_sequence!=0)
+                    rec.material_type = 'raw_material'
+                    rec.product_id = rec.from_component_id
+                    rec.bom_length = rec.bom_length
+                    rec.bom_width = rec.bom_width
+
+                    bom_prep_operation_line_ids = rec.bom_prep_operation_line_ids.filtered(
+                        lambda l: l.prep_sequence != 0
+                    )
+
                     for prep_operation in bom_prep_operation_line_ids:
-                        prep_operation.prep_sequence=0 
-        return res
+                        prep_operation.prep_sequence = 0

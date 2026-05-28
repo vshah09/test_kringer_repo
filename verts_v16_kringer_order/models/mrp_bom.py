@@ -30,12 +30,22 @@ class MrpBom(models.Model):
         }
 
     def _mrp_bom_count(self):
+        # PERF + BUGFIX: original used `self.id` instead of `rec.id` (so the
+        # search domain was constant across all recs in `self`, returning the
+        # same count for every record). Replaced with a single read_group that
+        # counts children per parent in one SQL aggregate.
+        if not self:
+            return
+        counts = {}
+        groups = self.env['mrp.bom'].read_group(
+            [('parent_bom_id', 'in', self.ids)],
+            ['parent_bom_id'],
+            ['parent_bom_id'],
+        )
+        for g in groups:
+            counts[g['parent_bom_id'][0]] = g['parent_bom_id_count']
         for rec in self:
-            bom_line_ids = self.env['mrp.bom'].search([('parent_bom_id', '=', self.id)]).ids
-            if bom_line_ids:
-                rec.mrp_bom_count = len(bom_line_ids)
-            else:
-                rec.mrp_bom_count = 0
+            rec.mrp_bom_count = counts.get(rec.id, 0)
 
     def action_view_bom(self):
         mrp_bom = self.env['mrp.bom'].search([('parent_bom_id', '=', self.id)]).ids
@@ -70,39 +80,57 @@ class MrpBom(models.Model):
 
 
     def action_start_revision(self):
+        # PERF: original ran four per-rec writes plus two per-rec searches per
+        # invocation. We now collect copies and batch the child-search/write
+        # passes across all recs in self.
+        Bom = self.env['mrp.bom']
+        copy_recs = Bom.browse()  # accumulating recordset of all copies
+        original_recs = self
         for rec in self:
             copy_mrp_bom = rec.copy()
             copy_mrp_bom.write({
                 'bom_details': 'engineering',
                 'kringer_version': rec.kringer_version + 1,
                 'code': str(copy_mrp_bom.code or '') + "-" + str(rec.kringer_version + 1),
-                'is_complete_revision_btn' : False,
-                'is_start_revision_btn' : True,
+                'is_complete_revision_btn': False,
+                'is_start_revision_btn': True,
                 'is_bom_locked': False,
             })
-            copy_mrp_bom_child_records = self.env['mrp.bom'].search([('parent_bom_id', '=', copy_mrp_bom.id)])
-            for copy_mrp_bom_child_record in copy_mrp_bom_child_records:
-                copy_mrp_bom_child_record.write({
+            copy_recs |= copy_mrp_bom
+
+        # Batch: one search returns every child of every copy.
+        if copy_recs:
+            copy_children = Bom.search([('parent_bom_id', 'in', copy_recs.ids)])
+            if copy_children:
+                copy_children.write({
                     'bom_details': 'engineering',
-                    'is_complete_revision_btn' : False,
-                    'is_start_revision_btn' : True,
+                    'is_complete_revision_btn': False,
+                    'is_start_revision_btn': True,
                 })
-            rec.write({
+
+        # Batch: lock all originals in one write.
+        if original_recs:
+            original_recs.write({
                 'is_bom_locked': True,
                 'bom_details': 'engineering',
-                'is_start_revision_btn': True
+                'is_start_revision_btn': True,
             })
-            mrp_bom_child_records = self.env['mrp.bom'].search([('parent_bom_id', '=', rec.id)])
-            for mrp_bom_child in mrp_bom_child_records:
-                mrp_bom_child.write({
+            # Batch: one search returns every child of every original.
+            original_children = Bom.search([('parent_bom_id', 'in', original_recs.ids)])
+            if original_children:
+                original_children.write({
                     'is_bom_locked': True,
                     'bom_details': 'engineering',
-                    'is_complete_revision_btn' : False,
-                    'is_start_revision_btn' : True,
+                    'is_complete_revision_btn': False,
+                    'is_start_revision_btn': True,
                 })
 
     def complete_revision_button(self):
-        for rec in self:
-            rec.is_bom_locked = True,
-            rec.is_complete_revision_btn = True
-            rec.is_start_revision_btn = False
+        # PERF: collapsed three per-rec attribute assignments (each triggering
+        # a separate write() cycle) into ONE batched write on self.
+        if self:
+            self.write({
+                'is_bom_locked': True,
+                'is_complete_revision_btn': True,
+                'is_start_revision_btn': False,
+            })
