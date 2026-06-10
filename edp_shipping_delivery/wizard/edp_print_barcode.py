@@ -57,12 +57,14 @@ class EdpPrintBarcode(models.TransientModel):
                 else:
                     data = filecontent
 
-                bio = io.BytesIO(data)
+                
                 if type_of_barcode == 'product_shipping_label':
                     for file_no in range(label_qty):
+                        bio = io.BytesIO(data)
                         ftp_filename = f"{ftp_filename}_{file_no}.txt"
                         ftp.storbinary(f"STOR {ftp_filename}", bio)
                 else:
+                    bio = io.BytesIO(data)
                     ftp.storbinary(f"STOR {ftp_filename}", bio)
 
             except Exception as e:
