@@ -323,8 +323,8 @@ class MrpBomLine(models.Model):
     is_source_override = fields.Boolean(string="Source Override")
     is_create_product = fields.Boolean(string="Create Product")
     component_thickness = fields.Float(string="BOM Thickness")
-    pallet_rate = fields.Float('Pallet rate',copy=True)
-    pallet_count = fields.Integer('No Of pallet',copy=True)
+    pallet_rate = fields.Float('Pallet rate',copy=True,default=15)
+    pallet_count = fields.Integer('No Of pallet',copy=True,default=1)
     is_optimize_yield = fields.Boolean(string="Optimize Yield")
     @api.onchange('from_component_id', 'bom_length', 'bom_width', 'is_create_product','component_thickness')
     def onchange_is_create_product(self):
