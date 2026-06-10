@@ -211,7 +211,7 @@
                                                 <label for="is_source_override"/>
                                                 <field name="is_source_override"/>
                                             </div>
-                                            <field name="partner_id" domain="[('is_company', '=', True)]"/>
+                                            <field name="partner_id" domain="[('is_company', '=', True)]" required="1"/>
                                         </group>
                                         <group>
                                             <label for="rack_weight"/>
@@ -243,7 +243,7 @@
                                             <field name="prep_operations" invisible="material_type== 'raw_material'"/>
                                         </group>
                                         <group>
-                                            <field name="currency_id" force_save="1"/>
+                                            <field name="currency_id" force_save="1" required="1"/>
                                             <field name="date_of_price"/>
                                             <field name="age_of_price"/>
                                         </group>
