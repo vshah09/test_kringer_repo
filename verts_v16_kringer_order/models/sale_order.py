@@ -192,6 +192,12 @@ class SaleOrder(models.Model):
             new_mrp_bom.is_bom_locked = False
             new_mrp_bom.sale_order_id = order.id
         return order
+    
+    @api.onchange('fiscal_position_id')
+    def onchange_fiscal_position_id(self):
+        if self.order_line:
+            for line in self.order_line:
+                line._compute_tax_id()
 
 
 class SaleOrderLine(models.Model):
@@ -200,6 +206,8 @@ class SaleOrderLine(models.Model):
     job_order_id = fields.Many2one('job.order', 'Job Order', copy=False)
     mrp_bom_count = fields.Integer('Bom Count', compute='_mrp_bom_count')
     
+    def compute_tax_id(self):
+        self._compute_tax_id()
 
     @api.model_create_multi
     def create(self, vals_list):
